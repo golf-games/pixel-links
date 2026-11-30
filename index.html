@@ -18674,6 +18674,7 @@ function admFxRun(kind, opt) { if (!kind || kind === 'none') return; const st = 
   else if (kind === 'bats') cont(4, 6, () => { const L2 = R() < .5; add({ x: L2 ? -26 : w + 26, y: (.08 + R() * .6) * h, vx: (L2 ? 1 : -1) * (150 + R() * 120) * u, vy: 0, g: 0, k: 'bat', c: '#16101f', s: (1.1 + R() * .9) * u, vr: 0, r: 0, sw: (25 + R() * 40) * u, fl: R() * TAU }); });
   else if (kind === 'chickens') cont(2.6, 6, () => add({ x: (.06 + R() * .88) * w, y: -16 * u, vx: (R() - .5) * 50 * u, g: 850 * u, k: 'chicken', s: (1.5 + R() * .5) * u, vr: (R() - .5) * 7, rest: .45 }));
   else if (kind === 'embers') cont(5.5, 90, () => add({ x: R() * w, y: h + 4, vx: (R() - .5) * 40 * u, vy: -(60 + R() * 150) * u, g: -8 * u, k: 'ember', s: (.5 + R() * 1.1) * u, l: 2 + R() * 1.6, sw: (10 + R() * 30) * u }));
+  else if (kind === 'pop') at(0, () => burst(130, O.x, O.y, 520, false, 'conf', 480));
   else if (kind.startsWith('burst-')) { const v = kind.slice(6), ox = O.x, oy = O.y;
     at(0, () => { add({ x: w / 2, y: h / 2, k: 'flash', l: .35, g: 0 }); add({ x: ox, y: oy, k: 'ring', s: 6 * u, gr: 520 * u, l: .5, g: 0 });
       if (v === 'blast') { burst(34, ox, oy, 230, false, 'fball', 0, { l: .75, gr: 8 * u, d: .96, c: pick(['#ffd54f', '#ff9a2a', '#ff5a1a']) }); burst(18, ox, oy, 80, false, 'smoke', -20, { l: 1.6, gr: 5 * u, d: .97 }); burst(26, ox, oy, 420, false, 'debris', 650, { l: 2.2, c: pick(['#7a4a22', '#e8b83a', '#4a2c12']) }); const sv = st.style.transform; let n = 0; const iv = setInterval(() => { st.style.transform = n++ < 10 ? `translate(${(R() - .5) * 8}px,${(R() - .5) * 8}px)` : ''; if (n > 10) clearInterval(iv); }, 30); }
@@ -18707,16 +18708,16 @@ function admFxRun(kind, opt) { if (!kind || kind === 'none') return; const st = 
       case 'debris': x.fillStyle = p.c; x.fillRect(-2.4 * s, -1.6 * s, 4.8 * s, 3.2 * s); break; }
     x.restore(); };
   const flames = (fa) => { const n = 28; for (let i = 0; i < n; i++) { const fx = (i + .5) / n * w, ph = i * 1.7, hh = (18 + 16 * Math.abs(Math.sin(performance.now() / 1000 * 7 + ph)) + 10 * Math.sin(performance.now() / 1000 * 3.1 + i)) * u * fa, ww = w / n * 1.15, g = x.createLinearGradient(0, h, 0, h - hh); g.addColorStop(0, `rgba(255,235,130,${.95 * fa})`); g.addColorStop(.45, `rgba(255,110,20,${.8 * fa})`); g.addColorStop(1, 'rgba(200,30,0,0)'); x.fillStyle = g; x.beginPath(); x.moveTo(fx - ww / 2, h); x.quadraticCurveTo(fx - ww * .1, h - hh * .5, fx + Math.sin(performance.now() / 1000 * 5 + ph) * ww * .25, h - hh); x.quadraticCurveTo(fx + ww * .1, h - hh * .5, fx + ww / 2, h); x.fill(); } const gg = x.createLinearGradient(0, h, 0, h * .55); gg.addColorStop(0, `rgba(255,120,30,${.28 * fa})`); gg.addColorStop(1, 'rgba(255,120,30,0)'); x.fillStyle = gg; x.fillRect(0, h * .55, w, h * .45); };
-  const END = kind === 'fireworks' ? 7.2 : kind === 'embers' ? 7 : kind.startsWith('burst-') ? 7 : 6.2;
+  const END = kind === 'pop' ? 4.6 : kind === 'fireworks' ? 7.2 : kind === 'embers' ? 7 : kind.startsWith('burst-') ? 7 : 6.2;
   const frame = now => { if (!cv.isConnected) return; const dt = Math.min(.05, (now - last) / 1000), T = (now - t0) / 1000; last = now;
-    if (!document.querySelector('.dlv') && T > .4) { cv.remove(); return; }
+    if (!opt.keep && !document.querySelector('.dlv') && T > .4) { cv.remove(); return; }
     for (const e of ev) if (!e.done && T >= e.t) { e.done = true; e.fn(); } for (const c of cs) if (T < c.dur) { const want = (T * c.rate) | 0; while (c.n < want) { c.n++; c.fn(); } }
     for (const p of P) { p.vy += p.g * dt; if (p.d < 1) { const f = Math.pow(p.d, dt * 60); p.vx *= f; p.vy *= f; } if (p.cap && p.vy > p.cap) p.vy = p.cap; p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.vr * dt; p.fl += (6 + p.s * 2) * dt; if (p.sw) p.x += Math.sin(p.fl * .9) * p.sw * dt; if (p.gr) p.s += p.gr * dt; if (p.l) p.a -= dt / p.l;
       if (p.k === 'note' || p.k === 'conf') { p.x += Math.sin(p.fl * 1.3) * 12 * u * dt; if (p.vy > 90 * u) p.vy = 90 * u + (p.vy - 90 * u) * .93; }
       if (p.k === 'bat') { p.y += Math.sin(p.fl * 1.4) * p.sw * dt; p.fl += 6 * dt; }
       if (p.k === 'ball' || p.k === 'chicken') { const fy = h - 8 * u - (p.k === 'chicken' ? 8 * u : 0); if (p.y > fy && p.vy > 0) { p.y = fy; p.vy *= -p.rest; p.vx *= .8; p.vr *= .8; } if (T > 4.6) p.a -= dt * 1.2; }
       if (p.k === 'rocket' && p.y <= p.ty) { p.a = 0; fwBurst(p.x, p.y, p.c); }
-      if ((kind === 'confetti' || kind === 'cash') && T > 5.5) p.a -= dt * .8; }
+      if (((kind === 'confetti' || kind === 'cash') && T > 5.5) || (kind === 'pop' && T > 2.6)) p.a -= dt * .8; }
     x.clearRect(0, 0, w, h);
     if (kind === 'embers') flames(Math.min(1, T / .7) * (1 - Math.max(0, (T - 5.4) / 1.2)));
     for (const p of P) if (p.a > 0 && p.y < h + 60 && p.y > -90 && p.x > -60 && p.x < w + 60) draw(p);
@@ -19382,12 +19383,12 @@ function mpOn(ev, p) {
   else if (ev === 'start' && MP.role === 'guest' && !(MP.started && MP.myR && MP.myR.cur < MP.myR.n && G.r === MP.myR)) { if (G.mode === 'spec') mpSpecLeave(true); mpBegin(p.cfg); }
   else if (ev === 'ping' && MP.opp) { MP.opp.seen = Date.now(); }
   else if (ev === 'rematch' && MP.opp) { MP.opp.seen = Date.now(); MP.rmOpp = true; SFX.play('chat'); toast(`<b>${esc(MP.opp.name)}</b> wants a rematch`); mpTryRematch(); mprr2(); }
-  else if (ev === 'emo' && MP.opp && MP_EMO[p.k]) { MP.opp.seen = Date.now(); mpBubble(MP.opp.name, MP_EMO[p.k]); }
+  else if (ev === 'emo' && MP.opp && (MP_EMO[p.k] || p.t)) { MP.opp.seen = Date.now(); const tx = MP_EMO[p.k] || String(p.t).replace(/[<>]/g, '').slice(0, 60); mpBubble(MP.opp.name, tx); if (mpHappy(tx)) mpPop(); }
   else if (ev === 'st' && MP.opp) { const prev = MP.opp.st; if (!p.scores && prev && prev.scores) p.scores = prev.scores; MP.opp.st = p; MP.opp.seen = Date.now(); mpBox(); if (G.scr === 'summary' && (!prev || prev.done !== p.done || prev.fin !== p.fin)) rerender();
     if (G.mpWait !== undefined && (p.done || 0) > G.mpWait) mpRelease(); }
   else if (ev === 'shot' && MP.opp && G.r && G.r.mp && p.hole === G.r.cur) { (MP.oq = MP.oq || []).push(Object.assign({ at: Date.now() }, p)); if (MP.oq.length > 8) MP.oq.shift(); }
-  else if ((ev === 'forfeit' || ev === 'bye') && MP.opp && !MP.opp.gone) { const live = G.r && G.r.mp && MP.started; MP.opp.gone = true; if (live) MP.opp.forfeit = true;
-    if (live) mpRecord('w'); MP.status = `${esc(MP.opp.name)} left the room.`; toast(live ? `<b>${esc(MP.opp.name)}</b> quit the live round. <b>You win!</b>` : `<b>${esc(MP.opp.name)}</b> left the room`); if (live) SFX.play('trophy'); MP.oq = []; mpBox(); mprr(); if (G.mpWait !== undefined) mpRelease(); }
+  else if ((ev === 'forfeit' || ev === 'bye') && MP.opp && !MP.opp.gone) { const live = G.r && G.r.mp && MP.started, inProgress = live && MP.recNo !== MP.matchNo; MP.opp.gone = true; if (live) MP.opp.forfeit = true;
+    if (live) mpRecord('w'); MP.status = `${esc(MP.opp.name)} left the room.`; toast(live ? `<b>${esc(MP.opp.name)}</b> quit the live round. <b>You win!</b>` : `<b>${esc(MP.opp.name)}</b> left the room`); if (live) SFX.play('trophy'); MP.oq = []; mpBox(); mprr(); if (inProgress) { mpWinByQuit(); return; } if (G.mpWait !== undefined) mpRelease(); }
 }
 /* both games start the same round: same course, holes, tees and difficulty; free to play */
 function mpBegin(cfg) {
@@ -19404,6 +19405,23 @@ function mpSync() {
 }
 /* the end-of-hole wait is over; if you are watching their last shot, carry on once it lands */
 function mpRelease() { if (G.phase === 'guest' && G.guest && G.guest.mp) { G.mpGo = true; return; } G.mpWait = undefined; hideBanner(); nextStep(); }
+/* v112: the winning scene (and quitting hands the win to your friend and ends the match) */
+function mpWinByQuit() { MP.myR = null; MP.started = false; MP.oq = []; clearInterval(MP.tick); save.round = null; persist(); G.mpWait = undefined; G.mpTurn = undefined; closeModal(); try { exitGame(); } catch (e) {} hideBanner(); showScreen('title'); mpBox(); setTimeout(() => mpWinScene({ reason: 'quit' }), 350); }
+function mpWinScene(o) { if (!MP.opp || MP.winShown === MP.matchNo) return; MP.winShown = MP.matchNo; const me = MP.myR, on = esc(MP.opp.name), tot = me ? me.scores.reduce((a, v) => a + (v || 0), 0) : null, ot = MP.opp.st ? MP.opp.st.tot : null, quit = o && o.reason === 'quit', h = h2hText(), course = MP.cfg0 && courseById(MP.cfg0.courseId);
+  const ini = n => esc(String(n || '?').trim().slice(0, 1).toUpperCase()), alive = !quit && mpAlive() && !MP.opp.gone;
+  showModal(`<div class="mpw"><style>.mpw{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*3.4);width:calc(var(--u)*240);max-width:100%;text-align:center}.mpw>*{animation:mpwIn .6s ease-out both}.mpw>*:nth-child(2){animation-delay:.1s}.mpw>*:nth-child(3){animation-delay:.2s}.mpw>*:nth-child(4){animation-delay:.3s}.mpw>*:nth-child(5){animation-delay:.4s}@keyframes mpwIn{from{opacity:0;transform:translateY(calc(var(--u)*6)) scale(.96)}to{opacity:1;transform:none}}
+.mpw .trw{position:relative;width:calc(var(--u)*52);height:calc(var(--u)*52);display:flex;align-items:center;justify-content:center}.mpw .trw:before{content:'';position:absolute;inset:calc(var(--u)*-26);background:repeating-conic-gradient(from 0deg,rgba(243,200,74,.22) 0 8deg,transparent 8deg 20deg);-webkit-mask:radial-gradient(circle,#000 25%,transparent 68%);mask:radial-gradient(circle,#000 25%,transparent 68%);animation:mpwSpin 14s linear infinite}@keyframes mpwSpin{to{transform:rotate(360deg)}}
+.mpw .trc{position:relative;width:calc(var(--u)*38);height:calc(var(--u)*38);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#f3c84a 55%,#a8802a);display:flex;align-items:center;justify-content:center;box-shadow:0 0 calc(var(--u)*16) rgba(243,200,74,.65)}.mpw .trc svg{width:62%;height:62%}
+.mpw .big{font:800 calc(var(--u)*24) 'Barlow Condensed',sans-serif;line-height:.95;letter-spacing:.04em;text-transform:uppercase;background:linear-gradient(180deg,#fff8d0,#f3c84a 60%,#c9902a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 calc(var(--u)*1) calc(var(--u)*2) rgba(0,0,0,.5))}.mpw .sub{font:700 calc(var(--u)*7) 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#cfe1ff}
+.mpw .vs{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*5)}.mpw .pl{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*1.4)}.mpw .pl b{font:800 calc(var(--u)*6) 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#fff}.mpw .pl i{font:700 calc(var(--u)*3.4) 'Barlow Condensed',sans-serif;font-style:normal;letter-spacing:.2em;color:#9aa4aa}
+.mpw .av{width:calc(var(--u)*17);height:calc(var(--u)*17);border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 calc(var(--u)*8.5) 'Barlow Condensed',sans-serif;color:#fff;border:calc(var(--u)*.7) solid rgba(255,255,255,.8)}.mpw .pl.w .av{border-color:#f3c84a;box-shadow:0 0 calc(var(--u)*8) rgba(243,200,74,.7)}.mpw .pl.w b{color:#f3dc9a}.mpw .x{font:800 calc(var(--u)*5) 'Barlow Condensed',sans-serif;letter-spacing:.2em;color:#5aa9ff}
+.mpw .meta{font:600 calc(var(--u)*4.6) 'Barlow',sans-serif;color:#b9c9dc}@media(prefers-reduced-motion:reduce){.mpw>*,.mpw .trw:before{animation:none}}</style>
+  <div class="u2">VICTORY</div><div class="trw"><div class="trc">${typeof ADM_ICONS !== 'undefined' ? ADM_ICONS.trophy : ''}</div></div>
+  <div><div class="big">You win!</div><div class="sub">${quit ? `${on} quit the match` : tot !== null && ot !== null ? `${tot} to ${ot}` : 'What a round'}</div></div>
+  <div class="vs"><div class="pl w"><div class="av" style="background:${invCol(save.name)}">${ini(save.name)}</div><b>${esc(save.name)}</b><i>WINNER${tot !== null ? ' · ' + tot : ''}</i></div><div class="x">VS</div><div class="pl"><div class="av" style="background:${invCol(MP.opp.name)}">${ini(MP.opp.name)}</div><b>${on}</b><i>${quit ? 'QUIT' : ot !== null ? 'RUNNER-UP · ' + ot : 'RUNNER-UP'}</i></div></div>
+  <div class="meta">${course ? esc(course.name) + (MP.cfg0 ? ' · ' + MP.cfg0.n + ' holes' : '') : ''}${h ? '<br>' + h : ''}</div>
+  <div class="row" style="gap:calc(var(--u)*3);flex-wrap:wrap;justify-content:center">${alive ? '<button class="btn y" data-a="mpRematch">REMATCH</button>' : ''}<button class="btn ${alive ? 'g' : 'y'}" data-m="close">${quit ? 'CONTINUE' : 'SEE THE SCORECARD'}</button></div></div>`);
+  SFX.play('trophy'); if (typeof admFxRun === 'function') { admFxRun('fireworks', { keep: true }); setTimeout(() => admFxRun('pop', { keep: true }), 500); setTimeout(() => admFxRun('pop', { keep: true }), 1800); } }
 /* v86: quitting a live round is a forfeit. There is no save & quit: your friend is told they won */
 function mpForfeit() { const on = MP.opp ? MP.opp.name : 'Your friend'; mpRecord('l'); mpBcast('forfeit', { id: MP.myId }); MP.myR = null; mpClose(); MP.started = false; MP.oq = []; clearInterval(MP.tick); save.round = null; persist(); closeModal(); exitGame(); showScreen('title'); mpBox(); toast(`You quit the live round. <b>${esc(on)}</b> wins.`); }
 /* v86: send each of your shots once the ball stops, so your friend can watch you hit it */
@@ -19419,7 +19437,7 @@ function mpOppDef() { if (MP.oDef) return MP.oDef; const o = MP.opp || {}, base 
 /* when you are lining up (or waiting at the end of the hole), play your friend's latest shot: their swing, then the ball */
 function mpWatch() {
   const r = G.r, spec = G.mode === 'spec'; if ((!spec && (!r || !r.mp)) || !MP.oq || !MP.oq.length || modalOpen() || !G.h) return;
-  const cur = spec ? G.spec.hole : r.cur, waiting = !spec && G.phase === 'holed' && G.mpWait !== undefined; if (spec ? G.phase !== 'spec' : (G.phase !== 'aim' && !waiting)) return;
+  const cur = spec ? G.spec.hole : r.cur, waiting = !spec && ((G.phase === 'holed' && G.mpWait !== undefined) || G.phase === 'mpturn'); if (spec ? G.phase !== 'spec' : (G.phase !== 'aim' && !waiting)) return;
   MP.oq = MP.oq.filter(s => s.hole >= cur && Date.now() - s.at < 180000); const i = MP.oq.findIndex(s => s.hole === cur); if (i < 0) return; const s = MP.oq.splice(i, 1)[0];
   const from = { x: s.fx, y: s.fy }, to = { x: s.tx, y: s.ty }, put = s.put, L = Math.hypot(to.x - from.x, to.y - from.y), aim = Math.atan2(to.y - from.y, to.x - from.x) || 0;
   const tm = put ? { PR: .01, ST: .01, LK: .45, BK: .45, DN: .3 } : { PR: .01, ST: .01, LK: .55, BK: .85, DN: .26 }, t0 = tm.PR + tm.ST + tm.LK + tm.BK, back = G.phase;
@@ -19431,7 +19449,7 @@ function mpWatch() {
 }
 /* ---------- v88: head-to-head record, rematch, quick reactions and spectating ---------- */
 const mprr2 = () => { if (G.scr === 'summary') rerender(); };
-function mpRecord(res) { if (!MP.opp || !MP.matchNo || MP.recNo === MP.matchNo) return; MP.recNo = MP.matchNo; MP.res = res; save.h2h = save.h2h || {}; const k = MP.opp.name || 'Friend', R = save.h2h[k] = save.h2h[k] || { w: 0, l: 0, t: 0 }; R[res]++; persist(); mprr2(); }
+function mpRecord(res) { if (!MP.opp || !MP.matchNo || MP.recNo === MP.matchNo) return; MP.recNo = MP.matchNo; MP.res = res; save.h2h = save.h2h || {}; const k = MP.opp.name || 'Friend', R = save.h2h[k] = save.h2h[k] || { w: 0, l: 0, t: 0 }; R[res]++; persist(); mprr2(); if (res === 'w') setTimeout(() => mpWinScene({ reason: MP.opp && (MP.opp.forfeit || MP.opp.gone) ? 'quit' : 'score' }), 700); }
 function mpCheckResult() { const me = MP.myR, o = MP.opp; if (!me || !o || MP.recNo === MP.matchNo || me.cur < me.n) return; const tot = me.scores.reduce((a, v) => a + (v || 0), 0);
   if (o.st && o.st.fin) mpRecord(tot < o.st.tot ? 'w' : tot > o.st.tot ? 'l' : 't'); else if (o.gone || !mpAlive()) mpRecord('w'); }
 const h2hText = () => { const o = MP.opp, R = o && save.h2h && save.h2h[o.name]; return R ? `You ${R.w} – ${R.l} ${esc(o.name)}${R.t ? ` · ${R.t} tied` : ''}` : ''; };
@@ -19445,17 +19463,49 @@ function mpSummaryHTML() { const o = MP.opp, me = MP.myR; if (!o) return ''; con
   else if (!alive) act = '<span class="u1 dimtxt">Your friend has left the room.</span>';
   return `<div class="mpsum"><div class="col" style="gap:calc(var(--u)*1)"><i>LIVE · ROOM ${esc(MP.room || '')}</i><b>${res}</b>${h2hText() ? `<span>Head to head: ${h2hText()}</span>` : ''}</div><div class="row" style="gap:calc(var(--u)*2);flex-wrap:wrap;justify-content:flex-end">${act}</div></div>`; }
 /* quick reactions: tap one and it pops up on your friend's screen */
-const MP_EMO = { nice: 'Nice shot!', unl: 'Unlucky', ahh: 'AHHH almost almost almost', eyes: 'I got eyes on it!', lol: 'HAHA', fire: 'ON FIRE', golf: 'Golf is hard', gg: 'Good game',
+const MP_EMO = { nice: 'Nice shot!', unl: 'Unlucky', ahh: 'AHHH almost almost almost', eyes: 'I got eyes on it!', lol: 'HAHA', fire: 'ON FIRE', golf: 'Golf is hard', gg: 'Good game!', goodjob: 'Good job!', welldone: 'Well done!', party: "While they're out partying btw",
   /* v91: more to say */ getin: 'Get in the hole!', wow: 'What a shot!', luck: 'Lucky bounce!', robbed: 'Robbed!', cmon: "C'mon!", fore: 'FORE!', hurry: 'Any day now...', press: 'No pressure...', putt: 'Hit the putt!', tree: 'Hello, tree.',
-  snork: 'Bring a snorkel ', beach: 'Enjoy the beach ', shark: "You're a shark ", foot: 'Did you foot-wedge that?', drinks: 'Loser buys the drinks ', sorry: 'Sorry!', clap: '', goat: '', cry: '', sweat: '', rematch: 'Rematch?' };
-const MP_EMO_GROUPS = [['Cheer', ['nice', 'wow', 'getin', 'eyes', 'fire', 'clap', 'goat', 'shark']], ['Banter', ['ahh', 'luck', 'robbed', 'cmon', 'hurry', 'press', 'putt', 'foot', 'drinks']], ['Trouble', ['unl', 'tree', 'snork', 'beach', 'fore', 'golf', 'cry', 'sweat', 'lol']], ['After', ['gg', 'sorry', 'rematch']]];
+  snork: 'Bring a snorkel ', beach: 'Enjoy the beach ', foot: 'Did you foot-wedge that?', drinks: 'Loser buys the drinks ', sorry: 'Sorry!', clap: 'Clap clap clap!', goat: 'Absolute legend!', cry: "I'm crying…", sweat: 'Sweating bullets', rematch: 'Rematch?' };
+const MP_EMO_GROUPS = [['Cheer', ['goodjob', 'welldone', 'nice', 'wow', 'getin', 'eyes', 'fire', 'clap', 'goat']], ['Banter', ['party', 'ahh', 'luck', 'robbed', 'cmon', 'hurry', 'press', 'putt', 'foot', 'drinks']], ['Trouble', ['unl', 'tree', 'snork', 'beach', 'fore', 'golf', 'cry', 'sweat', 'lol']], ['After', ['gg', 'sorry', 'rematch']]];
 function mpBubble(who, txt) { let el = document.getElementById('mpbub'); if (!el) { el = document.createElement('div'); el.id = 'mpbub'; document.body.appendChild(el); }
   el.innerHTML = `<i>${esc(who)}</i><b>${esc(txt)}</b>`; el.className = ''; void el.offsetWidth; el.className = 'show'; SFX.play('chat'); clearTimeout(MP.bubT); MP.bubT = setTimeout(() => { el.className = ''; }, 2800); }
+const mpHappy = t => /good\s*job|good\s*game|well\s*done/i.test(String(t || ''));
+function mpPop() { const st = $('stage'); if (!st || typeof admFxRun !== 'function') return; const sr = st.getBoundingClientRect(); admFxRun('pop', { keep: true, origin: { x: st.clientWidth / 2, y: (window.innerHeight * .14 + 30 - sr.top) * (st.clientHeight / sr.height) } }); }
+function mpSay(txt, k) { if (Date.now() - (MP.emoT || 0) < 1000) return false; txt = String(txt || '').replace(/[<>]/g, '').trim().slice(0, 60); if (!txt) return false; MP.emoT = Date.now(); mpBcast('emo', k ? { id: MP.myId, k } : { id: MP.myId, t: txt }); mpBubble('You', txt); if (mpHappy(txt)) mpPop(); return true; }
+{ const css = document.createElement('style'); css.textContent = `#mpemo{position:fixed;left:12px;top:calc(50% + 64px);z-index:70;display:block}
+#mpemo .mpemob{width:50px;height:50px;border-radius:50%;border:2px solid #4f8fe8;background:#0a2a66;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.5)}#mpemo .mpemob svg{width:27px;height:27px;display:block}#mpemo .mpemob:active{background:#12409a}
+#mpemo .mpemol{display:none}
+#mpemo.open .mpemol{display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;position:fixed;left:50%;top:6vh;transform:translateX(-50%);width:min(560px,94vw);max-height:72vh;max-width:none;padding:0;border-radius:18px;background:rgba(6,16,36,.97);border:2px solid #2f7de1;box-shadow:0 16px 46px rgba(0,0,0,.65);overflow:hidden;z-index:90}
+#mpemo .mpemh{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid rgba(124,199,255,.25);flex:none}#mpemo .mpemh b{font:800 18px 'Barlow Condensed',sans-serif;letter-spacing:.18em;color:#7cc7ff}
+#mpemo .mpemh button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(124,199,255,.5);background:#12305a;color:#fff;font-size:20px;line-height:1;cursor:pointer;padding:0}
+#mpemo .mpemin{display:flex;gap:8px;padding:10px 12px;border-bottom:1px solid rgba(124,199,255,.2);flex:none}#mpemo .mpemin input{flex:1;min-width:0;font:600 16px 'Barlow',sans-serif;border-radius:10px;border:1px solid #2f7de1;background:#0b1f40;color:#fff;padding:10px 12px;outline:none}#mpemo .mpemin input:focus{border-color:#7cc7ff}
+#mpemo .mpemin button{padding:0 16px;border-radius:10px;border:0;background:#2a6fd6;color:#fff;font:800 15px 'Barlow Condensed',sans-serif;letter-spacing:.12em;cursor:pointer}
+#mpemo .mpemb{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding:10px 12px 16px;display:flex;flex-direction:column;gap:8px}#mpemo .mpemb .mpemog{display:flex;flex-wrap:wrap;gap:6px}#mpemo .mpemb .mpemog i{width:100%;margin-top:4px}
+#mpemo .mpemb button{padding:8px 12px;border-radius:9px;border:1px solid rgba(124,199,255,.45);background:#12305a;color:#fff;font:600 14px 'Barlow',sans-serif;cursor:pointer}#mpemo .mpemb button:active{background:#2a6fd6}
+#mpturn{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:65;pointer-events:none;display:none;align-items:center;gap:10px;padding:6px 16px 7px;border-radius:99px;background:rgba(6,16,36,.9);border:2px solid #7cc7ff;color:#fff;white-space:nowrap}#mpturn.y{border-color:#f3c84a}#mpturn i{font:800 12px 'Barlow Condensed',sans-serif;letter-spacing:.22em;font-style:normal;color:#7cc7ff}#mpturn.y i{color:#f3c84a}#mpturn b{font:800 17px 'Barlow Condensed',sans-serif;letter-spacing:.06em}`; document.head.appendChild(css); }
+const MP_CHAT_ICON = '<svg viewBox="0 0 24 24"><path d="M4 3.5h16a2.5 2.5 0 0 1 2.5 2.5v9A2.5 2.5 0 0 1 20 17.5h-9.3L6 21.2v-3.7H4A2.5 2.5 0 0 1 1.5 15V6A2.5 2.5 0 0 1 4 3.5z" fill="#fff"/><circle cx="7.6" cy="10.6" r="1.35" fill="#0a2a66"/><circle cx="12" cy="10.6" r="1.35" fill="#0a2a66"/><circle cx="16.4" cy="10.6" r="1.35" fill="#0a2a66"/></svg>';
 function mpEmoBar() { let el = document.getElementById('mpemo'); const show = MP.joined && MP.opp && !MP.opp.gone && ((G.r && G.r.mp && G.scr === 'game') || G.mode === 'spec' && G.scr === 'game' || (G.scr === 'summary' && MP.myR));
   if (!show) { if (el) el.remove(); return; }
-  if (!el) { el = document.createElement('div'); el.id = 'mpemo'; el.innerHTML = `<button class="mpemob" data-e="open">CHAT</button><div class="mpemol">${MP_EMO_GROUPS.map(([gn, ks]) => `<div class="mpemog"><i>${gn}</i>${ks.map(k => `<button data-e="${k}">${MP_EMO[k]}</button>`).join('')}</div>`).join('')}</div>`; document.body.appendChild(el);
-    el.addEventListener('pointerdown', e => { e.stopPropagation(); const b = e.target.closest('[data-e]'); if (!b) return; e.preventDefault(); const k = b.dataset.e; if (k === 'open') { el.classList.toggle('open'); return; }
-      if (Date.now() - (MP.emoT || 0) < 1500) return; MP.emoT = Date.now(); mpBcast('emo', { id: MP.myId, k }); el.classList.remove('open'); mpBubble('You', MP_EMO[k]); }); } }
+  if (!el) { el = document.createElement('div'); el.id = 'mpemo'; el.innerHTML = `<button class="mpemob" data-e="open" aria-label="Chat">${MP_CHAT_ICON}</button><div class="mpemol"><div class="mpemh"><b>CHAT</b><button data-e="close" aria-label="Close">&times;</button></div><div class="mpemin"><input id="mpemt" maxlength="60" placeholder="Type your own message…" autocomplete="off"><button data-e="send">SEND</button></div><div class="mpemb">${MP_EMO_GROUPS.map(([gn, ks]) => `<div class="mpemog"><i>${gn}</i>${ks.map(k => `<button data-e="${k}">${esc(MP_EMO[k])}</button>`).join('')}</div>`).join('')}</div></div>`; document.body.appendChild(el);
+    const inp = el.querySelector('#mpemt'), sendTyped = () => { if (mpSay(inp.value)) { inp.value = ''; el.classList.remove('open'); } };
+    inp.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); sendTyped(); } }); inp.addEventListener('keyup', e => e.stopPropagation()); inp.addEventListener('keypress', e => e.stopPropagation());
+    for (const ev of ['wheel', 'touchmove', 'touchstart']) el.addEventListener(ev, e => e.stopPropagation(), { passive: true });
+    el.addEventListener('pointerdown', e => { e.stopPropagation(); const b = e.target.closest('[data-e]'); if (!b) return; e.preventDefault(); const k = b.dataset.e; if (k === 'open') { el.classList.toggle('open'); if (el.classList.contains('open')) setTimeout(() => inp.focus(), 50); return; } if (k === 'close') { el.classList.remove('open'); return; } if (k === 'send') { sendTyped(); return; }
+      if (mpSay(MP_EMO[k], k)) el.classList.remove('open'); }); } }
+/* who is hitting: you take it in turns, one hole each. The one who is not hitting watches */
+const mpIAmFirst = k => ((k % 2 === 0) === (((MP.cfg0 && MP.cfg0.first) || 'host') === MP.role));
+function mpGateClosed() { const r = G.r; if (G.mode !== 'round' || !r || !r.mp || !MP.started || !MP.opp || MP.opp.gone || !mpAlive()) return false; if ((G.strokes || 0) > 0) return false; const k = r.cur; if (mpIAmFirst(k)) return false; return !(((MP.opp.st && MP.opp.st.done) || 0) > k); }
+{ const _bs = beginShot; beginShot = function () { const r = G.r;
+    if (r && r.mp && G.mode === 'round' && MP.started && MP.opp && (G.strokes || 0) === 0 && !G.mpTurnShown) { /* a new hole */ }
+    if (mpGateClosed()) { G.mpTurn = r.cur; G.phase = 'mpturn'; G.view = 'golfer'; banner(`${esc(MP.opp.name).toUpperCase()} HITS FIRST`, `Watch hole ${r.start + r.cur + 1}, then it is your turn`, '#7cc7ff', 3); updateHUD(); return; }
+    const res = _bs.apply(this, arguments); if (r && r.mp && G.mode === 'round' && MP.started && MP.opp && (G.strokes || 0) === 0 && mpAlive()) banner('YOUR TURN', `${esc(MP.opp.name)} watches hole ${r.start + r.cur + 1}`, '#f3c84a', 2.4); return res; }; }
+function mpTurnCheck() { if (G.mpTurn === undefined) return; if (G.phase !== 'mpturn' || !G.r || !G.r.mp) { if (G.phase !== 'guest') G.mpTurn = undefined; return; } if ((MP.oq || []).some(s => s.hole === G.r.cur)) return;
+  const o = MP.opp; if (!o || o.gone || !mpAlive() || ((o.st && o.st.done) || 0) > G.mpTurn) { G.mpTurn = undefined; hideBanner(); beginShot(); } }
+setInterval(mpTurnCheck, 400);
+setInterval(() => { let el = document.getElementById('mpturn'); const r = G.r, on = r && r.mp && MP.started && MP.opp && G.scr === 'game' && G.mode === 'round' && G.phase !== 'intro';
+  if (!on) { if (el) el.style.display = 'none'; return; } if (!el) { el = document.createElement('div'); el.id = 'mpturn'; document.body.appendChild(el); }
+  const watching = G.phase === 'mpturn' || G.phase === 'guest' || G.mpWait !== undefined, nm = esc(MP.opp.name).toUpperCase(), hole = r.start + r.cur + 1;
+  el.className = watching ? '' : 'y'; el.style.display = 'flex'; el.innerHTML = watching ? `<i>WATCHING</i><b>${nm} · HOLE ${hole}</b>` : `<i>YOUR TURN</i><b>HOLE ${hole} · ${nm} WATCHES</b>`; }, 400);
 setInterval(mpEmoBar, 700);
 /* spectating: after you finish, follow your friend's ball hole by hole and watch every shot */
 function mpSpecHole(hole) { const cfg = MP.cfg0, c = courseById(cfg.courseId); G.pinRng = mpPinRng(hole); const h = genHole(c, hole, cfg.tee); G.pinRng = null; const o = MP.opp && MP.opp.st; renderHole(h);
@@ -19532,7 +19582,7 @@ Object.assign(ACT, {
   mpSpec: () => { const o = MP.opp && MP.opp.st; if (!o || o.fin || !MP.cfg0) return; mpSpecHole(o.hole); },
   mpLeave: () => { mpClose(); MP.room = null; MP.opp = null; MP.status = ''; rerender(); },
   mpCfg: v => { const [k, val] = v.split('|'); MP.cfg[k] = k === 'n' ? +val : val; if (k === 'course' && nHoles(courseById(val)) <= 9) MP.cfg.n = 9; rerender(); },
-  mpStart: () => { if (!MP.opp) return; const c = MP.cfg, cfg = { courseId: c.course, n: Math.min(c.n, nHoles(courseById(c.course))), tee: c.tee, diff: save.settings.diff, wx: weatherOn(c.course, save.day) }; mpBcast('start', { cfg }); mpBegin(cfg); }
+  mpStart: () => { if (!MP.opp) return; const c = MP.cfg, cfg = { courseId: c.course, n: Math.min(c.n, nHoles(courseById(c.course))), tee: c.tee, diff: save.settings.diff, wx: weatherOn(c.course, save.day), first: Math.random() < .5 ? 'host' : 'guest' }; mpBcast('start', { cfg }); mpBegin(cfg); }
 });
 
 /* canvases only use a web font once it has loaded, so load the script and serif faces up front (Titleist is always in script) */
