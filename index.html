@@ -5627,7 +5627,7 @@ function shotMods(club, lieT) {
   const skill = shortGame ? g.short : g.acc;
   const B = typeof shotBoost === 'function' ? shotBoost(false) : { dist: 1, zone: 1, spray: 1 }; /* watches and Evoir */
   /* v91: upgrades still help, but they no longer stack into a giant green zone: everything from clubs, gear, caddie, towel and watches together counts for at most +30% */
-  const up0 = (hasGift('towel') ? 1.03 : 1) * (1 + lvl * .07) * (hasGear('glove') ? 1.06 : 1) * (cadLvl() >= 6 ? 1.1 : cadLvl() >= 5 ? 1.05 : 1) * B.zone, up = Math.min(1.3, 1 + (up0 - 1) * .5);
+  const up0 = (hasGift('towel') ? 1.03 : 1) * (1 + lvl * .07) * (hasGear('glove') ? 1.06 : 1) * (typeof jpOwn === 'function' && jpOwn('omamori') ? 1.04 : 1) * (cadLvl() >= 6 ? 1.1 : cadLvl() >= 5 ? 1.05 : 1) * B.zone, up = Math.min(1.3, 1 + (up0 - 1) * .5);
   const zone = .053 * D.zone * Math.max(.22 + skU(skill) * 1.2, .5 + skU(skill) * .92) /* v86: bigger green zone for low stats, same at 10 */ / Math.sqrt(club.err) / le * (1 - .3 * fat) * up * st.zone * (G.gum ? 1.5 : 1) * (shortGame ? 1.35 : 1) * (jc < 0 ? .8 : jc > 0 ? 1.15 : 1) * (G.r && G.r.roll ? 1.12 : 1);
   /* v91: nobody is a robot. Even a perfect strike from the best player with the best gear wanders a little (about a degree, and 2% in distance) */
   const dirF = Math.max(club.putter ? 0 : .0075 * (shortGame ? .7 : 1), dirSig * le * B.spray), distF = Math.max(club.putter ? 0 : .022, distSig);
@@ -8236,7 +8236,7 @@ MODAL.addEventListener('click', e => {
   else if (m === 'yes') { const f = G.confirmFn; closeModal(); if (f) f(); }
   else if (m === 'card') { closeModal(); showCard(); }
   else if (m === 'map') { closeModal(); G.view = 'map'; updateHUD(); }
-  else if (m === 'item') { closeModal(); ({ mull: useMull, bar: useBar, drink: useDrink, gum: useGum, gimme: useGimme, champ: useChamp, shake: useShake, moet: useMoet, ggimme: useGGimme, roll: useRoll })[el.dataset.v](); }
+  else if (m === 'item') { closeModal(); (({ mull: useMull, bar: useBar, drink: useDrink, gum: useGum, gimme: useGimme, champ: useChamp, shake: useShake, moet: useMoet, ggimme: useGGimme, roll: useRoll })[el.dataset.v] || (() => jpUse(el.dataset.v)))(); }
   else if (m === 'trophy') { showTrophy(el.dataset.v); }
   else if (m === 'look') { lookSet(el.dataset.v); }
   else if (m === 'help') { closeModal(); controlsHelp(); }
@@ -16772,7 +16772,7 @@ ACT.tunaTrip = () => { const ownViking = (save.yachts || []).includes('viking');
     <div class="u1">✈ Tokyo: ${tunaJet() ? '<b>your jet</b> (no charge)' : `a ticket, ${priceHTML(TUNA.tokyo)}`}<br>✈ Tokyo to Hakodate: ${priceHTML(TUNA.hakodate)}<br>Hakodate to Oma ferry: ${priceHTML(TUNA.ferry)}<br>Each day: ${ownViking ? `your Viking 82, crew ${priceHTML(TUNA.crew)}` : `an old fishing boat, ${priceHTML(TUNA.boat)}`} (plus any tip)</div>
     <div class="u1 dimtxt">How long are you staying? The room gets cheaper per night the longer you stay.</div>
     <div class="row" style="gap:calc(var(--u)*1.5);flex-wrap:wrap">${[1, 2, 3, 4, 5, 6, 7].map(d => `<button class="btn sm b" data-a="tunaGo" data-v="${d}">${d} DAY${d > 1 ? 'S' : ''} · ${priceHTML(TUNA.stay[d])}</button>`).join('')}</div><button class="btn g" data-m="close">NOT YET</button></div>`); };
-ACT.tunaGo = v => { const d = +v, cost = (tunaJet() ? 0 : TUNA.tokyo) + TUNA.hakodate + TUNA.ferry + TUNA.stay[d]; spend(cost, () => { const T = tunaS(); T.trips++; T.trip = { days: d, day: 0, boatDays: 0 }; persist(); closeModal(); tunaTravel(); }); };
+ACT.tunaGo = v => { const d = +v, cost = (tunaJet() ? 0 : TUNA.tokyo) + (typeof jpPass === 'function' && jpPass() ? 0 : TUNA.hakodate + TUNA.ferry) + TUNA.stay[d]; spend(cost, () => { const T = tunaS(); T.trips++; T.trip = { days: d, day: 0, boatDays: 0 }; persist(); closeModal(); tunaTravel(); }); };
 function tunaTravel() { const steps = [['tokyo', tunaJet() ? 'Your jet touches down at Haneda. Mount Fuji, pink in the dawn.' : 'Twelve hours in a seat, then Haneda. Mount Fuji, pink in the dawn.'], ['hakodate', 'A short hop north. Hakodate: snow on the hills, crab on every menu.'], ['ferry', 'The ferry across the Tsugaru Strait. Grey sea, big swell. Oma on the horizon.'], ['oma', 'Oma. A fishing town at the very top of Honshu, a giant tuna statue on the quay.']];
   let i = 0; const go = () => { if (i >= steps.length) return tunaMorning(); const [id, txt] = steps[i]; showModal(`<div class="col" style="width:calc(var(--u)*320);gap:calc(var(--u)*2.4)"><canvas id="tunaCv" width="720" height="320" style="width:100%;border-radius:calc(var(--u)*2)"></canvas><div class="u1" style="font-size:calc(var(--u)*4.6);text-align:center">${txt}</div><div class="row" style="justify-content:center"><button class="btn y" data-a="tunaNextT">CONTINUE</button></div></div>`); tunaAnim(id); i++; SFX.play(id === 'ferry' ? 'horn' : id === 'oma' ? 'chat' : 'jet'); };
   G.tunaNextT = go; go(); }
@@ -17176,7 +17176,7 @@ const OMA_CSS = `<style>.omascr{background:#0a1016!important;overflow:hidden;pad
 function omaGo(view, extra) { G.oma = Object.assign({ view, t0: performance.now() }, extra || {}); if (typeof modalOpen === 'function' && modalOpen()) closeModal(); showScreen('oma'); }
 const OMA_TRAVEL = [['haneda', 'TOKYO, HANEDA.', () => tunaJet() ? 'Your jet touches down on runway 34R at dawn. Mount Fuji pink over the bay.' : 'Touchdown at Haneda at dawn. Mount Fuji, pink over Tokyo Bay.'], ['train', 'THE HAYABUSA, NORTH.', () => 'Four hours at 320 km/h on the Tohoku Shinkansen, up through the rice country to Shin-Hakodate.'], ['ferry', 'THE TSUGARU STRAIT.', () => 'Ninety minutes on the ferry from Hakodate across to Oma. The bluefin run under these waters.'], ['harbour', 'OMA.', () => omaTogiOn() ? 'The tip of Honshu. Togi introduces you to Captain Sato, who has fished these waters for forty years.' : 'Back in Oma. Captain Sato is waiting on the quay with the Kaiyo Maru.']];
 const omaTopBar = (title, leaveLabel) => `<div class="omatop"><button class="omabtn g" data-a="omaLeave">${leaveLabel || 'HOME'}</button><div class="omattl">${title}</div>${coinsHTML()}</div>`;
-const omaTripCost = d => (tunaJet() ? 0 : TUNA.tokyo) + TUNA.hakodate + TUNA.ferry + TUNA.stay[d];
+const omaTripCost = d => (tunaJet() ? 0 : TUNA.tokyo) + (typeof jpPass === 'function' && jpPass() ? 0 : TUNA.hakodate + TUNA.ferry) + TUNA.stay[d];
 const OMA_FRESH = 3;
 const omaLeft = c => { const T = tunaS(); return T.trip ? OMA_FRESH - (T.trip.day - (c.day || 0)) : OMA_FRESH; };
 const omaFreshTag = c => { const l = omaLeft(c); return l >= 3 ? '<span style="color:#7ee0a6">caught today</span>' : l === 2 ? '<span style="color:#cde6a0">2 days left on ice</span>' : '<span style="color:#ff8a6a">goes off tomorrow</span>'; };
@@ -17231,7 +17231,7 @@ function omaLoop() { const cv = $('omaCv'); if (!cv || cv.dataset.on) return; cv
     const scene = k => { const S = OMA_SCN[k]; x.drawImage(omaCache(k, S.bg), 0, 0); if (S.fg) S.fg(x, t, O); };
     if (O.view === 'travel') { scene(OMA_TRAVEL[O.i || 0][0]); omaFade(x, t); }
     else if (O.view === 'hub' || O.view === 'pick' || O.view === 'mult') scene('hq');
-    else if (O.view === 'day') { scene('harbour'); const T = tunaS(); if ((T.cold || []).length) omaBin(x, 470, 612, .62, T.cold); }
+    else if (O.view === 'day' || O.view === 'tccad') { scene('harbour'); const T = tunaS(); if ((T.cold || []).length) omaBin(x, 470, 612, .62, T.cold); }
     else if (O.view === 'street') { scene('street'); }
     else if (O.view === 'fish') omaFishFrame(x, O, t, dt);
     else if (O.view === 'auction') omaAuctionFrame(x, O, t, dt);
@@ -18460,7 +18460,7 @@ ACT.admQuiet = () => { if (G.admin) { G.admin.quiet = !G.admin.quiet; rerender()
 
 /* v96: friends' net-worth leaderboard. Your net worth = cash + what your cars, yachts, jets and watches cost + fish on ice */
 const netWorth = () => { const sum = (ids, L) => (ids || []).reduce((a, id) => a + (((L || []).find(q => q.id === id) || {}).price || 0), 0);
-  return Math.round((save.coins || 0) + sum(save.carts, CARTS) + sum(save.yachts, YACHTS) + sum(save.jets, typeof JETS !== 'undefined' ? JETS : []) + sum(save.watches, typeof WATCHES !== 'undefined' ? WATCHES : []) + ((save.tuna && save.tuna.cold) || []).reduce((a, c) => a + (c.value || 0), 0)); };
+  return Math.round((save.coins || 0) + sum(save.carts, CARTS) + sum(save.yachts, YACHTS) + sum(save.jets, typeof JETS !== 'undefined' ? JETS : []) + sum(save.watches, typeof WATCHES !== 'undefined' ? WATCHES : []) + ((save.tuna && save.tuna.cold) || []).reduce((a, c) => a + (c.value || 0), 0) + (typeof jpWorth === 'function' ? jpWorth() : 0)); };
 let RICH_NOWORTH = false;
 { const _b = admBeat; admBeat = async function (force) { if (!onReady() || RICH_NOWORTH) return _b(force); try { await onApi('players?on_conflict=id', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: [{ id: devId(), name: (save.name || 'Player').slice(0, 40), coins: Math.round(Math.max(-1e15, Math.min(1e15, save.coins || 0))), worth: netWorth(), updated_at: new Date().toISOString() }] }); } catch (e) { RICH_NOWORTH = true; } return _b(force); }; }
 async function richLoad() { G.rich = { rows: G.rich && G.rich.rows ? G.rich.rows : null }; if (!onReady()) { G.rich.err = 'This copy is offline, so it cannot see your friends.'; if (G.scr === 'online' && G.onTab === 'rich') rerender(); return; }
@@ -20009,7 +20009,7 @@ function tcDecor(x, c, vg, I) { const t = c.t || 0;
   return (clubExtCache[cid] = { cv, sil, ax: cw / 2, ay: gy, S, w: cw, h: chh }); }; }
 
 /* ---------- kimono, hakama and happi coats over the front view ---------- */
-function tcRobe(g, X, Y, k) { const L = g.look, x = DC, P = (a, b) => [X + a * k, Y - b * k];
+function tcRobe(g, X, Y, k, Q) { const L = g.look, x = DC, cT = 54.4 - ((Q && Q.bow) || 0) * .9, P = (a, b) => [X + a * k, Y - b * k];
   const poly = (pts, col) => { x.fillStyle = col; x.beginPath(); pts.forEach((p, i) => { const q = P(p[0], p[1]); i ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1]); }); x.closePath(); x.fill(); };
   if (L.kimono) { const kc = g.c.S, dk = shadeHex(kc, .82);
     poly([[-7.6, 40], [7.6, 40], [6.9, 1.4], [-6.9, 1.4]], kc); poly([[1.2, 40], [7.6, 40], [6.9, 1.4], [3.2, 1.4]], 'rgba(0,0,0,.07)'); /* the robe to the ankles, the right panel crossing over */
@@ -20017,18 +20017,18 @@ function tcRobe(g, X, Y, k) { const L = g.look, x = DC, P = (a, b) => [X + a * k
     poly([[-6.9, 2.6], [6.9, 2.6], [6.9, 1.4], [-6.9, 1.4]], shadeHex(kc, .7)); /* the hem */
     const R = mulberry32(hashStr(kc + (g.name || ''))); for (let i = 0; i < 9; i++) { const px = -6 + R() * 12, py = 4 + R() * 30; for (let p = 0; p < 5; p++) { const a = p * 1.2566, q = P(px + Math.cos(a) * .7, py + Math.sin(a) * .7); x.fillStyle = L.kimono; x.beginPath(); x.arc(q[0], q[1], .55 * k, 0, 6.29); x.fill(); } x.fillStyle = '#f6d36a'; const q = P(px, py); x.beginPath(); x.arc(q[0], q[1], .35 * k, 0, 6.29); x.fill(); } /* sakura on the robe */
     poly([[-7.9, 44.5], [7.9, 44.5], [7.7, 37.5], [-7.7, 37.5]], L.obi || '#d9b24a'); x.fillStyle = 'rgba(0,0,0,.12)'; x.fillRect(...P(-7.7, 38.6), 15.4 * k, .7 * k); x.fillStyle = L.obiK || '#b3121e'; x.fillRect(...P(-7.8, 41.4), 15.6 * k, .8 * k); /* the obi and its cord */
-    for (const sd of [-1, 1]) { x.strokeStyle = '#fbf8f0'; x.lineWidth = .9 * k; x.beginPath(); x.moveTo(...P(sd * 2.4, 57.5)); x.lineTo(...P(sd * -1.2, 44.6)); x.stroke(); } /* the white under-collar, left over right */
-    x.strokeStyle = dk; x.lineWidth = .9 * k; x.beginPath(); x.moveTo(...P(2.4 + .9, 57.2)); x.lineTo(...P(-1.2 + .9, 44.6)); x.stroke(); }
+    for (const sd of [-1, 1]) { x.strokeStyle = '#fbf8f0'; x.lineWidth = .9 * k; x.beginPath(); x.moveTo(...P(sd * 2.4, cT)); x.lineTo(...P(sd * -1.2, 44.6)); x.stroke(); } /* the white under-collar, left over right */
+    x.strokeStyle = dk; x.lineWidth = .9 * k; x.beginPath(); x.moveTo(...P(2.4 + .9, cT - .3)); x.lineTo(...P(-1.2 + .9, 44.6)); x.stroke(); }
   else if (L.hakama) { const hc = L.hakama;
     poly([[-8.4, 40], [8.4, 40], [9.6, 1.4], [-9.6, 1.4]], hc); x.strokeStyle = 'rgba(0,0,0,.28)'; x.lineWidth = .45 * k; x.beginPath(); for (const px of [-5.6, -2.6, 2.6, 5.6]) { x.moveTo(...P(px, 39)); x.lineTo(...P(px * 1.14, 1.6)); } x.stroke();
     x.strokeStyle = 'rgba(255,255,255,.12)'; x.lineWidth = .3 * k; x.beginPath(); for (let px = -8; px < 9; px += 1.3) { x.moveTo(...P(px, 39)); x.lineTo(...P(px * 1.14, 1.6)); } x.stroke(); /* the fine stripes of sendaihira silk */
     poly([[-8.6, 42.5], [8.6, 42.5], [8.4, 39.4], [-8.4, 39.4]], shadeHex(hc, .7));
-    for (const sd of [-1, 1]) { x.strokeStyle = '#fbf8f0'; x.lineWidth = .8 * k; x.beginPath(); x.moveTo(...P(sd * 2.2, 57.5)); x.lineTo(...P(sd * -.4, 47)); x.stroke(); }
+    for (const sd of [-1, 1]) { x.strokeStyle = '#fbf8f0'; x.lineWidth = .8 * k; x.beginPath(); x.moveTo(...P(sd * 2.2, cT)); x.lineTo(...P(sd * -.4, 47)); x.stroke(); }
     x.fillStyle = '#fbf8f0'; for (const sd of [-1, 1]) { const q = P(sd * 1.1, 49); x.beginPath(); x.arc(q[0], q[1], .9 * k, 0, 6.29); x.fill(); } x.strokeStyle = '#fbf8f0'; x.lineWidth = .5 * k; x.beginPath(); x.moveTo(...P(-1.1, 49)); x.lineTo(...P(1.1, 49)); x.stroke(); /* the haori's white himo */ }
-  else if (L.happi) { for (const sd of [-1, 1]) { x.strokeStyle = L.happi; x.lineWidth = 1.6 * k; x.beginPath(); x.moveTo(...P(sd * 3, 57.5)); x.lineTo(...P(sd * 3.6, 36)); x.stroke(); }
+  else if (L.happi) { for (const sd of [-1, 1]) { x.strokeStyle = L.happi; x.lineWidth = 1.6 * k; x.beginPath(); x.moveTo(...P(sd * 3, cT)); x.lineTo(...P(sd * 3.6, 36)); x.stroke(); }
     x.fillStyle = L.happi; x.fillRect(...P(-7.4, 39), 14.8 * k, 1.4 * k); }
 }
-{ const _df = drawGolferFront; drawGolferFront = function (g, X, Y, k, P) { const r = _df.apply(this, arguments); if (g && g.look && (g.look.kimono || g.look.hakama || g.look.happi)) { try { DC.save(); tcRobe(g, X, Y, k); DC.restore(); } catch (e) {} } return r; }; }
+{ const _df = drawGolferFront; drawGolferFront = function (g, X, Y, k, P) { const r = _df.apply(this, arguments); if (g && g.look && (g.look.kimono || g.look.hakama || g.look.happi)) { try { DC.save(); tcRobe(g, X, Y, k, P); DC.restore(); } catch (e) {} } return r; }; }
 
 /* ---------- the people ---------- */
 const TC_PPL = [
@@ -20121,7 +20121,7 @@ function tcTvAd(x, X, Y, W, H, n, t) { x.save(); x.beginPath(); x.rect(X, Y, W, 
    No sign-in: the game posts each finished round under your player name, and the ONLINE screen shows the boards.
    The Supabase project URL and publishable key are built into index.html (build.py), so nobody types anything.
    Talks to Supabase over plain HTTPS, so the game stays one file with no libraries. */
-const ONLINE_BUILD = { url: 'https://opsdfoxewtlrxhxltpjt.supabase.co', key: 'sb_publishable_ZKt6hKUFZPB9iq4UwOREIQ_k5XBC15j' }; /* build.py fills these in */
+const ONLINE_BUILD = { url: '__SUPABASE_URL__', key: '__SUPABASE_PUBLISHABLE_KEY__' }; /* build.py fills these in */
 const ON_LS = 'plg_online_v2';
 const ON = (() => { let o = {}; try { o = JSON.parse(localStorage.getItem(ON_LS) || '{}') || {}; } catch (e) {} return Object.assign({ post: true, pending: [], view: { course: 'ngahinapouri', holes: 9, mode: 'best' } }, o, { rows: null, err: null, busy: false }); })();
 function onSaveLocal() { try { localStorage.setItem(ON_LS, JSON.stringify({ post: ON.post, pending: ON.pending, view: ON.view })); } catch (e) {} }
@@ -20512,10 +20512,10 @@ function chMsgsHtml() { const me = devId(), open = CH.open; const msgs = open ==
   for (const d of msgs) { const dy = day(d.created_at); if (dy && dy !== lastDay) { out += `<div class="cxday"><span>${dy}</span></div>`; lastDay = dy; prev = null; }
     if (d.deleted) { out += `<div class="cxgone"><span>Message deleted${d.deleted_by ? ' by ' + esc(d.deleted_by) : ''}</span>${adm && open === 'all' ? `<button class="cxx" data-a="chAdminDel" data-v="${d.id}|hard">erase</button>` : ''}</div>`; prev = null; continue; }
     const mine = d.from_id === me, grp = prev && prev.from_id === d.from_id && new Date(d.created_at) - new Date(prev.created_at) < 300000;
-    const tools = `${chTime(d.created_at)}${mine ? ` <button class="cxx" data-a="chDel" data-v="${d.id}">delete</button>` : ''}${adm && open === 'all' ? `${mine ? '' : ` <button class="cxx" data-a="chAdminDel" data-v="${d.id}|soft">delete</button>`} <button class="cxx" data-a="chAdminDel" data-v="${d.id}|hard">erase</button>` : ''}`;
+    const tools = `${chTime(d.created_at)}${mine ? ` <button class="cxx" data-a="chDel" data-v="${d.id}">delete</button>` : ` <button class="cxx cxmore" data-a="chMore" data-v="${d.id}" aria-label="More">···</button>`}${adm && open === 'all' ? `${mine ? '' : ` <button class="cxx" data-a="chAdminDel" data-v="${d.id}|soft">delete</button>`} <button class="cxx" data-a="chAdminDel" data-v="${d.id}|hard">erase</button>` : ''}`;
     out += `<div class="cxrow ${mine ? 'me' : ''} ${grp ? 'grp' : ''}">${mine ? '' : (grp ? '<span class="cav sp"></span>' : chAvatar(d.from_name, 9))}<div class="cxbub"><div class="cxbi">${!mine && !grp && open === 'all' ? `<i style="color:${invCol(d.from_name)}">${esc(d.from_name)}</i>` : ''}<span>${esc(d.body)}</span></div><em>${tools}</em></div></div>`; prev = d; }
   return out; }
-const chHeadHtml = () => CH.open === 'all' ? `<span class="cav grp" style="width:calc(var(--u)*11);height:calc(var(--u)*11)">${CH_GROUP_ICON}</span><div><b>Everyone</b><i>Group chat · everyone online can read this</i></div>` : `${chAvatar(CH.names[CH.open] || '?', 11)}<div><b>${esc(CH.names[CH.open] || 'Private message')}</b><i>Private · only you two can read this</i></div>`;
+const chHeadHtml = () => CH.open === 'all' ? `<span class="cav grp" style="width:calc(var(--u)*11);height:calc(var(--u)*11)">${CH_GROUP_ICON}</span><div><b>Everyone</b><i>Group chat · everyone online can read this</i></div>` : `${chAvatar(CH.names[CH.open] || '?', 11)}<div><b>${esc(CH.names[CH.open] || 'Private message')}</b><i>Private · only you two can read this</i></div>${typeof chHeadTools === 'function' ? chHeadTools() : ''}`;
 function chRefresh() { chMarkSeen(); const l = document.getElementById('chList'), m = document.getElementById('chMsgs'), h = document.getElementById('chHead'); if (!m) return; const near = m.scrollHeight - m.scrollTop - m.clientHeight < 90; if (l) l.innerHTML = chListHtml(); if (h) h.innerHTML = chHeadHtml(); m.innerHTML = chMsgsHtml(); if (near || CH.stick) { m.scrollTop = m.scrollHeight; CH.stick = false; } }
 function chMarkSeen() { if (CH.open === 'all') return; const me = devId(), last = CH.dms.filter(d => d.from_id === CH.open && d.to_id === me).reduce((a, d) => Math.max(a, d.id), 0); if (last > (chSeen()[CH.open] || 0)) { chSeen()[CH.open] = last; persist(); } }
 async function chPoll(force) { if (!onReady() || CH.busy || (!force && Date.now() - CH.t < 2500)) return; CH.busy = true; CH.t = Date.now();
@@ -21036,6 +21036,299 @@ const chTop = () => CH.all.reduce((a, m) => Math.max(a, +m.id || 0), 0);
 { const _cp = chPoll; chPoll = async function () { const r = await _cp.apply(this, arguments); const S = chSeen(); if (S.all === undefined && CH.all.length) { S.all = chTop(); persist(); } if (G.scr === 'chat' && CH.open === 'all' && CH.all.length && chTop() > (S.all || 0)) { S.all = chTop(); persist(); } return r; }; }
 { const _cr = chRefresh; chRefresh = function () { const r = _cr.apply(this, arguments); if (G.scr === 'chat' && CH.open === 'all' && CH.all.length) { const S = chSeen(), t = chTop(); if (t > (S.all || 0)) { S.all = t; persist(); } } return r; }; }
 setInterval(() => { if (G.scr !== 'title') return; if (onReady() && !document.hidden && Date.now() - CH.t > 12000) chPoll(true); const el = document.getElementById('chBadge'); if (!el) return; const n = chUnreadAll(), t = n > 99 ? '99+' : String(n); if (el.textContent !== t) el.textContent = t; el.style.display = n ? '' : 'none'; }, 1500);
+
+/* ---------- v127: Japan. Taiheiyo's local caddie; Tsuruya (鶴屋), a general store on Oma's harbour road with food,
+   robes, charms, a katana, and the Nippon Free Pass (free trains, ferry and fish freight in Japan) ---------- */
+
+/* ---- Taiheiyo: your own caddie, or the club's local caddie (Baddie Caddie). Not offered if she is already yours ---- */
+const jpHasBaddie = () => save.caddie === 'baddie' || (save.caddies || []).includes('baddie');
+function jpCadRestore() { const S = save.cadSwap; if (!S) return; save.caddie = S.prev || null; delete save.cadSwap; persist(); }
+{ const _tg = tcGolfDay; tcGolfDay = function () { if (!tcOnTrip()) return; if (jpHasBaddie() || G.tcCadPicked) { G.tcCadPicked = false; return _tg.apply(this, arguments); } omaGo('tccad'); }; }
+function jpTcStart(local) { if (save.coins < tcFee()) { SFX.play('err'); toast(`Need <b>${fmt(tcFee() - save.coins)}</b> more coins`); return; }
+  G.tcCadPicked = true; tcGolfDay(); if (!local || !G.r || G.r.courseId !== TC_ID) return;
+  save.cadSwap = { prev: save.caddie || null }; save.caddie = 'baddie'; G.r.locCad = true; if (save.round) save.round.locCad = true; persist();
+  setTimeout(() => banner('LOCAL CADDIE', 'Baddie Caddie carries your bag today', '#f2a7bd', 2.6), 900); }
+/* she goes back to the club after the round; your own caddie is back on the bag */
+{ const _fr = finishRound; finishRound = function () { const r = _fr.apply(this, arguments); if (save.cadSwap) setTimeout(jpCadRestore, 0); return r; }; }
+setInterval(() => { if (save.cadSwap && G.scr !== 'game' && !(save.round && save.round.locCad && G.scr === 'title' && !G.r)) jpCadRestore(); }, 1000);
+{ const _ab = ACT.tcBackOma; ACT.tcBackOma = function () { jpCadRestore(); return _ab.apply(this, arguments); }; }
+/* a reload mid-round keeps her on the bag; anywhere else she has gone home */
+setTimeout(() => { try { if (save.cadSwap) { if (save.round && save.round.locCad) save.caddie = 'baddie'; else jpCadRestore(); } } catch (e) {} }, 0);
+
+/* ---- the goods ---- */
+const JP_ITEMS = [
+  { id: 'jp_onigiri', cat: 'food', jp: 'おにぎり', name: 'Onigiri', price: 800, en: 30, desc: 'Salmon rice ball in crisp nori. +30 energy.', say: 'Shake. Salmon. I made them at five this morning.' },
+  { id: 'jp_dango', cat: 'food', jp: 'みたらし団子', name: 'Mitarashi dango', price: 600, en: 20, desc: 'Grilled rice dumplings in sweet soy glaze. +20 energy.', say: 'Sweet and salty. Very good with green tea.' },
+  { id: 'jp_ramune', cat: 'food', jp: 'ラムネ', name: 'Ramune', price: 400, en: 15, desc: 'Pop the marble, drink the fizz. +15 energy.', say: 'Push the marble in. Pon! Then drink.' },
+  { id: 'jp_bento', cat: 'food', jp: '駅弁', name: 'Ekiben bento', price: 3000, en: 70, desc: 'A railway box lunch: rice, salmon, tamagoyaki, pickles. +70 energy.', say: 'For the train. Or for the back nine.' },
+  { id: 'jp_matcha', cat: 'food', jp: '抹茶', name: 'Ceremonial matcha', price: 5000, en: 25, focus: true, desc: 'Whisked from Uji leaf. +25 energy and a calm mind: a bigger strike zone on your next full swing.', say: 'From Uji. Whisk slowly. Your swing will be slow too. Good slow.' },
+  { id: 'jp_wagyu', cat: 'food', jp: '和牛サンド', name: 'A5 wagyu sando', price: 40000, en: 100, champ: 5, desc: 'A5 wagyu katsu in soft milk bread. Full energy, and double coins on your next 5 holes.', say: 'A5. The best grade. It melts. Do not drop it in the bunker.' },
+  { id: 'jp_sake', cat: 'food', jp: '大吟醸', name: 'Junmai daiginjo sake', price: 90000, en: 100, champ: 12, desc: 'A bottle from a Niigata brewery, rice polished to half. Full energy, and double coins on your next 12 holes.', say: 'Niigata. Polished rice, cold water. For a big day.' },
+  { id: 'jp_yukata', cat: 'robe', jp: '浴衣', name: 'Indigo yukata', price: 25000, desc: 'A cotton summer robe, indigo with white kasuri dots and a gold obi. Wear it in clubhouses.', say: 'Cotton, dyed in indigo. Cool in summer. Very handsome.' },
+  { id: 'jp_happi', cat: 'robe', jp: '法被', name: 'Festival happi', price: 8000, desc: 'The red festival coat with white lapels. Wear it in clubhouses.', say: 'For matsuri. You will want to carry a shrine.' },
+  { id: 'jp_kimono', cat: 'robe', jp: '絹の着物', name: 'Silk kimono', price: 250000, desc: 'Black silk with hand-painted sakura and a red-and-gold obi. Wear it in clubhouses.', say: 'Kyoto silk, painted by hand. Formal. For a champion.' },
+  { id: 'jp_omamori', cat: 'charm', jp: 'お守り', name: 'Golf omamori', price: 60000, desc: 'A shrine charm for good fortune on the course. +4% strike zone on every full swing, for good.', say: 'From the shrine at Mount Osore. Keep it in your bag. Never open it.' },
+  { id: 'jp_neko', cat: 'charm', jp: '招き猫', name: 'Maneki-neko', price: 350000, desc: 'The beckoning cat, paw raised to wave in luck. The casino leans your way a little, always.', say: 'Left paw calls customers. Right paw calls money. This one... both.' },
+  { id: 'jp_katana', cat: 'charm', jp: '日本刀', name: 'Seki katana', price: 5000000, desc: 'A display katana from a Seki swordsmith, on a lacquered stand. Counts towards your net worth.', say: 'Seki. Seven hundred years of swordsmiths. This is not a toy. It is art.' },
+  { id: 'jp_pass', cat: 'pass', jp: '日本フリーパス', name: 'Nippon Free Pass', price: 500000, desc: 'Free travel anywhere in Japan, for good: the shinkansen and the ferry to Oma, and the truck that takes your catch to the Toyosu auction.', say: 'Green car, every train. The ferry. The fish truck to Tokyo too. Very useful for a fisherman.' }];
+const jpS = () => (save.jp = save.jp || { own: [], robe: null });
+const jpOwn = id => jpS().own.includes(id.startsWith('jp_') ? id : 'jp_' + id);
+const jpPass = () => jpOwn('pass');
+const jpWorth = () => jpOwn('katana') ? 5000000 : 0;
+const jpItem = id => JP_ITEMS.find(i => i.id === id);
+/* the food is used like any other item in a round (it lives in the bag), but is only sold here */
+for (const it of JP_ITEMS) if (it.cat === 'food') ITEMS.push({ id: it.id, name: it.name, price: it.price, ico: it.name[0], desc: it.desc, jp: true });
+{ const _si = shopItems; shopItems = function (tab) { const r = _si.apply(this, arguments); return tab === 'items' && Array.isArray(r) ? r.filter(x => !String(x.id).startsWith('jp_')) : r; }; }
+{ const _iu = itemUses; itemUses = function () { return _iu.apply(this, arguments).filter(u => !u.it.jp || (save.items[u.it.id] || 0) > 0).map(u => { const J = jpItem(u.it.id); if (u.ok && J && G.r && G.r.energy >= 100 && !J.focus && !J.champ) return Object.assign({}, u, { ok: false, why: 'Energy is full' }); if (u.ok && J && J.focus && (G.club && G.club.putter || G.gum)) return Object.assign({}, u, { ok: false, why: G.gum ? 'Already focused' : 'Not for putts' }); return u; }); }; }
+function jpUse(id) { const J = jpItem(id); if (!J || !G.r || (save.items[id] || 0) <= 0) return; save.items[id]--; G.r.energy = Math.min(100, G.r.energy + (J.en || 0));
+  if (J.focus && G.phase === 'aim' && G.club && !G.club.putter) G.gum = true; if (J.champ) G.r.champ = Math.max(G.r.champ || 0, J.champ);
+  SFX.play(J.id === 'jp_sake' || J.id === 'jp_ramune' ? 'pop' : 'gulp'); if (J.champ) confetti(J.id === 'jp_sake' ? 24 : 14);
+  banner(J.jp, J.champ ? `full energy · double coins for ${J.champ} holes` : J.focus ? `+${J.en} energy · a calm swing` : `+${J.en} energy`, '#f2a7bd', 1.6);
+  persist(); if (G.phase === 'aim') { G.mods = shotMods(G.club, G.lie); refreshAim(); } updateHUD(); }
+{ const _dI = drawItemIcon; drawItemIcon = function (id) { if (String(id).startsWith('jp_')) { const x = DC; x.save(); try { jpArt(x, id, 32, 34, .9, 0); } catch (e) {} x.restore(); return; } return _dI.apply(this, arguments); }; }
+/* the cat: a little casino luck, always */
+{ const _cl = casLuckBoost; casLuckBoost = function () { return (_cl.apply(this, arguments) || 0) + (jpOwn('neko') ? .03 : 0); }; }
+
+/* ---- the robes, worn in clubhouses (and in the shop's mirror) ---- */
+const JP_ROBE = {
+  jp_yukata: { look: { kimono: '#e8eef8', obi: '#c9a24a', obiK: '#7a1a1a', sleeve: 'long', nobib: true }, c: { S: '#22345e' } },
+  jp_kimono: { look: { kimono: '#f2b8c8', obi: '#d9b24a', obiK: '#b3121e', sleeve: 'long', nobib: true }, c: { S: '#141418' } },
+  jp_happi: { look: { happi: '#f6f3ea', sleeve: 'long', nobib: true }, c: { S: '#c8202a' } } };
+function jpRobed(g, id) { const R = JP_ROBE[id]; if (!R || !g) return g; const k = '_jr_' + id; if (g[k]) return g[k]; const o = Object.assign({}, g, { look: Object.assign({}, g.look, { qzip: false, brand: null, stripe: null, pattern: null, puffer: false, suit: false, shorts: false, logo: null }, R.look), c: Object.assign({}, g.c, R.c, R.look.kimono ? { p: R.c.S } : {}) }); try { Object.defineProperty(g, k, { value: o, enumerable: false }); } catch (e) {} return o; }
+const jpMeRobe = g => { const id = jpS().robe; return id && g && g.id === save.golfer && (G.scr === 'clubhouse' || G.scr === 'oma') ? id : null; };
+{ const _f = drawGolferFront; drawGolferFront = function (g) { const id = jpMeRobe(g); if (id) { const a = Array.from(arguments); a[0] = jpRobed(g, id); return _f.apply(this, a); } return _f.apply(this, arguments); }; }
+{ const _s = drawGolferSide; drawGolferSide = function (g, X, Y, k) { const id = jpMeRobe(g); if (!id) return _s.apply(this, arguments); const a = Array.from(arguments), gr = a[0] = jpRobed(g, id); const r = _s.apply(this, a);
+  if (gr.look.kimono) { const x = DC, kk = k || 1; x.save(); x.fillStyle = gr.c.S; x.beginPath(); x.moveTo(X - 5.6 * kk, Y - 40 * kk); x.lineTo(X + 5.6 * kk, Y - 40 * kk); x.lineTo(X + 6.8 * kk, Y - 1.4 * kk); x.lineTo(X - 6.8 * kk, Y - 1.4 * kk); x.closePath(); x.fill();
+    x.fillStyle = gr.look.obi; x.fillRect(X - 5.9 * kk, Y - 44.5 * kk, 11.8 * kk, 7 * kk); x.fillStyle = 'rgba(0,0,0,.18)'; x.fillRect(X - 6.8 * kk, Y - 2.6 * kk, 13.6 * kk, 1.2 * kk); x.restore(); }
+  return r; }; }
+
+/* ---- the Nippon Free Pass: Japanese travel is free ---- */
+{ const _tp = ACT.omaToyosu; ACT.omaToyosu = function () { if (!jpPass()) return _tp.apply(this, arguments); const T = tunaS(), n = T.cold.length; if (!n) return; const lots = T.cold.slice(); T.cold = []; persist(); SFX.play('good'); toast('The fish truck rides on your <b>Nippon Free Pass</b>'); omaGo('auction', omaAucInit(lots)); }; }
+
+/* ---------- Tsuruya: the shop ---------- */
+const JP_SPOT = { jp_onigiri: [140, 215], jp_dango: [250, 215], jp_ramune: [140, 318], jp_bento: [250, 318], jp_matcha: [140, 420], jp_wagyu: [250, 420],
+  jp_sake: [478, 366], jp_neko: [570, 372], jp_pass: [792, 380], jp_yukata: [990, 236], jp_kimono: [1065, 236], jp_happi: [1140, 236], jp_omamori: [1010, 434], jp_katana: [1112, 428] };
+const JP_KEEPER = { id: 'tsuru', name: 'Tsuru-san', look: { beard: false, stripe: null, brand: null, pattern: null, qzip: false, puffer: false, suit: false, shorts: false, ghutra: false, hat: 'none', hair: 'bun', fem: true, old: true, slim: true, skirt: true, sleeve: 'long', nobib: true, kimono: '#c9d7e8', obi: '#6a3a5a', obiK: '#d9b24a', build: .9 }, c: { S: '#3a4a6a', p: '#3a4a6a', k: '#f6f3ea', H: '#cfcfcf', s: '#efd2b6', h: '#cfcfcf' } };
+const jpLG = (x, x0, y0, x1, y1, st) => { const g = x.createLinearGradient(x0, y0, x1, y1); st.forEach(([o, c]) => g.addColorStop(o, c)); return g; };
+function jpShopBg(x) { const W = OMA_W, H = OMA_H;
+  x.fillStyle = jpLG(x, 0, 0, 0, 470, [[0, '#3a2516'], [1, '#5a3a22']]); x.fillRect(0, 0, W, 470);
+  /* shoji at the back, lit from the street */ x.fillStyle = jpLG(x, 0, 90, 0, 380, [[0, '#f8ecd0'], [1, '#e8d2a6']]); x.fillRect(330, 96, 620, 290); x.strokeStyle = '#6a4528'; x.lineWidth = 4; x.strokeRect(330, 96, 620, 290);
+  x.lineWidth = 2; for (let i = 1; i < 12; i++) { x.beginPath(); x.moveTo(330 + i * 620 / 12, 96); x.lineTo(330 + i * 620 / 12, 386); x.stroke(); } for (let j = 1; j < 6; j++) { x.beginPath(); x.moveTo(330, 96 + j * 290 / 6); x.lineTo(950, 96 + j * 290 / 6); x.stroke(); }
+  x.fillStyle = 'rgba(70,50,30,.16)'; for (const [sx, sw] of [[420, 40], [700, 52]]) { x.beginPath(); x.ellipse(sx, 330, sw * .35, 52, 0, 0, 6.29); x.fill(); x.fillRect(sx - sw * .22, 270, sw * .44, 40); x.beginPath(); x.arc(sx, 255, 14, 0, 6.29); x.fill(); } /* passers-by in silhouette */
+  /* beams and posts */ x.fillStyle = '#2a1a0e'; x.fillRect(0, 62, W, 26); x.fillStyle = '#3e2714'; x.fillRect(0, 86, W, 8); for (const px of [0, 318, 950, 1268]) { x.fillStyle = '#2e1d10'; x.fillRect(px, 62, 14, 410); }
+  /* the floor: dark boards, then the raised tatami behind the counter */ x.fillStyle = jpLG(x, 0, 470, 0, H, [[0, '#6b4a2e'], [1, '#3a2716']]); x.fillRect(0, 470, W, H - 470); x.strokeStyle = 'rgba(0,0,0,.25)'; x.lineWidth = 2; for (let i = -8; i < 20; i++) { x.beginPath(); x.moveTo(640 + i * 30, 470); x.lineTo(640 + i * 110, H); x.stroke(); }
+  /* left: food shelves */ x.fillStyle = '#4a2f1a'; x.fillRect(40, 130, 280, 340); x.fillStyle = '#5e3c22'; x.fillRect(52, 140, 256, 320);
+  for (const sy of [252, 354, 456]) { x.fillStyle = '#7a5230'; x.fillRect(46, sy, 268, 10); x.fillStyle = 'rgba(0,0,0,.25)'; x.fillRect(52, sy + 10, 256, 6); }
+  x.fillStyle = '#efe4cc'; x.fillRect(64, 148, 232, 30); x.fillStyle = '#2a1a0e'; x.font = '700 20px "Noto Sans JP","WenQuanYi Zen Hei",sans-serif'; x.textAlign = 'center'; x.fillText('食べ物 · FOOD', 180, 170);
+  /* right: the robe rail and the glass cabinet */ x.fillStyle = '#2a1a0e'; x.fillRect(956, 132, 300, 8); x.fillRect(960, 132, 6, 200); x.fillRect(1246, 132, 6, 200);
+  x.fillStyle = '#4a2f1a'; x.fillRect(960, 370, 296, 100); x.fillStyle = 'rgba(200,225,235,.22)'; x.fillRect(968, 378, 280, 64); x.strokeStyle = 'rgba(255,255,255,.35)'; x.lineWidth = 2; x.strokeRect(968, 378, 280, 64); x.beginPath(); x.moveTo(990, 380); x.lineTo(1010, 440); x.stroke();
+  x.fillStyle = '#efe4cc'; x.fillRect(1050, 334, 124, 26); x.fillStyle = '#2a1a0e'; x.font = '700 16px "Noto Sans JP","WenQuanYi Zen Hei",sans-serif'; x.fillText('着物 · ROBES', 1112, 353);
+  /* the hanging sign */ x.fillStyle = '#2a1a0e'; x.fillRect(560, 100, 4, 20); x.fillRect(716, 100, 4, 20); x.fillStyle = jpLG(x, 0, 118, 0, 176, [[0, '#8a5a30'], [1, '#5e3a1c']]); x.fillRect(536, 118, 208, 58); x.strokeStyle = '#2a1a0e'; x.lineWidth = 4; x.strokeRect(536, 118, 208, 58);
+  x.fillStyle = '#f4e4b8'; x.font = '900 36px "Noto Sans JP","WenQuanYi Zen Hei",sans-serif'; x.fillText('鶴屋', 640, 160); x.font = '700 11px "Barlow Condensed",sans-serif'; x.fillStyle = '#e8c873'; x.fillText('TSURUYA · SINCE 1921', 640, 172);
+  x.textAlign = 'left'; }
+/* the counter, drawn over the shopkeeper */
+function jpCounter(x) { x.fillStyle = jpLG(x, 0, 386, 0, 480, [[0, '#7a4a26'], [1, '#4a2a14']]); x.fillRect(420, 392, 480, 86); x.fillStyle = '#9a6a3a'; x.fillRect(410, 380, 500, 16); x.fillStyle = 'rgba(255,255,255,.12)'; x.fillRect(410, 380, 500, 3);
+  x.strokeStyle = 'rgba(0,0,0,.3)'; x.lineWidth = 2; for (let i = 1; i < 6; i++) { x.beginPath(); x.moveTo(420 + i * 80, 398); x.lineTo(420 + i * 80, 476); x.stroke(); }
+  x.fillStyle = '#c9a24a'; x.beginPath(); x.arc(660, 436, 22, 0, 6.29); x.fill(); x.fillStyle = '#4a2a14'; x.font = '900 24px "Noto Sans JP","WenQuanYi Zen Hei",sans-serif'; x.textAlign = 'center'; x.fillText('鶴', 660, 445); x.textAlign = 'left'; }
+function jpLantern(x, X, Y, t, ph) { const sw = Math.sin(t * 1.1 + ph) * .05; x.save(); x.translate(X, Y); x.rotate(sw); x.fillStyle = '#1a1a1a'; x.fillRect(-1, -40, 2, 40); const g = x.createRadialGradient(0, 30, 4, 0, 30, 40); g.addColorStop(0, '#ffdca0'); g.addColorStop(1, '#d8402a'); x.fillStyle = g; x.beginPath(); x.ellipse(0, 30, 22, 30, 0, 0, 6.29); x.fill();
+  x.strokeStyle = 'rgba(120,20,10,.5)'; x.lineWidth = 1.2; for (let i = -2; i <= 2; i++) { x.beginPath(); x.ellipse(0, 30 + i * 9, 22 * Math.cos(i * .32), 2, 0, 0, 6.29); x.stroke(); } x.fillStyle = '#1a1a1a'; x.fillRect(-12, -2, 24, 5); x.fillRect(-12, 57, 24, 5); x.restore();
+  const gl = x.createRadialGradient(X, Y + 30, 10, X, Y + 30, 160); gl.addColorStop(0, 'rgba(255,190,110,.20)'); gl.addColorStop(1, 'rgba(255,190,110,0)'); x.fillStyle = gl; x.fillRect(X - 160, Y - 130, 320, 320); }
+function jpNoren(x, t) { const cx = 640, y0 = 196, w = 236; for (let i = 0; i < 4; i++) { const px = cx - w / 2 + i * w / 4, sw = Math.sin(t * 1.3 + i * .9) * 4; x.fillStyle = '#1f2f5a'; x.beginPath(); x.moveTo(px + 2, y0); x.lineTo(px + w / 4 - 2, y0); x.lineTo(px + w / 4 - 2 + sw, y0 + 86); x.lineTo(px + 2 + sw, y0 + 86); x.closePath(); x.fill(); }
+  x.fillStyle = '#f6f3ea'; x.font = '900 34px "Noto Sans JP","WenQuanYi Zen Hei",sans-serif'; x.textAlign = 'center'; x.fillText('鶴', 640 - 59 + Math.sin(t * 1.3 + .9) * 2, 252); x.fillText('屋', 640 + 59 + Math.sin(t * 1.3 + 2.7) * 2, 252); x.textAlign = 'left';
+  x.fillStyle = '#2a1a0e'; x.fillRect(cx - w / 2 - 6, y0 - 6, w + 12, 7); }
+/* each item, centred on (X, Y); s = 1 is about 64 px tall. hi = 0..1 highlight */
+function jpArt(x, id, X, Y, s, t) { x.save(); x.translate(X, Y); x.scale(s, s); const rr = (a, b, w, h, r, c) => { x.fillStyle = c; x.beginPath(); x.roundRect ? x.roundRect(a, b, w, h, r) : x.rect(a, b, w, h); x.fill(); };
+  if (id === 'jp_onigiri') { x.fillStyle = '#fbfaf4'; x.beginPath(); x.moveTo(0, -24); x.quadraticCurveTo(26, 14, 22, 20); x.quadraticCurveTo(0, 26, -22, 20); x.quadraticCurveTo(-26, 14, 0, -24); x.fill(); x.fillStyle = '#1c2a1c'; x.fillRect(-12, 4, 24, 19); x.fillStyle = 'rgba(255,255,255,.18)'; x.fillRect(-12, 4, 24, 2); x.fillStyle = '#f08a5a'; x.beginPath(); x.arc(0, -6, 4, 0, 6.29); x.fill(); }
+  else if (id === 'jp_dango') { x.strokeStyle = '#d8b880'; x.lineWidth = 2.4; x.beginPath(); x.moveTo(-22, 22); x.lineTo(20, -22); x.stroke(); for (let i = 0; i < 3; i++) { const cx = -10 + i * 10, cy = 10 - i * 10; x.fillStyle = '#e9c48a'; x.beginPath(); x.arc(cx, cy, 8, 0, 6.29); x.fill(); x.fillStyle = 'rgba(150,80,20,.75)'; x.beginPath(); x.arc(cx, cy - 1.5, 7, 3.4, 6.1); x.fill(); x.fillStyle = 'rgba(255,255,255,.45)'; x.beginPath(); x.arc(cx - 3, cy - 3, 2, 0, 6.29); x.fill(); } }
+  else if (id === 'jp_ramune') { x.fillStyle = 'rgba(160,220,250,.85)'; x.beginPath(); x.moveTo(-8, 26); x.lineTo(-8, 2); x.quadraticCurveTo(-8, -6, -4, -10); x.lineTo(-4, -24); x.lineTo(4, -24); x.lineTo(4, -10); x.quadraticCurveTo(8, -6, 8, 2); x.lineTo(8, 26); x.closePath(); x.fill(); x.fillStyle = '#1f78c8'; x.fillRect(-8, 6, 16, 12); x.fillStyle = '#fff'; x.font = '900 5px "Noto Sans JP",sans-serif'; x.textAlign = 'center'; x.fillText('ラムネ', 0, 14); x.fillStyle = '#e8f6ff'; x.beginPath(); x.arc(0, -12, 3.2, 0, 6.29); x.fill(); x.fillStyle = '#d33'; x.fillRect(-4, -27, 8, 4); }
+  else if (id === 'jp_bento') { rr(-26, -14, 52, 34, 4, '#1a1a1a'); rr(-24, -12, 48, 30, 3, '#b3121e'); rr(-22, -10, 21, 26, 2, '#fbfaf4'); x.fillStyle = '#d33'; x.beginPath(); x.arc(-11.5, 3, 3, 0, 6.29); x.fill(); rr(1, -10, 21, 12, 2, '#f2a37a'); rr(1, 4, 10, 12, 2, '#f6d860'); rr(12, 4, 10, 12, 2, '#7ab24a'); x.fillStyle = '#c9a24a'; x.fillRect(-28, -2, 56, 2.5); }
+  else if (id === 'jp_matcha') { x.fillStyle = '#2f4a2a'; x.beginPath(); x.moveTo(-22, -4); x.quadraticCurveTo(-22, 22, 0, 22); x.quadraticCurveTo(22, 22, 22, -4); x.closePath(); x.fill(); x.fillStyle = '#7cb342'; x.beginPath(); x.ellipse(0, -4, 22, 6, 0, 0, 6.29); x.fill(); x.fillStyle = '#a5d36a'; x.beginPath(); x.ellipse(-3, -5, 10, 2.6, 0, 0, 6.29); x.fill();
+    x.strokeStyle = '#d8c090'; x.lineWidth = 1.2; for (let i = -3; i <= 3; i++) { x.beginPath(); x.moveTo(16 + i, -16); x.lineTo(14 + i * 1.6, -30); x.stroke(); } rr(12, -18, 8, 6, 2, '#c8a870'); }
+  else if (id === 'jp_wagyu') { rr(-26, -8, 52, 30, 3, '#f6efe0'); x.fillStyle = '#fbf6ea'; x.fillRect(-26, -12, 52, 6); x.fillStyle = '#b8783a'; x.fillRect(-24, -6, 48, 14); x.fillStyle = '#d98a8a'; x.fillRect(-24, -1, 48, 5); x.fillStyle = 'rgba(255,255,255,.5)'; for (let i = 0; i < 9; i++) x.fillRect(-22 + i * 5.3, -.5, 2.2, 1); x.fillStyle = '#fbf6ea'; x.fillRect(-26, 8, 52, 10); x.strokeStyle = 'rgba(0,0,0,.1)'; x.strokeRect(-26, -12, 52, 30); x.fillStyle = '#c9a24a'; x.font = '800 7px "Barlow Condensed",sans-serif'; x.textAlign = 'center'; x.fillText('A5', 18, -14); }
+  else if (id === 'jp_sake') { rr(-9, -10, 18, 40, 5, jpLG(x, 0, -10, 0, 30, [[0, '#2e5a8a'], [1, '#13304e']])); x.fillStyle = '#2e5a8a'; x.beginPath(); x.moveTo(-5, -10); x.lineTo(-4, -26); x.lineTo(4, -26); x.lineTo(5, -10); x.fill(); rr(-4.5, -32, 9, 7, 1.5, '#c9a24a'); rr(-7, 0, 14, 22, 1, '#f6efe0'); x.fillStyle = '#1a1a1a'; x.font = '900 7px "Noto Sans JP",sans-serif'; x.textAlign = 'center'; x.fillText('大', 0, 8); x.fillText('吟', 0, 15); x.fillText('醸', 0, 22); x.fillStyle = 'rgba(255,255,255,.3)'; x.fillRect(-6, -8, 2, 34); }
+  else if (id === 'jp_yukata' || id === 'jp_kimono' || id === 'jp_happi') { const R = JP_ROBE[id], c = R.c.S, long = id !== 'jp_happi'; x.strokeStyle = '#2a1a0e'; x.lineWidth = 2; x.beginPath(); x.moveTo(-24, -40); x.lineTo(24, -40); x.stroke(); x.fillStyle = c;
+    x.beginPath(); x.moveTo(-30, -36); x.lineTo(30, -36); x.lineTo(30, -14); x.lineTo(16, -14); x.lineTo(long ? 20 : 17, long ? 50 : 18); x.lineTo(long ? -20 : -17, long ? 50 : 18); x.lineTo(-16, -14); x.lineTo(-30, -14); x.closePath(); x.fill();
+    if (R.look.kimono) { const Rr = mulberry32(hashStr(id)); for (let i = 0; i < (id === 'jp_kimono' ? 12 : 26); i++) { const px = -18 + Rr() * 36, py = -32 + Rr() * 80; if (py > 50 - 2 || (Math.abs(px) > 16 && py > -14)) continue; x.fillStyle = R.look.kimono; if (id === 'jp_kimono') { for (let p = 0; p < 5; p++) { const a = p * 1.2566; x.beginPath(); x.arc(px + Math.cos(a) * 2, py + Math.sin(a) * 2, 1.6, 0, 6.29); x.fill(); } x.fillStyle = '#f6d36a'; x.beginPath(); x.arc(px, py, .9, 0, 6.29); x.fill(); } else x.fillRect(px, py, 2.2, 2.2); } x.fillStyle = R.look.obi; x.fillRect(-17, 2, 34, 9); x.fillStyle = R.look.obiK; x.fillRect(-17, 6, 34, 1.6); }
+    x.strokeStyle = R.look.happi || '#fbf8f0'; x.lineWidth = R.look.happi ? 4 : 2.4; x.beginPath(); x.moveTo(-6, -36); x.lineTo(5, long ? 2 : 18); x.moveTo(6, -36); x.lineTo(-2, -12); x.stroke();
+    if (R.look.happi) { x.fillStyle = '#f6f3ea'; x.font = '900 12px "Noto Sans JP",sans-serif'; x.textAlign = 'center'; x.fillText('祭', -11, -2); } }
+  else if (id === 'jp_omamori') { x.strokeStyle = '#c9a24a'; x.lineWidth = 1.6; x.beginPath(); x.moveTo(-4, -26); x.quadraticCurveTo(0, -34, 4, -26); x.stroke(); rr(-12, -24, 24, 40, 3, '#b3121e'); x.fillStyle = '#c9a24a'; x.fillRect(-12, -18, 24, 2); x.beginPath(); x.moveTo(-12, 16); x.lineTo(0, 24); x.lineTo(12, 16); x.fill(); x.fillStyle = '#f4dc8a'; x.font = '900 8px "Noto Sans JP",sans-serif'; x.textAlign = 'center'; x.fillText('御', 0, -4); x.fillText('守', 0, 7); }
+  else if (id === 'jp_neko') { const wave = Math.sin(t * 3) * .35; x.fillStyle = '#fbfaf4'; x.beginPath(); x.ellipse(0, 12, 17, 15, 0, 0, 6.29); x.fill(); x.beginPath(); x.arc(0, -10, 14, 0, 6.29); x.fill(); x.beginPath(); x.moveTo(-13, -16); x.lineTo(-10, -28); x.lineTo(-3, -22); x.fill(); x.beginPath(); x.moveTo(13, -16); x.lineTo(10, -28); x.lineTo(3, -22); x.fill();
+    x.fillStyle = '#f2a7bd'; x.beginPath(); x.moveTo(-11, -18); x.lineTo(-9.5, -25); x.lineTo(-6, -21); x.fill(); x.fillStyle = '#1a1a1a'; x.beginPath(); x.arc(-5, -10, 1.6, 0, 6.29); x.arc(5, -10, 1.6, 0, 6.29); x.fill(); x.strokeStyle = '#1a1a1a'; x.lineWidth = .9; x.beginPath(); x.moveTo(-2, -5); x.quadraticCurveTo(0, -3, 2, -5); x.stroke();
+    x.fillStyle = '#d33'; x.fillRect(-12, 0, 24, 3); x.fillStyle = '#f2c84a'; x.beginPath(); x.arc(0, 4, 3, 0, 6.29); x.fill(); x.fillStyle = '#e8c048'; rr(-8, 12, 16, 10, 2, '#e8c048'); x.fillStyle = '#7a5a1a'; x.font = '900 6px "Noto Sans JP",sans-serif'; x.textAlign = 'center'; x.fillText('千万', 0, 19.5);
+    x.save(); x.translate(13, -4); x.rotate(-.5 + wave); x.fillStyle = '#fbfaf4'; x.beginPath(); x.ellipse(0, -9, 5, 10, 0, 0, 6.29); x.fill(); x.fillStyle = '#f2a7bd'; x.beginPath(); x.arc(0, -16, 2, 0, 6.29); x.fill(); x.restore(); }
+  else if (id === 'jp_katana') { rr(-34, 14, 68, 8, 2, '#1a1010'); rr(-30, 2, 6, 14, 1, '#1a1010'); rr(24, 2, 6, 14, 1, '#1a1010'); x.fillStyle = '#b3121e'; x.fillRect(-34, 14, 68, 1.4);
+    x.save(); x.rotate(-.06); x.fillStyle = '#16100c'; x.beginPath(); x.moveTo(-14, -1); x.quadraticCurveTo(10, -4, 40, -10); x.lineTo(40, -6); x.quadraticCurveTo(10, 0, -14, 3); x.fill(); x.fillStyle = '#c9a24a'; x.fillRect(-16, -3, 3, 8); rr(-38, -2, 22, 5, 2, '#2a1a0e'); x.strokeStyle = '#efe4cc'; x.lineWidth = .8; for (let i = 0; i < 6; i++) { x.beginPath(); x.moveTo(-36 + i * 3.4, -2); x.lineTo(-34 + i * 3.4, 3); x.stroke(); } x.restore(); }
+  else if (id === 'jp_pass') { x.save(); x.rotate(-.08); rr(-30, -19, 60, 38, 4, jpLG(x, -30, -19, 30, 19, [[0, '#1d7a4a'], [.55, '#0f5a34'], [1, '#c9a24a']])); x.strokeStyle = 'rgba(255,255,255,.5)'; x.lineWidth = .8; x.strokeRect(-27, -16, 54, 32); x.fillStyle = '#fff'; x.font = '900 6.4px "Noto Sans JP",sans-serif'; x.textAlign = 'left'; x.fillText('日本フリーパス', -24, -5); x.font = '800 6px "Barlow Condensed",sans-serif'; x.fillText('NIPPON FREE PASS', -24, 3); x.fillStyle = '#f3d37a'; x.fillText('GREEN · ALL LINES', -24, 12);
+    x.fillStyle = '#d33'; x.beginPath(); x.arc(21, 8, 5, 0, 6.29); x.fill(); x.restore(); }
+  x.restore(); }
+function jpShopFrame(x, t) { x.drawImage(omaCache('jpshop', jpShopBg), 0, 0); const O = G.oma || {};
+  jpNoren(x, t); jpLantern(x, 380, 96, t, 0); jpLantern(x, 900, 96, t, 1.7);
+  /* the shopkeeper behind the counter, and you in the mirror of whatever robe you are holding */
+  const DC0 = DC; DC = x; try { drawGolferFront(JP_KEEPER, 690, 472, 2.75, chPose(O.buyT && t - O.buyT < 1.4 ? 'cclap' : 'idle', t)); } catch (e) {} DC = DC0;
+  jpCounter(x);
+  for (const it of JP_ITEMS) { const p = JP_SPOT[it.id], sel = O.sel === it.id, hov = O.hov === it.id, own = it.cat !== 'food' && jpOwn(it.id), bob = sel ? Math.sin(t * 3) * 3 : 0, sc = (it.cat === 'robe' ? 1.0 : it.id === 'jp_katana' ? 1.35 : 1.15) * (sel ? 1.1 : hov ? 1.05 : 1);
+    if (sel || hov) { const g = x.createRadialGradient(p[0], p[1], 6, p[0], p[1], 70); g.addColorStop(0, `rgba(255,220,140,${sel ? .55 : .3})`); g.addColorStop(1, 'rgba(255,220,140,0)'); x.fillStyle = g; x.fillRect(p[0] - 70, p[1] - 70, 140, 140); }
+    jpArt(x, it.id, p[0], p[1] + bob, sc, t);
+    if (own) { x.fillStyle = 'rgba(20,60,30,.9)'; x.beginPath(); x.roundRect ? x.roundRect(p[0] - 26, p[1] + 30, 52, 16, 8) : x.rect(p[0] - 26, p[1] + 30, 52, 16); x.fill(); x.fillStyle = '#9be36b'; x.font = '800 11px "Barlow Condensed",sans-serif'; x.textAlign = 'center'; x.fillText(jpS().robe === it.id ? 'WEARING' : 'OWNED', p[0], p[1] + 42); x.textAlign = 'left'; }
+    else if (it.cat === 'food' && (save.items[it.id] || 0) > 0) { x.fillStyle = 'rgba(0,0,0,.7)'; x.beginPath(); x.arc(p[0] + 28, p[1] - 22, 11, 0, 6.29); x.fill(); x.fillStyle = '#fff'; x.font = '800 12px "Barlow Condensed",sans-serif'; x.textAlign = 'center'; x.fillText('x' + save.items[it.id], p[0] + 28, p[1] - 18); x.textAlign = 'left'; } }
+  /* the price tags hang under the shelves */
+  x.font = '700 12px "Barlow Condensed",sans-serif'; x.textAlign = 'center'; for (const it of JP_ITEMS) { if (it.cat !== 'food' && jpOwn(it.id)) continue; const p = JP_SPOT[it.id], ty = p[1] + (it.cat === 'robe' ? 52 : it.id === 'jp_katana' ? 26 : 38); const lab = '¥ ' + fmt(it.price).replace(/[^\d,.kKmM]/g, ''), lw = Math.max(52, x.measureText(lab).width + 12); x.fillStyle = '#f6efe0'; x.fillRect(p[0] - lw / 2, ty, lw, 15); x.fillStyle = '#7a1a1a'; x.fillText(lab, p[0], ty + 12); } x.textAlign = 'left';
+  /* warm light and a slow drift of dust in it */ x.fillStyle = 'rgba(255,230,180,.05)'; for (let i = 0; i < 26; i++) { const px = (i * 97 + t * 8) % OMA_W, py = 120 + ((i * 53 + t * 5) % 320); x.fillRect(px, py, 2, 2); } }
+const jpSayFor = it => `<b>Tsuru-san:</b> "${it.say}"`;
+function jpPanel() { const O = G.oma || {}, it = jpItem(O.sel); if (!it) return `<div class="say" id="jpSay">${O.say || '<b>Tsuru-san:</b> "いらっしゃいませ! Welcome to Tsuruya. Food, robes, charms... and the travel pass. Look around, touch anything."'}</div>`;
+  const own = it.cat !== 'food' && jpOwn(it.id), can = save.coins >= it.price, n = save.items[it.id] || 0;
+  const act = it.cat === 'robe' && own ? `<button class="omabtn" data-a="jpWear" data-v="${it.id}">${jpS().robe === it.id ? 'TAKE IT OFF' : 'WEAR IT'}</button>` : own ? '<button class="omabtn g" disabled>YOURS</button>' : `<button class="omabtn" data-a="jpBuy" data-v="${it.id}" ${can ? '' : 'disabled'}>BUY<small>${fmt(it.price)}</small></button>`;
+  return `<div class="say" id="jpSay">${O.say || jpSayFor(it)}</div><div class="jpcard"><canvas data-spr="icon" data-id="${it.id}" style="width:calc(var(--u)*16)"></canvas><div><i>${it.jp}</i><b>${esc(it.name)}</b><span>${esc(it.desc)}</span>${it.cat === 'food' ? `<em>In your bag: ${n}</em>` : ''}${!own && !can ? `<em class="r">You need ${fmt(it.price - save.coins)} more</em>` : ''}</div></div>${act}`; }
+const JP_CSS = `<style>.jpcard{display:flex;gap:calc(var(--u)*3);align-items:center;max-width:calc(var(--u)*200);padding:calc(var(--u)*2.4) calc(var(--u)*3.4);border-radius:calc(var(--u)*2.4);background:linear-gradient(160deg,rgba(60,36,20,.94),rgba(24,14,8,.96));border:1px solid rgba(232,200,115,.55);box-shadow:0 calc(var(--u)*2) calc(var(--u)*8) rgba(0,0,0,.5)}
+.jpcard i{display:block;font:700 calc(var(--u)*4) 'Noto Sans JP','WenQuanYi Zen Hei',sans-serif;font-style:normal;color:#e8c873}.jpcard b{display:block;font:800 calc(var(--u)*6.4) 'Barlow Condensed',sans-serif;color:#fff;text-transform:uppercase;line-height:1}.jpcard span{display:block;font:500 calc(var(--u)*3.5) 'Barlow',sans-serif;color:#e8dcc8;line-height:1.3;margin-top:calc(var(--u)*.8)}.jpcard em{display:block;font:700 calc(var(--u)*3.4) 'Barlow Condensed',sans-serif;font-style:normal;letter-spacing:.08em;color:#9be36b;margin-top:calc(var(--u)*.8)}.jpcard em.r{color:#ff9b8a}
+.jphint{position:absolute;left:50%;top:calc(var(--u)*17);transform:translateX(-50%);z-index:3;padding:calc(var(--u)*1.2) calc(var(--u)*4);border-radius:99px;background:rgba(20,12,6,.7);font:700 calc(var(--u)*3.6) 'Barlow Condensed',sans-serif;letter-spacing:.16em;color:#e8c873;pointer-events:none}
+#jsCv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer}.omascr.jp .omabot{background:linear-gradient(180deg,rgba(12,6,2,0),rgba(12,6,2,.9) 40%)}</style>`;
+const jpFit = (w, h) => Math.min(Math.max(w / OMA_W, h / OMA_H), w / 1120);
+function jpShopLoop() { const cv = $('jsCv'); if (!cv || cv.dataset.on) return; cv.dataset.on = 1; const x = cv.getContext('2d'); let tf = null;
+  const map = e => { const r = cv.getBoundingClientRect(), w = r.width, h = r.height, s = jpFit(w, h); return [(e.clientX - r.left - (w - OMA_W * s) / 2) / s, (e.clientY - r.top - (h - OMA_H * s) / 2) / s]; };
+  const hit = e => { const [px, py] = map(e); let best = null, bd = 62; for (const it of JP_ITEMS) { const p = JP_SPOT[it.id], d = Math.hypot(px - p[0], (py - p[1]) * (it.cat === 'robe' ? .6 : 1)); if (d < bd) { bd = d; best = it.id; } } return best; };
+  cv.addEventListener('pointermove', e => { const O = G.oma; if (O) O.hov = hit(e); });
+  cv.addEventListener('pointerdown', e => { const O = G.oma, id = hit(e); if (!O || !id) return; O.sel = id; O.say = null; SFX.play('ui'); const b = document.querySelector('.omabot'); if (b) b.innerHTML = jpPanel(); if (b) hydrate(b); });
+  const loop = () => { if (!cv.isConnected || G.scr !== 'oma') return; const now = performance.now(), t = (now - ((G.oma && G.oma.t0) || 0)) / 1000;
+    const r = cv.getBoundingClientRect(), dpr = Math.min(1.5, devicePixelRatio || 1), w = Math.max(2, Math.round(r.width * dpr)), h = Math.max(2, Math.round(r.height * dpr)); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } const s = jpFit(w, h); x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = '#1a0f07'; x.fillRect(0, 0, w, h); x.setTransform(s, 0, 0, s, (w - OMA_W * s) / 2, (h - OMA_H * s) / 2); x.imageSmoothingEnabled = true;
+    jpShopFrame(x, t); if (t < .5) { x.fillStyle = `rgba(0,0,0,${1 - t * 2})`; x.fillRect(0, 0, OMA_W, OMA_H); } requestAnimationFrame(loop); }; loop(); }
+
+/* ---- the extra Oma views: the caddie choice, the shop ---- */
+{ const _so = SCR.oma; SCR.oma = function () { const O = G.oma;
+  if (O && O.view === 'tccad') { const own = CADDIES.find(c => c.id === save.caddie), bad = CADDIES.find(c => c.id === 'baddie'), fee = tcFee(); setTimeout(omaLoop, 0);
+    return `<div class="scr omascr">${OMA_CSS}<canvas id="omaCv"></canvas>${omaTopBar('TAIHEIYO CLUB · WHO CARRIES YOUR BAG?', 'BACK')}<div class="omamid"><div class="omah">WHO CARRIES YOUR BAG?</div><div class="omasub">The green fee is ${fmt(fee)} either way. The club's local caddie knows every borrow on these greens.</div><div class="omacards">
+      <button class="omacard" data-a="jpCadOwn"><div style="display:flex;justify-content:center">${own ? sprTag('caddie', own.id, 26) : sprTag('golfer', save.golfer, 22)}</div><b>${own ? 'YOUR CADDIE · ' + esc(own.name.split(' ')[0].toUpperCase()) : 'NO CADDIE'}</b><em>${own ? 'Level ' + own.lvl : 'you pick your own clubs'}</em><i>${own ? 'The one who knows your game.' : 'Just you and the bag.'}</i></button>
+      <button class="omacard pri" data-a="jpCadLocal"><div style="display:flex;justify-content:center">${bad ? sprTag('caddie', 'baddie', 26) : ''}</div><b>LOCAL CADDIE · BADDIE CADDIE</b><em>Taiheiyo's own · for today</em><i>${bad ? esc(bad.perk) : ''} She goes back to the club after the round.</i></button></div></div><div class="omabot"><div class="say"><b>Starter:</b> "Ohayo gozaimasu. You may take our caddie today. She is... famous."</div></div></div>`; }
+  if (O && O.view === 'jshop') { setTimeout(jpShopLoop, 0); return `<div class="scr omascr jp">${OMA_CSS}${JP_CSS}<canvas id="jsCv"></canvas>${omaTopBar('鶴屋 TSURUYA · GENERAL STORE', 'BACK')}<div class="jphint">TAP ANYTHING ON THE SHELVES</div><div class="omabot">${jpPanel()}</div></div>`; }
+  let h = _so.apply(this, arguments);
+  if (O && O.view === 'day' && tunaS().trip && h.includes('data-a="omaRest"')) h = h.replace('<button class="omacard" data-a="omaRest">', `<button class="omacard" data-a="jpShop"><b>TSURUYA 鶴屋</b><em>the general store</em><i>Food for the boat, robes, charms, a katana, and the Nippon Free Pass. Doesn't use the day.</i></button><button class="omacard" data-a="omaRest">`).replace('<div class="omacards">', '<style>.omacards.jp7{grid-template-columns:repeat(7,1fr);max-width:calc(var(--u)*420)}.omacards.jp7 .omacard i{font-size:calc(var(--u)*3.3)}</style><div class="omacards jp7">');
+  if (jpPass()) h = h.replace(/(<em>)([^<]*) freight(<\/em>)/, '$1free freight · pass$3').replace(/Shinkansen [^·]*· ferry [^·]*·/, 'Shinkansen and ferry free with your pass ·');
+  return h; }; }
+/* the scene behind the caddie choice: the club's starter hut, borrowed from Oma's harbour */
+Object.assign(ACT, {
+  jpShop: () => omaGo('jshop', { sel: null }),
+  jpCadOwn: () => jpTcStart(false), jpCadLocal: () => jpTcStart(true),
+  jpBuy: v => { const it = jpItem(v); if (!it || (it.cat !== 'food' && jpOwn(it.id))) return; const O = G.oma;
+    spend(it.price, () => { if (it.cat === 'food') save.items[it.id] = (save.items[it.id] || 0) + 1; else jpS().own.push(it.id); if (it.cat === 'robe' && !jpS().robe) jpS().robe = it.id; if (O) { O.sel = it.id; O.buyT = (performance.now() - O.t0) / 1000; O.say = `<b>Tsuru-san:</b> "${it.cat === 'pass' ? 'ありがとうございます! Every train in Japan is yours now. Show this at the gate.' : it.cat === 'robe' ? 'ありがとうございます! Wear it in the clubhouse. Everybody will look.' : it.id === 'jp_katana' ? 'ありがとうございます. We will ship the stand. Please... be careful.' : 'ありがとうございます! Please come again.'}"`; } });
+    if (it.cat === 'pass' || it.id === 'jp_katana') { confetti(26); } },
+  jpWear: v => { const S = jpS(); if (!jpOwn(v)) return; S.robe = S.robe === v ? null : v; persist(); SFX.play('ui'); if (G.oma) G.oma.say = S.robe ? '<b>Tsuru-san:</b> "Very nice. Wear it in any clubhouse."' : '<b>Tsuru-san:</b> "Back to golf clothes."'; rerender(); } });
+{ const _lv = ACT.omaLeave; ACT.omaLeave = function () { const O = G.oma; if (O && (O.view === 'jshop' || O.view === 'tccad')) return omaGo(tunaS().trip ? 'day' : 'hub'); return _lv.apply(this, arguments); }; }
+
+/* ---------- v127: chat extras. "Is typing" (sent over the live lobby channel, nothing stored), muting people (kept on this
+   device only: their messages, private chats and unread counts disappear for you), and reporting a message. Reports go to a
+   table only the owner can read, and the admin panel has a CHAT REPORTS page to work through them. ---------- */
+const chMutes = () => (save.chMute = save.chMute || {});
+const chMuted = id => !!(id && chMutes()[id]);
+CH.typ = CH.typ || {}; CH.typT = 0;
+
+/* ---- mutes: hide their messages, private chats and unread counts ---- */
+{ const _m = chMsgsHtml; chMsgsHtml = function () { if (CH.open !== 'all' && chMuted(CH.open)) return `<div class="cxempty big"><span class="cxmuteico">${CHX_MUTE_ICON}</span>You muted <b>${esc(chMutes()[CH.open] || 'this player')}</b>.<br>You won't see their messages or get alerts from them.<button class="cxpill" data-a="chUnmute" data-v="${esc(CH.open)}">UNMUTE</button></div>`;
+  const a = CH.all; CH.all = a.filter(m => !chMuted(m.from_id)); try { return _m.apply(this, arguments); } finally { CH.all = a; } }; }
+{ const _c = chConvos; chConvos = function () { return _c.apply(this, arguments).filter(c => !chMuted(c.id)); }; }
+{ const _g = chGroupUnread; chGroupUnread = function () { const a = CH.all; CH.all = a.filter(m => !chMuted(m.from_id)); try { return _g.apply(this, arguments); } finally { CH.all = a; } }; }
+{ const _l = chListHtml; chListHtml = function () { let h = _l.apply(this, arguments); const ms = Object.entries(chMutes()); if (ms.length && !(CH.q || '').trim()) h += `<div class="cxsec">MUTED · ${ms.length}</div>` + ms.map(([id, nm]) => `<div class="cxc cxmrow">${chAvatar(nm, 8)}<div class="cxct"><b>${esc(nm)}</b><i>Muted on this device</i></div><button class="cxpill sm" data-a="chUnmute" data-v="${esc(id)}">UNMUTE</button></div>`).join(''); return h; }; }
+const CHX_MUTE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m23 9-6 6M17 9l6 6"/></svg>';
+const CHX_FLAG_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4M4 4h13l-2 4 2 4H4"/></svg>';
+function chHeadTools() { if (CH.open === 'all') return ''; const m = chMuted(CH.open);
+  return `<div class="cxht"><button class="cxpill ${m ? '' : 'ghost'}" data-a="${m ? 'chUnmute' : 'chMuteAsk'}" data-v="${esc(CH.open)}">${CHX_MUTE_ICON}${m ? 'UNMUTE' : 'MUTE'}</button></div>`; }
+
+/* ---- the "···" menu on someone else's message ---- */
+const CHX_REASONS = [['spam', 'Spam or flooding'], ['abuse', 'Bullying or harassment'], ['hate', 'Hateful or offensive'], ['sexual', 'Sexual or inappropriate'], ['other', 'Something else']];
+const chFind = id => CH.all.concat(CH.dms).find(m => String(m.id) === String(id));
+function chMoreHtml(m, step) { const nm = esc(m.from_name || 'Player'), quote = `<div class="cxq2"><b style="color:${invCol(m.from_name)}">${nm}</b><span>${esc(m.body)}</span></div>`;
+  if (step === 'report') return `<div class="cxsheet">${quote}<div class="cxsh-h">${CHX_FLAG_ICON}REPORT THIS MESSAGE</div><div class="cxsh-s">The owner sees the message, who sent it, and your reason. ${nm} isn't told who reported it.</div><div class="cxreasons">${CHX_REASONS.map(([k, l]) => `<button class="cxreason" data-a="chReport" data-v="${m.id}|${k}">${l}</button>`).join('')}</div><button class="cxsh-x" data-m="close">CANCEL</button></div>`;
+  const muted = chMuted(m.from_id);
+  return `<div class="cxsheet">${quote}<button class="cxopt" data-a="chMoreStep" data-v="${m.id}|report"><span class="cxoi red">${CHX_FLAG_ICON}</span><span><b>Report message</b><i>Send it to the owner to look at</i></span></button>
+    <button class="cxopt" data-a="${muted ? 'chUnmute' : 'chMute'}" data-v="${esc(m.from_id)}|${nm}"><span class="cxoi">${CHX_MUTE_ICON}</span><span><b>${muted ? 'Unmute' : 'Mute'} ${nm}</b><i>${muted ? 'See their messages again' : "Hide their messages and alerts. Only on this device; they won't know."}</i></span></button>
+    <button class="cxsh-x" data-m="close">CANCEL</button></div>`; }
+function chMute(id, nm) { if (!id || id === devId()) return; chMutes()[id] = String(nm || CH.names[id] || 'Player').slice(0, 40); delete CH.typ[id]; persist(); closeModal(); toast(`Muted <b>${esc(chMutes()[id])}</b>. Unmute them from the chat list.`); if (G.scr === 'chat') chRefresh(); }
+Object.assign(ACT, {
+  chMore: v => { const m = chFind(v); if (m) showModal(CHX_CSS + chMoreHtml(m)); },
+  chMoreStep: v => { const [id, st] = String(v).split('|'), m = chFind(id); if (m) showModal(CHX_CSS + chMoreHtml(m, st)); },
+  chMute: v => { const i = String(v).indexOf('|'); chMute(i < 0 ? v : v.slice(0, i), i < 0 ? '' : v.slice(i + 1)); },
+  chMuteAsk: v => confirmBox(`Mute <b>${esc(CH.names[v] || 'this player')}</b>? Their messages and alerts are hidden on this device. They won't know.`, () => chMute(v)),
+  chUnmute: v => { const id = String(v).split('|')[0], nm = chMutes()[id]; delete chMutes()[id]; persist(); closeModal(); if (nm) toast(`<b>${esc(nm)}</b> is unmuted.`); if (G.scr === 'chat') chRefresh(); },
+  chReport: async v => { const [id, why] = String(v).split('|'); closeModal();
+    try { await onApi('rpc/chat_report', { method: 'POST', body: { p_msg: +id, p_me: devId(), p_name: save.name, p_reason: why } }); SFX.play('ui'); toast('Thanks. The report has gone to the owner.'); }
+    catch (e) { toast(/function|schema cache/i.test(e.message) ? 'Reports are not switched on yet. Run supabase/admin.sql in Supabase.' : 'Could not report: ' + esc(e.message)); } } });
+
+/* ---- typing: a ping over the lobby channel at most every 2 s while you type; others show it for 4 s ---- */
+addEventListener('input', e => { const t = e.target; if (!t || t.id !== 'chIn' || !CH.open) return; const now = Date.now();
+  if (t.value.trim() && now - CH.typT > 2000 && typeof lbSend === 'function') { CH.typT = now; lbSend('typ', { id: devId(), name: String(save.name || 'Player').slice(0, 40), to: CH.open }); }
+  else if (!t.value.trim() && CH.typT && typeof lbSend === 'function') { CH.typT = 0; lbSend('typx', { id: devId() }); } });
+{ const _s = ACT.chSend; ACT.chSend = async function () { if (CH.typT && typeof lbSend === 'function') { CH.typT = 0; lbSend('typx', { id: devId() }); } return _s.apply(this, arguments); }; }
+{ const _lm = lbMsg; lbMsg = function (ev, p) { if (ev === 'typ') { const id = String(p.id || '').slice(0, 80), to = String(p.to || ''); if (!id || id === devId() || chMuted(id)) return; if (to !== 'all' && to !== devId()) return;
+    CH.typ[id] = { name: String(p.name || 'Player').slice(0, 40), to, t: Date.now() }; CH.names[id] = CH.names[id] || CH.typ[id].name; chTypPaint(); return; }
+  if (ev === 'typx') { if (CH.typ[p.id]) { delete CH.typ[p.id]; chTypPaint(); } return; }
+  return _lm.apply(this, arguments); }; }
+{ const _cp = chPoll; chPoll = async function () { const r = await _cp.apply(this, arguments); /* a message arriving ends that person's "typing" */
+  let ch = false; for (const id in CH.typ) { const last = CH.all.concat(CH.dms).filter(m => m.from_id === id).reduce((a, m) => Math.max(a, new Date(m.created_at).getTime() || 0), 0); if (last > CH.typ[id].t - 1500) { delete CH.typ[id]; ch = true; } } if (ch) chTypPaint(); return r; }; }
+function chTypers() { const now = Date.now(), me = devId(), out = []; for (const id in CH.typ) { const e = CH.typ[id]; if (now - e.t > 4200) { delete CH.typ[id]; continue; } if (CH.open === 'all' ? e.to === 'all' : (id === CH.open && e.to === me)) out.push(e.name); } return out; }
+function chTypPaint() { const el = document.getElementById('chTyping'); if (!el) return; const n = chTypers(), dots = '<span class="cxdots"><i></i><i></i><i></i></span>';
+  const txt = !n.length ? '' : n.length === 1 ? `<b>${esc(n[0])}</b> is typing` : n.length === 2 ? `<b>${esc(n[0])}</b> and <b>${esc(n[1])}</b> are typing` : `<b>${esc(n[0])}</b> and ${n.length - 1} others are typing`;
+  const key = n.join('|'); if (el.dataset.k === key) return; el.dataset.k = key; el.classList.toggle('on', !!n.length); if (n.length) el.innerHTML = dots + `<span>${txt}</span>`; }
+setInterval(() => { if (G.scr === 'chat') chTypPaint(); }, 500);
+{ const _sc = SCR.chat; SCR.chat = function () { return _sc.apply(this, arguments).replace('<div class="cxi">', `${CHX_CSS}<div class="cxtyping" id="chTyping"></div><div class="cxi">`); }; }
+{ const _o = ACT.chOpen; ACT.chOpen = function () { const r = _o.apply(this, arguments); if (CH.typT && typeof lbSend === 'function') { CH.typT = 0; lbSend('typx', { id: devId() }); } return r; }; }
+
+const CHX_CSS = `<style>
+.cxtyping{height:0;overflow:hidden;display:flex;align-items:center;gap:calc(var(--u)*2.4);padding:0 calc(var(--u)*5);font:600 calc(var(--u)*3.8) 'Barlow',sans-serif;color:#9ab3d4;transition:height .18s}.cxtyping.on{height:calc(var(--u)*8)}.cxtyping b{color:#dbe9ff}
+.cxdots{display:inline-flex;gap:calc(var(--u)*.9);background:rgba(255,255,255,.1);border-radius:99px;padding:calc(var(--u)*1.5) calc(var(--u)*2.4)}.cxdots i{width:calc(var(--u)*1.5);height:calc(var(--u)*1.5);border-radius:50%;background:#cfe0f7;animation:cxdot 1.1s infinite ease-in-out}.cxdots i:nth-child(2){animation-delay:.16s}.cxdots i:nth-child(3){animation-delay:.32s}
+@keyframes cxdot{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(calc(var(--u)*-1.2));opacity:1}}
+.cxmore{text-decoration:none!important;font-weight:900!important;letter-spacing:.1em;opacity:.75}.cxmore:hover{opacity:1}
+.cxpill{display:inline-flex;align-items:center;gap:calc(var(--u)*1.4);border:1px solid rgba(124,199,255,.55);background:linear-gradient(135deg,#3b8cff,#1c4fb0);color:#fff;border-radius:99px;padding:calc(var(--u)*1.6) calc(var(--u)*4);font:800 calc(var(--u)*3.6) 'Barlow Condensed',sans-serif;letter-spacing:.12em;cursor:pointer}.cxpill svg{width:calc(var(--u)*4);height:calc(var(--u)*4)}.cxpill.ghost{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.22);color:#cfe0f7}.cxpill.sm{padding:calc(var(--u)*1) calc(var(--u)*2.6);font-size:calc(var(--u)*3)}
+.cxht{margin-left:auto}.cxmrow{cursor:default;opacity:.8}.cxmuteico{width:calc(var(--u)*16);height:calc(var(--u)*16);border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:#9ab3d4}.cxmuteico svg{width:50%;height:50%}
+.cxsheet{display:flex;flex-direction:column;gap:calc(var(--u)*2.4);width:calc(var(--u)*150);max-width:80vw;text-align:left}
+.cxq2{display:flex;flex-direction:column;gap:calc(var(--u)*.8);background:rgba(255,255,255,.07);border-left:calc(var(--u)*1) solid #7cc7ff;border-radius:calc(var(--u)*1.6);padding:calc(var(--u)*2.6) calc(var(--u)*3.6)}.cxq2 b{font:800 calc(var(--u)*3.8) 'Barlow Condensed',sans-serif;letter-spacing:.08em}.cxq2 span{font:600 calc(var(--u)*4.4) 'Barlow',sans-serif;color:#fff;word-break:break-word;max-height:calc(var(--u)*30);overflow:hidden}
+.cxopt{display:flex;align-items:center;gap:calc(var(--u)*3.2);text-align:left;width:100%;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);border-radius:calc(var(--u)*2.4);padding:calc(var(--u)*2.6) calc(var(--u)*3.4);color:#fff;cursor:pointer;font:inherit}.cxopt:hover{background:rgba(255,255,255,.1);border-color:rgba(124,199,255,.5)}
+.cxopt b{display:block;font:800 calc(var(--u)*4.6) 'Barlow Condensed',sans-serif;letter-spacing:.05em}.cxopt i{display:block;font:500 calc(var(--u)*3.4) 'Barlow',sans-serif;font-style:normal;color:#9ab3d4}
+.cxoi{flex:none;width:calc(var(--u)*10);height:calc(var(--u)*10);border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(124,199,255,.16);color:#7cc7ff}.cxoi svg{width:52%;height:52%}.cxoi.red{background:rgba(255,80,96,.16);color:#ff7a88}
+.cxsh-h{display:flex;align-items:center;gap:calc(var(--u)*2);font:800 calc(var(--u)*5) 'Barlow Condensed',sans-serif;letter-spacing:.12em;color:#ff8a96}.cxsh-h svg{width:calc(var(--u)*5);height:calc(var(--u)*5)}.cxsh-s{font:500 calc(var(--u)*3.6) 'Barlow',sans-serif;color:#9ab3d4;line-height:1.45}
+.cxreasons{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1.8)}.cxreason{border:1px solid rgba(255,122,136,.35);background:rgba(255,80,96,.08);color:#ffd9de;border-radius:calc(var(--u)*2);padding:calc(var(--u)*2.6);font:700 calc(var(--u)*3.8) 'Barlow',sans-serif;cursor:pointer;text-align:left}.cxreason:hover{background:rgba(255,80,96,.2);border-color:#ff7a88;color:#fff}.cxreason:last-child{grid-column:1/-1}
+.cxsh-x{align-self:center;border:0;background:none;color:#9ab3d4;font:800 calc(var(--u)*3.8) 'Barlow Condensed',sans-serif;letter-spacing:.16em;padding:calc(var(--u)*2) calc(var(--u)*6);cursor:pointer}.cxsh-x:hover{color:#fff}
+</style>`;
+
+/* ---- admin: CHAT REPORTS, a full page ---- */
+const ARP = { rows: null, err: '', show: 'open', busy: false };
+const arpSecret = () => (G.admin && G.admin.secret) || (G.admHome && G.admHome.secret) || '';
+async function arpLoad() { const sc = arpSecret(); if (!sc || !onReady() || ARP.busy) return; ARP.busy = true;
+  try { ARP.rows = await onApi('rpc/admin_chat_reports', { method: 'POST', body: { p_secret: sc } }) || []; ARP.err = ''; }
+  catch (e) { ARP.rows = ARP.rows || []; ARP.err = /function|schema cache/i.test(e.message) ? 'Reports are not switched on yet. Run supabase/admin.sql in Supabase.' : e.message; }
+  ARP.busy = false; if (G.scr === 'admReports') rerender(); const b = document.getElementById('arpN'); if (b) arpBadge(b); }
+const arpOpen = () => (ARP.rows || []).filter(r => !r.done).length;
+function arpBadge(b) { const n = arpOpen(); b.textContent = n; b.style.display = n ? '' : 'none'; }
+const ARP_LBL = Object.fromEntries(CHX_REASONS);
+SCR.admReports = function () { if (!arpSecret()) return `<div class="scr solid">${hdr('CHAT REPORTS', 'admin')}<div class="cxempty big">Owner only.</div></div>`;
+  if (!ARP.rows && !ARP.busy) setTimeout(arpLoad, 0);
+  const all = ARP.rows || [], rows = all.filter(r => ARP.show === 'open' ? !r.done : r.done), byWho = {}; for (const r of all) if (!r.done) byWho[r.reported_id] = (byWho[r.reported_id] || 0) + 1;
+  const card = r => `<div class="arp ${r.done ? 'done' : ''}"><div class="arp-top">${chAvatar(r.reported_name || '?', 10)}<div class="arp-who"><b>${esc(r.reported_name || 'Player')}</b><i>${byWho[r.reported_id] > 1 ? `<span class="arp-rep">${byWho[r.reported_id]} open reports</span> · ` : ''}${r.to_name ? 'private message to ' + esc(r.to_name) : 'group chat'}</i></div><span class="arp-why r-${esc(r.reason || 'other')}">${esc(ARP_LBL[r.reason] || r.reason || 'Report')}</span></div>
+    <div class="arp-msg">"${esc(r.body || '')}"</div>
+    <div class="arp-meta">Reported by <b>${esc(r.reporter_name || 'Player')}</b> · ${typeof admAgo === 'function' ? admAgo(r.created_at, 'just now') : ''}${r.msg_gone ? ' · <span style="color:#ff9aa5">message already deleted</span>' : ''}</div>
+    <div class="arp-act">${r.msg_gone ? '' : `<button class="btn sm" data-a="arpDel" data-v="${r.id}|soft">DELETE MESSAGE</button><button class="btn sm r" data-a="arpDel" data-v="${r.id}|hard">ERASE</button>`}<button class="btn sm ${r.done ? 'g' : 'y'}" data-a="arpDone" data-v="${r.id}|${r.done ? 0 : 1}">${r.done ? 'REOPEN' : 'DONE'}</button></div></div>`;
+  return `<div class="scr solid arpscr"><style>.arpscr{background:radial-gradient(120% 70% at 50% 0%,#3a1424 0%,#1a0b16 50%,#0a0510 100%)!important}.arpw{flex:1;min-height:0;overflow-y:auto;padding:0 calc(var(--u)*10) calc(var(--u)*8);display:flex;flex-direction:column;gap:calc(var(--u)*3)}
+.arpbar{display:flex;align-items:center;gap:calc(var(--u)*3);flex-wrap:wrap}.arpbar .grow{flex:1}.arpsum{font:600 calc(var(--u)*4) 'Barlow',sans-serif;color:#d9b6c4}
+.arpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(var(--u)*130),1fr));gap:calc(var(--u)*3)}
+.arp{display:flex;flex-direction:column;gap:calc(var(--u)*2.2);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(255,122,150,.28);border-radius:calc(var(--u)*3);padding:calc(var(--u)*3.4) calc(var(--u)*4);box-shadow:0 calc(var(--u)*1.4) calc(var(--u)*5) rgba(0,0,0,.35)}.arp.done{opacity:.6;border-color:rgba(255,255,255,.12)}
+.arp-top{display:flex;align-items:center;gap:calc(var(--u)*2.6)}.arp-who{flex:1;min-width:0}.arp-who b{display:block;font:800 calc(var(--u)*5.4) 'Barlow Condensed',sans-serif;letter-spacing:.05em;color:#fff}.arp-who i{display:block;font:600 calc(var(--u)*3.3) 'Barlow',sans-serif;font-style:normal;color:#c79bb0}.arp-rep{color:#ff7a96;font-weight:800}
+.arp-why{flex:none;font:800 calc(var(--u)*3.2) 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;border-radius:99px;padding:calc(var(--u)*.9) calc(var(--u)*2.8);background:rgba(255,255,255,.1);color:#fff}.arp-why.r-abuse,.arp-why.r-hate{background:#c2263f}.arp-why.r-sexual{background:#8a2bb8}.arp-why.r-spam{background:#b8761c}
+.arp-msg{font:600 calc(var(--u)*4.8) 'Barlow',sans-serif;color:#fff;background:rgba(0,0,0,.28);border-left:calc(var(--u)*1) solid #ff7a96;border-radius:calc(var(--u)*1.4);padding:calc(var(--u)*2.6) calc(var(--u)*3.4);word-break:break-word;line-height:1.4}
+.arp-meta{font:500 calc(var(--u)*3.4) 'Barlow',sans-serif;color:#b996a8}.arp-meta b{color:#f2dbe5}.arp-act{display:flex;gap:calc(var(--u)*2);flex-wrap:wrap;justify-content:flex-end}
+.arpempty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*3);padding:calc(var(--u)*24) 0;font:700 calc(var(--u)*5.6) 'Barlow Condensed',sans-serif;letter-spacing:.08em;color:#c79bb0}.arpempty svg{width:calc(var(--u)*16);height:calc(var(--u)*16);color:#7ee2a8}</style>
+  ${hdr('CHAT REPORTS', 'admin')}<div class="arpw"><div class="arpbar"><div class="seg"><button class="${ARP.show === 'open' ? 'on' : ''}" data-a="arpShow" data-v="open">OPEN · ${all.filter(r => !r.done).length}</button><button class="${ARP.show === 'done' ? 'on' : ''}" data-a="arpShow" data-v="done">DONE · ${all.filter(r => r.done).length}</button></div><span class="arpsum grow">${ARP.err ? `<span style="color:#ff8a8a">${esc(ARP.err)}</span>` : 'Players report messages from the ··· button in chat. Deleting here works like deleting in chat.'}</span><button class="btn sm g" data-a="arpRefresh">REFRESH</button></div>
+  ${!ARP.rows ? '<div class="arpempty">Loading…</div>' : rows.length ? `<div class="arpgrid">${rows.map(card).join('')}</div>` : `<div class="arpempty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>${ARP.show === 'open' ? 'Nothing to look at. All clear.' : 'No finished reports yet.'}</div>`}</div></div>`; };
+Object.assign(ACT, {
+  admReports: () => { ARP.rows = null; showScreen('admReports'); },
+  arpShow: v => { ARP.show = v; rerender(); },
+  arpRefresh: () => { arpLoad(); },
+  arpDone: async v => { const [id, d] = String(v).split('|'); try { await onApi('rpc/admin_chat_report_done', { method: 'POST', body: { p_secret: arpSecret(), p_id: +id, p_done: d === '1' } }); const r = (ARP.rows || []).find(x => String(x.id) === id); if (r) r.done = d === '1'; rerender(); } catch (e) { toast('Could not update: ' + esc(e.message)); } },
+  arpDel: v => { const [id, mode] = String(v).split('|'), r = (ARP.rows || []).find(x => String(x.id) === id); if (!r) return; const hard = mode === 'hard';
+    confirmBox(hard ? `Erase <b>${esc(r.reported_name)}</b>'s message permanently? Nobody will see it existed.` : `Delete <b>${esc(r.reported_name)}</b>'s message? Everyone sees "Message deleted by the owner".`, async () => {
+      try { await onApi('rpc/admin_chat_delete', { method: 'POST', body: { p_secret: arpSecret(), p_id: +r.msg_id, p_hard: hard } }); await onApi('rpc/admin_chat_report_done', { method: 'POST', body: { p_secret: arpSecret(), p_id: +r.id, p_done: true } }); toast('Message removed and the report marked done.'); arpLoad(); }
+      catch (e) { toast('Could not delete: ' + esc(e.message)); } }); } });
+/* the button on the admin panel, with the number of open reports */
+{ const _sa = SCR.admin; SCR.admin = function () { const h = _sa.apply(this, arguments); if (G.admin && G.admin.secret && !ARP.busy && (!ARP.t || Date.now() - ARP.t > 30000)) { ARP.t = Date.now(); setTimeout(arpLoad, 0); }
+  const n = arpOpen(), btn = `<button class="arpbtn" data-a="admReports">${CHX_FLAG_ICON}CHAT REPORTS<span id="arpN" class="arpn"${n ? '' : ' style="display:none"'}>${n}</span></button><style>.arpbtn{display:inline-flex;align-items:center;gap:calc(var(--u)*1.6);border:1px solid rgba(255,122,150,.5);background:linear-gradient(135deg,#6a1f3a,#3a0f22);color:#ffd9e2;border-radius:calc(var(--u)*2);padding:calc(var(--u)*1.6) calc(var(--u)*3.4);font:800 calc(var(--u)*3.8) 'Barlow Condensed',sans-serif;letter-spacing:.1em;cursor:pointer;margin-left:calc(var(--u)*2)}.arpbtn svg{width:calc(var(--u)*4);height:calc(var(--u)*4)}.arpn{background:#ff3b5c;color:#fff;border-radius:99px;padding:0 calc(var(--u)*1.8);font-size:calc(var(--u)*3.4);box-shadow:0 0 calc(var(--u)*2.4) rgba(255,59,92,.7)}</style>`;
+  return h.replace(/(data-v="history">[^<]*<\/button>)/, '$1' + btn); }; }
 
 </script>
 </body>
