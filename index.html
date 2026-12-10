@@ -9217,10 +9217,12 @@ function boot() {
   resize(); addEventListener('resize', () => { resize(); applyRes(); }); applyRes();
   newBg();
   SEL.diff = save.settings.diff;
-  showScreen(save.seenHelp ? 'title' : 'howto');
-  checkAch();
-  requestAnimationFrame(frame);
+  requestAnimationFrame(frame); /* v127: the canvas starts first, and a screen that fails can never leave the game black */
+  try { showScreen(save.seenHelp ? 'title' : 'howto'); } catch (e) { bootFail(e); }
+  try { checkAch(); } catch (e) { console.error(e); }
 }
+function bootFail(e) { console.error(e); try { save.lastErr = String((e && e.stack) || e).slice(0, 600); } catch (x) {}
+  try { UI.innerHTML = `<div class="scr" style="align-items:center;justify-content:center;gap:calc(var(--u)*4);text-align:center"><div class="u2">Something went wrong opening the game</div><div class="u1" style="max-width:calc(var(--u)*300);opacity:.8;font-family:monospace;font-size:calc(var(--u)*4);word-break:break-word">${String((e && e.message) || e).replace(/[<>&]/g, '')}</div><div class="u1">Your progress is safe. Send a screenshot of this to the developer.</div><div class="row" style="gap:calc(var(--u)*3)"><button class="btn y" onclick="location.reload()">TRY AGAIN</button><button class="btn b" onclick="try{showScreen('settings')}catch(x){}">SETTINGS</button></div></div>`; } catch (x) {} }
 /* boot() runs at the very end of online.js, once every module (bluewater.js included) is defined */
 window.__G = G;
 
@@ -21032,7 +21034,7 @@ ACT.mpbRefresh = () => { G.mpb = null; rerender(); };
 
 /* ---- unread chat on the home screen: a red badge with the count (private messages plus new group messages) ---- */
 function chGroupUnread() { const seen = chSeen().all; if (seen === undefined || !CH.all.length) return 0; const me = devId(); return CH.all.filter(m => +m.id > seen && m.from_id !== me && !m.deleted).length; }
-const chUnreadAll = () => { try { return chUnread() + chGroupUnread(); } catch (e) { return 0; } };
+function chUnreadAll() { try { return chUnread() + chGroupUnread(); } catch (e) { return 0; } } /* v127 fix: a function, not a const, so the title can call it during boot (a const here blacked out the game for returning players) */
 function chBadge() { const n = chUnreadAll(); return `<span class="chbadge" id="chBadge"${n ? '' : ' style="display:none"'}>${n > 99 ? '99+' : n}</span>`; }
 const chTop = () => CH.all.reduce((a, m) => Math.max(a, +m.id || 0), 0);
 { const _cp = chPoll; chPoll = async function () { const r = await _cp.apply(this, arguments); const S = chSeen(); if (S.all === undefined && CH.all.length) { S.all = chTop(); persist(); } if (G.scr === 'chat' && CH.open === 'all' && CH.all.length && chTop() > (S.all || 0)) { S.all = chTop(); persist(); } return r; }; }
