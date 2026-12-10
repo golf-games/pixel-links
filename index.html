@@ -844,6 +844,7 @@ button{font-family:inherit}
 .cbetspot{position:absolute;left:50%;bottom:calc(var(--u)*7);transform:translateX(-50%);width:calc(var(--u)*24);height:calc(var(--u)*24);border-radius:50%;border:1px dashed rgba(232,206,140,.6);display:flex;align-items:center;justify-content:center}.cbetspot i{font-style:normal;font:700 calc(var(--u)*4) var(--dsp);letter-spacing:.2em;color:rgba(232,206,140,.6)}
 .cbetspot.on{border-style:solid}.cbetspot .stack{position:absolute;inset:auto;width:calc(var(--u)*19);height:calc(var(--u)*19);border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#c8102e 0 52%,#f4f1e8 53% 58%,#c8102e 59% 100%);box-shadow:0 0 0 calc(var(--u)*.8) #f4f1e8 inset,0 calc(var(--u)*1.4) 0 #7a0a1c,0 calc(var(--u)*2.6) 0 #5a0714,0 calc(var(--u)*3) calc(var(--u)*4) rgba(0,0,0,.5);font:800 calc(var(--u)*5.6) var(--dsp);color:#fff;transform:none}.cbetspot.on i{display:none}.cbetspot u{position:absolute;top:100%;margin-top:calc(var(--u)*3.6);white-space:nowrap;text-decoration:none;font:700 calc(var(--u)*5) var(--dsp);color:#f6e2a8;background:rgba(0,0,0,.6);padding:calc(var(--u)*.6) calc(var(--u)*3);border-radius:calc(var(--u)*4);border:1px solid #e8c873}
 .ctable.bj{padding-bottom:calc(var(--u)*34)}.ctable.bj .cres{position:absolute;bottom:calc(var(--u)*7)}
+.cres{max-width:calc(100% - var(--u)*8);box-sizing:border-box;text-align:center;overflow-wrap:anywhere} /* v125: a huge win wraps inside its pill instead of running off */
 .ctable.bj:has(.cres) .cbetspot{display:none}
 .rc.r{background:#9b1c1a!important;color:#fff!important}.rc.k{background:#141416!important;color:#fff!important}.rc.r::after,.rc.k::after{display:none}
 .rc.rtxt{background:#9b1c1a!important;color:#fff!important;font-size:calc(var(--u)*4.6)!important}.rc.ktxt{background:#141416!important;color:#fff!important;font-size:calc(var(--u)*4.6)!important;text-shadow:none!important}
@@ -1365,6 +1366,37 @@ const COURSES = [
     ]
   },
   {
+    /* v125: only reachable on a trip to Oma (a day out from the bluefin). Par sequence, total length and the famous holes
+       (the downhill 4th over water, the 18th turning left with the pond short and right of the green) follow the real
+       course; the other hole lengths are close approximations */
+    id: 'taiheiyo', oma: true, abroad: true, ticket: 0, exact: true, name: "Taiheiyo Club Gotemba Course", short: "TAIHEIYO", loc: "Gotemba, Shizuoka, Japan", designer: "Shunsuke Kato (renovated by Rees Jones)", opened: '1977', tees: 'Masters',
+    style: "Home of the Taiheiyo Masters since 1977, laid out on the lower slopes of Mount Fuji. The mountain stands over almost every hole, the fairways are spotless and in spring the whole place is pink with cherry blossom.",
+    fee: 300000, member: 0, mult: 4.0, stars: 5, wind: [2, 8], fw: 23, rough: 9, rollMult: 1.1, fricMult: 1, greenFric: .78, slope: 1.2,
+    trees: { types: ['sakura', 'sakura', 'pine', 'sakura', 'cypress', 'pine', 'oak'], dens: .42 }, mounds: .15, wild: 0, prevail: 'W', gorse: 0, flowers: 0, seaRim: 'sand',
+    sky: ['#4f93d6', '#dfeefa', '#f3eef2'], bd: [['fuji', '#5d6f9e', 66], ['hills', '#41684a', 13], ['trees', '#e7b4c6', 7]],
+    pal: { deep: ['#3f7d3a', '#387234', '#4a8a43'], rough: ['#4f9a42', '#478f3b', '#5aa64c'], fair: ['#64b84f', '#5aad47', '#71c45b'], fringe: ['#56a646', '#4f9a40'], green: ['#7dd264', '#75c95c'], sand: ['#f8f7f1', '#eeece3', '#cbc6b4'], waste: ['#e4ddc8', '#d6cfb8', '#bdb59c'], water: ['#2f6c8c', '#5e9fbe', '#1c4d66'], rock: ['#6f6a64', '#5c5752'], tee: ['#6cbf55', '#63b44e'], path: ['#cbc4b2', '#b8b09c'], bridge: ['#8a2a22', '#6a1e18'], leaf: ['#1c4127', '#28573a', '#3c7049'], trunk: '#3b2a26', bg: '#1c4127' },
+    holes: [
+      H("Hajime", 4, 425, 'S', { trees: [['B', 1.1]], fb: [['R', 250, 1, 5]], gb: [['FL', 3], ['FR', 3]], elev: -3 }, "Downhill off the first tee with Fuji straight ahead. Cherry trees on both sides.", 7),
+      H("Sakura-zaka", 4, 420, 'R6@240', { trees: [['L', 1.2]], fb: [['L', 245, 1, 5]], gb: [['FR', 3.5]] }, "Up the cherry slope. The green is bigger than it looks from the fairway.", 9),
+      H("Gotemba", 5, 517, 'L8@270', { trees: [['R', 1.2]], fb: [['R', 260, 2, 4]], gb: [['FL', 3], ['B', 3]] }, "A par 5 you can reach in two if the drive turns with the dogleg.", 13),
+      H("Ike", 3, 201, 'S', { carry: [['water', 35, 150]], gb: [['FR', 3.5], ['B', 3]], elev: -5 }, "Downhill over the pond to a green with Fuji behind it. Take one less club.", 15),
+      H("Hakone", 4, 445, 'S', { trees: [['B', 1.2]], fb: [['L', 255, 1, 5], ['R', 270, 1, 4]], gb: [['FL', 3]] }, "Long and straight. The Hakone hills on your left.", 3),
+      H("Nagai Michi", 5, 575, 'R6@280,L6@460', { trees: [['B', 1]], fb: [['R', 270, 1, 5]], cross: 470, gb: [['FL', 3], ['FR', 3]], elev: 3 }, "The longest hole on the course, uphill all the way.", 1),
+      H("Tsutsuji", 3, 190, 'S', { gb: [['FL', 3.5], ['FR', 3.5], ['B', 3]], trees: [['B', 1.3]] }, "Ringed by bunkers and azaleas. Hit the middle of the green.", 17),
+      H("Kaze", 4, 403, 'L6@230', { trees: [['R', 1.2]], fb: [['R', 235, 1, 5]], gb: [['FR', 3]] }, "The wind comes down off the mountain here.", 11),
+      H("Kaeri", 4, 445, 'S', { pond: [['R', 330, 430, 2, 26]], trees: [['L', 1.2]], gb: [['FL', 3]] }, "A tough finish to the front nine. Water short and right.", 5),
+      H("Fujimi", 4, 420, 'S', { trees: [['B', 1]], fb: [['L', 250, 1, 5]], gb: [['FL', 3], ['FR', 3]], elev: -4 }, "The best view on the course: Fuji fills the sky behind the green.", 8),
+      H("Fumoto", 5, 570, 'L6@260,R6@450', { trees: [['B', 1.1]], fb: [['L', 270, 1, 5]], cross: 440, gb: [['FR', 3]] }, "Along the foot of the mountain. Lay up short of the cross bunkers.", 2),
+      H("Matsu", 4, 410, 'R8@240', { trees: [['L', 1.3]], fb: [['L', 240, 2, 4]], gb: [['FL', 3]] }, "Japanese black pines guard the corner.", 12),
+      H("Hanami", 3, 185, 'S', { carry: [['water', 50, 140]], gb: [['FL', 3], ['B', 3]] }, "Cherry blossom over the water. The petals land on the green.", 18),
+      H("Yamamichi", 4, 460, 'L6@250', { trees: [['B', 1.2]], fb: [['R', 260, 1, 5]], gb: [['FL', 3], ['FR', 3]], elev: 3 }, "Uphill and long. Stroke index 4 for a reason.", 4),
+      H("Kawa", 4, 410, 'S', { creek: [[300, 10]], trees: [['R', 1.2]], gb: [['FL', 3]] }, "A stream crosses the fairway. Lay back or carry it.", 10),
+      H("Ozaka", 4, 470, 'R6@260', { trees: [['B', 1.1]], fb: [['L', 260, 1, 5]], gb: [['FR', 3.5]], elev: -3 }, "Down the big slope. The ball runs a long way.", 6),
+      H("Yuhi", 3, 210, 'S', { pond: [['L', 60, 195, -6, 36]], gb: [['FR', 3.5], ['B', 3]] }, "A long par 3 toward the evening sun, water all down the left.", 16),
+      H("Fuji", 5, 490, 'L10@270', { pond: [['R', 400, 495, -10, 34]], trees: [['L', 1.2]], fb: [['L', 260, 1, 5]], gb: [['FL', 3], ['B', 3]] }, "The famous finish: turn left round the corner, then the pond short and right of the green. Fuji over your shoulder.", 14)
+    ]
+  },
+  {
     id: 'montecarlo', l3: true, abroad: true, ticket: 0, exact: false, name: "Monte-Carlo Golf Club", short: "MONTE-CARLO", loc: "Mont Agel, La Turbie, above Monaco", designer: "Club founders", opened: '1911', tees: 'Championship', vary: { dog: 1.15, fw: 1.05, water: .1, bunk: .9 },
     style: "A mountain-top course 800 metres above Monaco, with the whole Riviera and the Mediterranean spread out below. On a clear day you can see Corsica. Layouts and yardages here are imagined.",
     fee: 500000, member: 25000000, mult: 4.0, stars: 5, wind: [5, 15], fw: 22, rough: 10, rollMult: 1.15, fricMult: 1, greenFric: .8, slope: 1.15,
@@ -1665,8 +1697,10 @@ const CLOTH_COLS = { top: [['Navy', '#1b2a44'], ['White', '#fbfbf8'], ['Black', 
   hat: [['White', '#f6f6f2'], ['Black', '#17181a'], ['Navy', '#1b2a44'], ['Red', '#b3202a'], ['Khaki', '#c9b48a'], ['Forest', '#2f5d3a'], ['Grey', '#8d9298']] };
 const CLOTH_COL_PICK = { tit_polo: ['#fbfbf8', '#18191c', '#1b2a44', '#8fc1e3'], tit_qz: ['#18191c', '#1b2a44', '#8d9298', '#fbfbf8'], crown_qz: ['#13233f', '#18191c', '#fbfbf8', '#6e1f2b'], pm_cap: ['#13233f', '#fbfbf8', '#17181a'], tit_cap: ['#fbfbf8', '#17181a', '#1b2a44', '#b3202a'] };
 const clothCols = d => { const L = clothCols0(d); return d && d.price >= 15000 && CLOTH_BASE[d.id] ? L.map(([n, h]) => [LUX_COL[h] || n, h]) : L; }; /* v82: luxury pieces show the luxury colour names on the swatches too */
-const clothCols0 = d => { if (d && d.id === 'oakley') return [['Prizm Ruby', '#c2412a'], ['Prizm Sapphire', '#1f4fa8'], ['Prizm Jade', '#1f7a4a'], ['24K Gold', '#d9a93a'], ['Black Iridium', '#16181b']]; if (!d || d.slot === 'shades' || d.slot === 'neck' || d.id === 'nohat') return []; const all = CLOTH_COLS[d.slot] || [], pick = CLOTH_COL_PICK[d.id];
-  if (!pick) return all; return pick.map(h => all.find(a => a[1] === h) || [h === '#13233f' ? 'Crown navy' : h === '#8d9298' ? 'Grey' : 'Colour', h]); };
+const clothCols0 = d => { const L = clothCols00(d), def = d && d.c && (d.c.S || d.c.h || d.c.p || d.c.k); /* v124: the colour an item comes in can always be picked again */
+  if (!def || !L.length || L.some(a => String(a[1]).toLowerCase() === String(def).toLowerCase())) return L; return [['Original', def]].concat(L); };
+const clothCols00 = d => { if (d && d.id === 'oakley') return [['Prizm Ruby', '#c2412a'], ['Prizm Sapphire', '#1f4fa8'], ['Prizm Jade', '#1f7a4a'], ['24K Gold', '#d9a93a'], ['Black Iridium', '#16181b']]; if (!d || d.slot === 'shades' || d.slot === 'neck' || d.id === 'nohat') return []; const all = CLOTH_COLS[d.slot] || [], pick = CLOTH_COL_PICK[d.id];
+  if (!pick) return all; return pick.map(h => all.find(a => a[1] === h) || [h === '#13233f' ? 'Crown navy' : h === '#8d9298' ? 'Grey' : (typeof XCOL_NAME !== 'undefined' && XCOL_NAME[h]) || 'Colour', h]); };
 /* v79: an item's name follows the colour you pick. Luxury pieces (15k and up) get the fancy colour names */
 const CLOTH_BASE = { polo_band: 'two-tone club polo', mock_ls: 'mock neck', perf_qz: 'quarter-zip', tm_polo: 'TaylorMade tour polo', cw_qz: 'Callaway quarter-zip', blazer: 'blazer', pm_polo: 'Peter Millar Crown polo', dinner: 'dinner suit', chinos_navy: 'chinos', chinos_stone: 'chinos', shorts: 'golf shorts', tour_trs: 'tour trousers', pm_trs: 'Peter Millar trousers', shoe_white: 'golf shoes', shoe_black: 'tour shoes', fj_prem: 'FootJoy Premiere', brogues: 'brogues', tm_cap: 'TaylorMade cap', cw_cap: 'Callaway cap', polo_navy: 'performance polo', polo_pink: 'polo', polo_stripe: 'striped tour polo', polo_green: 'polo', vneck: 'cashmere V-neck', tit_polo: 'Titleist tour polo', tit_qz: 'Titleist quarter-zip', crown_qz: 'Peter Millar Crown quarter-zip', cap_white: 'cap', cap_black: 'cap', cap_navy: 'cap', pm_cap: 'Peter Millar crown cap', tit_cap: 'Titleist tour cap', bucket: 'bucket hat', visor: 'tour visor', beanie: 'wool beanie' };
 const LUX_COL = { '#fbfbf8': 'Alabaster', '#f6f6f2': 'Alabaster', '#f6f5f0': 'Ivory', '#18191c': 'Obsidian', '#17181a': 'Obsidian', '#1b2a44': 'Midnight', '#13233f': 'Crown Navy', '#6e1f2b': 'Bordeaux', '#2f5d3a': 'Loden', '#8fc1e3': 'Azure', '#f0a39a': 'Coral', '#efe08a': 'Citrine', '#c9bfa8': 'Taupe', '#8d9298': 'Pewter', '#b3202a': 'Garnet', '#c9b48a': 'Sandstone', '#2a3a5a': 'Slate' };
@@ -1684,6 +1718,7 @@ function wearOutfit(g, outfit) { if (!g || !g.look || !outfit) return g; const i
     if (typeof clothExtra === 'function') clothExtra(d, look, c); /* v91: the name plate says what you chose */
     if (col && d.slot === 'pants') c.p = col; if (col && d.slot === 'shoes') c.k = col;
     if (col && d.slot === 'hat') { c.h = col; if (look.brandCap) look.brandCap = hexLum(col) < .5 ? '#ffffff' : '#111111'; } }
+  { const td = clothDef(outfit.top); if (look.qzip && !look.puffer && td && !(td.look || {}).shirt) look.shirt = (g.c && g.c.S) || look.shirt; } /* v124: under a quarter-zip you wear the shirt colour you picked for your player */
   return LOOK_CACHE[key] = Object.assign({}, g, { look, c }); }
 const golferById = id => { const g = golferByIdW(id); return g && typeof save !== 'undefined' && g.id === save.golfer && save.outfit ? wearOutfit(g, save.outfit) : g; };
 const OLD_V4_GOLFERS = { mia: 2500, tane: 5000, hiro: 8000, buck: 12000, sofia: 20000, javi: 30000, declan: 60000 };
@@ -1706,7 +1741,7 @@ const CADDIES = [
     prog: s => [EVENTS.some(e => e.tier === 'BLUEWATER' && s.wins && s.wins[e.id]) ? 1 : 0, 1], look: { hat: 'none', hair: 'waves', build: .7, slim: .82, eyeBig: 1.1, bust: 1.3, singlet: true, skirt: true, stripe: '#c9a24a', lashes: true, fem: true, browThin: true, eyeCol: '#6a8a4a', lips: '#c98078', earrings: '#e8c66a', watch: true }, c: { h: '#f4f1e8', H: '#5e3622', s: '#efc8a2', S: '#0d2744', p: '#f4f1ea', k: '#f5f5f5', b: '#0d2744' },
     lines: ['Breathe. Then hit it exactly like that.', 'Trust me on this line. I have never been wrong here.', 'Hold the finish. Beautiful.'] },
   { id: 'baddie', name: 'Baddie Caddie', lvl: 6, adminOnly: true, role: 'Nobody knows where she came from. Everybody knows who she is. The best caddie the game has ever seen', req: 'Admin only: it cannot be bought or earned', perk: 'Everything Isla does, plus a 10% bigger strike zone and +35% coins.',
-    prog: s => [0, 1], look: { hat: 'none', hair: 'flow', build: .68, slim: .8, eyeBig: 1.05, bust: 1.3, singlet: true, skirt: true, stripe: '#e0245e', lashes: true, fem: true, browThin: true, slimEye: true, eyeCol: '#1b110c', lips: '#d8455a', earrings: '#ffd76a', watch: true }, c: { h: '#0b0b0e', H: '#09090c', s: '#f3d6bd', S: '#d11a4a', p: '#0b0b0e', k: '#f5f5f5', b: '#0b0b0e' },
+    prog: s => [0, 1], look: { hat: 'none', hair: 'waves', build: .68, slim: .8, eyeBig: 1.15, bust: 1.3, singlet: true, skirt: true, stripe: '#e8c15a', lashes: true, fem: true, browThin: true, eyeCol: '#6a4428', lips: '#c45a6e', earrings: '#ffd76a', watch: true }, c: { h: '#0b0b0e', H: '#3a2418', s: '#f3d6bd', S: '#121216', p: '#121216', k: '#f5f5f5', b: '#0b0b0e' }, /* v125: softer, glossier look: dark brown waves, open eyes, black and gold */
     lines: ['Chin up. You look incredible and so does that line.', 'Hit it like we are being filmed.', 'Obviously it is going in. Obviously.'] }];
 
 /* ---------- carts ---------- */
@@ -1740,7 +1775,7 @@ const CELEBS = [
   { id: 'jump', name: 'Jump for Joy', price: 1200 }, { id: 'toss', name: 'Ball Toss', price: 1500 }, { id: 'twirl', name: 'Club Twirl', price: 1800 },
   { id: 'disco', name: 'Disco Point', price: 2200 }, { id: 'dance', name: 'Happy Feet', price: 2600 }, { id: 'slide', name: 'Knee Slide', price: 3500 },
   { id: 'flip', name: 'Backflip', price: 6000 }, { id: 'cowboy', name: 'The Dance', price: 20000, desc: 'Five seconds of fast cowboy footwork, lasso swinging round over your head. Yeehaw.' },
-  { id: 'moonshot', name: 'Moonshot', price: 0, earn: 10, desc: 'Toss the ball up, smash it out of mid-air and watch it vanish. Earned at handicap 10. Your ball comes back.' },
+  { id: 'moonshot', name: 'Moonshot', price: 0, earn: -15, desc: 'Toss the ball up, smash it out of mid-air and watch it vanish. Earned at a plus 15 handicap. Your ball comes back.' },
   { id: 'hi5', name: 'High Five', price: 0, team: 1, desc: 'With your caddie. Any caddie.' }, { id: 'fist', name: 'Fist Bump', price: 0, team: 1, desc: 'With your caddie. Any caddie.' },
   { id: 'lift', name: 'Lift Kev Up', price: 0, team: 1, only: 'kev', desc: "Kev's own. You hoist your caddie into the air." }, { id: 'salsa', name: 'Salsa Spin', price: 0, team: 1, only: 'rosa', desc: "Rosa's own. Hand in hand, a quick dance on the green." },
   { id: 'shoulders', name: 'Arm in Arm', price: 0, team: 1, only: 'angus', desc: "Angus's own. Arms round each other's shoulders, fists up." }, { id: 'chest', name: 'Chest Bump', price: 0, team: 1, only: 'ella', desc: "Ella's own. Tour-level hype." }];
@@ -1825,6 +1860,7 @@ function weatherOn(cid, day) {
   const wind = Math.round(c.wind[0] + (c.wind[1] - c.wind[0]) * Math.min(1.25, R() * .7 + rain * .18));
   const temp = Math.round(13 + R() * 11 - rain * 2 - (c.alpine ? 4 : 0));
   if ((c.l2 || c.l3) && wxFirstRun(cid)) return { rain: 0, cloud: 0, kind: 0, wind: c.wind[0], temp: c.snow ? -2 : 24, name: WXN[0], ico: WXI[0], first: true }; /* v92: your first time round a Bluewater or Grand Season course is a perfect, still day */
+  if (c.oma) return { rain: 0, cloud: 0, kind: 0, wind: Math.round(c.wind[0] + (c.wind[1] - c.wind[0]) * R()), temp: 15 + Math.round(R() * 5), name: WXN[0], ico: WXI[0] }; /* v125: Taiheiyo in cherry blossom season: clear skies so Fuji is out */
   if (c.l3) return { rain: 0, cloud: 0, kind: 0, wind: Math.round(c.wind[0] + (c.wind[1] - c.wind[0]) * R()), temp: c.snow ? -3 - Math.round(R() * 5) : temp + 4, name: WXN[0], ico: WXI[0] }; /* The Grand Season: always a perfect day */
   return { rain, cloud, kind, wind, temp, name: WXN[kind], ico: WXI[kind] };
 }
@@ -2116,7 +2152,7 @@ const ACH = [
   A('rich2', 'Millionaire Lifestyle', 'Earn 250,000 coins in total', 'career', 'plat', s => s.stats.coinsEarned >= 250000, s => [s.stats.coinsEarned, 250000], 'coin'),
   A('member1', 'Card-Carrying Member', 'Join a second golf club', 'courses', 'bronze', s => s.members.length >= 2, null, 'key'),
   A('member4', 'Club Hopper', 'Be a member at 4 clubs', 'courses', 'silver', s => s.members.length >= 4, s => [s.members.length, 4], 'key'),
-  A('memberall', 'Members Everywhere', 'Join every club, Augusta included', 'courses', 'plat', s => s.members.length >= COURSES.length, s => [s.members.length, COURSES.length], 'key'),
+  A('memberall', 'Members Everywhere', 'Join every club, Augusta included', 'courses', 'plat', s => s.members.length >= COURSES.filter(c => !c.oma).length, s => [s.members.length, COURSES.filter(c => !c.oma).length], 'key'),
   A('globe', 'Globetrotter', 'Play every course', 'courses', 'gold', s => Object.keys(s.played).length >= COURSES.length, s => [Object.keys(s.played).length, COURSES.length], 'globe'),
   A('amen', 'Amen', 'Par or better on Augusta 11, 12 and 13', 'courses', 'gold', s => holeOk(s, 'augusta', [10, 11, 12]), null, 'flag'),
   A('island', 'Island Hopper', 'Par or better on the Sawgrass 17th', 'courses', 'silver', s => holeOk(s, 'sawgrass', [16]), null, 'flag'),
@@ -2415,7 +2451,7 @@ const SFX = {
    ===================================================================== */
 const TREE_T = {
   oak: { r: [4, 6], h: [11, 16] }, pine: { r: [3, 4.5], h: [13, 18] }, loblolly: { r: [3, 4.5], h: [20, 28] }, snowpine: { r: [3, 4.5], h: [13, 18] },
-  cypress: { r: [5, 8], h: [9, 14] }, poplar: { r: [1.6, 2.4], h: [14, 20] }, kanuka: { r: [2.5, 3.6], h: [6, 9] }, dogwood: { r: [2.5, 3.5], h: [5, 7] },
+  cypress: { r: [5, 8], h: [9, 14] }, poplar: { r: [1.6, 2.4], h: [14, 20] }, kanuka: { r: [2.5, 3.6], h: [6, 9] }, dogwood: { r: [2.5, 3.5], h: [5, 7] }, sakura: { r: [3.2, 4.6], h: [6.5, 9] },
   azalea: { r: [1.4, 2.4], h: [1.2, 2] }, gorse: { r: [1.4, 2.4], h: [1.2, 2] }, palm: { r: [3.5, 4.5], h: [12, 15] }, bush: { r: [1.4, 2.4], h: [1.4, 2.4] }, dead: { r: [2.5, 3.5], h: [8, 11] }, mound: { r: [3.5, 6], h: [1.1, 2.1] }, hill: { r: [3, 7], h: [.6, 1.5] }, wild: { r: [.6, 1.1], h: [.35, .6] }};
 
 function segClosest(segs, x, y) {
@@ -2886,7 +2922,7 @@ function renderHole(h) {
   h.haze = hexRGB(mixHex(h.sky[2], '#8ea89e', .45));
   return cv;
 }
-function treeMapCol(t, c) { return t.type === 'hill' ? (t.v === 2 ? shadeHex(c.pal.fair[0], .92) : shadeHex(c.pal.rough[1], .9)) : t.type === 'mound' ? shadeHex(c.pal.deep[1], .85) : t.type === 'azalea' ? ['#e0508a', '#c2185b', '#f8bbd0', '#ff7a6a'][t.v] : t.type === 'gorse' ? '#5a6a2a' : t.type === 'dogwood' ? '#e8e8e0' : c.pal.leaf[0]; }
+function treeMapCol(t, c) { return t.type === 'hill' ? (t.v === 2 ? shadeHex(c.pal.fair[0], .92) : shadeHex(c.pal.rough[1], .9)) : t.type === 'mound' ? shadeHex(c.pal.deep[1], .85) : t.type === 'azalea' ? ['#e0508a', '#c2185b', '#f8bbd0', '#ff7a6a'][t.v] : t.type === 'gorse' ? '#5a6a2a' : t.type === 'dogwood' ? '#e8e8e0' : t.type === 'sakura' ? '#f0b4c6' : c.pal.leaf[0]; }
 
 /* ---------- billboard sprites: mip levels so on-screen texel size matches the golfer (about 1 sprite px per screen px) ---------- */
 const PPY = 4, SPR_LV = [1, 2, 4, 8, 16, 24, 40];
@@ -2901,6 +2937,7 @@ function mixHex(a, b, t) { const A = hexRGB(a), B = hexRGB(b); return '#' + A.ma
 const TPAL = {
   azalea: [['#a3175a', '#d8337f', '#f16aa6'], ['#8e1449', '#c2185b', '#e64a8a'], ['#c9c0c6', '#efe9ee', '#ffffff'], ['#c2473a', '#ef6a55', '#ff9a85']],
   dogwood: [['#2f5a2f', '#d8d8cc', '#ffffff']],
+  sakura: [['#b9708a', '#eeaac0', '#fbd9e4'], ['#c47d96', '#f3bccd', '#fff0f5'], ['#b06683', '#e99db6', '#f8cddb']],
   gorse: [['#2f4420', '#45602c', '#e2c83a']],
   kanuka: [['#3f5a3a', '#59765a', '#7d9a7a']],
   cypress: [['#18382a', '#24503a', '#3a6a4a']],
@@ -2991,6 +3028,13 @@ function billSprite(tr, course, lvl) {
     case 'poplar': { trunkDraw(cx, base - 2 * S, Math.max(1, S * .55)); canopy(cx, base - hh * .55 * S, (r + .2) * S, hh * .47 * S, 9); break; }
     case 'kanuka': { trunkDraw(cx, base - hh * .45 * S, Math.max(1, S * .45)); for (let k = 0; k < 5; k++) canopy(cx + (R() - .5) * r * S * 1.2, base - hh * (.5 + R() * .3) * S, r * S * (.42 + R() * .25), hh * S * .2, 4); break; }
     case 'dogwood': { trunkDraw(cx, base - hh * .45 * S, Math.max(1, S * .55)); canopy(cx, base - hh * .62 * S, (r + .3) * S, hh * .34 * S, 8); for (let k = 0; k < r * 18; k++) { const a = R() * 6.28, d = Math.sqrt(R()); const fx = cx + Math.cos(a) * d * r * S, fy = base - hh * .62 * S + Math.sin(a) * d * hh * .32 * S, col = R() < .7 ? '#ffffff' : '#f4e8f0'; if (HD && S >= 8) softDot(fx, fy, S * .09, hexRGB(col)); else set(fx, fy, pk(col)); } break; }
+    case 'sakura': { /* v125: a Japanese cherry in full bloom: a dark leaning trunk, spreading limbs, a broad umbrella of pink blossom */
+      const ty = base - hh * .4 * S, lean = (tr.v % 2 ? 1 : -1) * S * .35; trunkDraw(cx, ty, Math.max(1, S * .75));
+      for (let k = 0; k < 4; k++) { const sd = k < 2 ? -1 : 1, L = r * S * (.55 + (k % 2) * .25), ri = .45 + (k % 2) * .2; for (let j = 0; j < L; j++) { const w2 = Math.max(1, S * .32 * (1 - j / L)); for (let q = 0; q < w2; q++) set(cx + lean * j / L + sd * j, ty - j * ri + q, PT[q < w2 / 2 ? 1 : 0]); } }
+      canopy(cx + lean, base - hh * .7 * S, (r + .5) * S, hh * .27 * S, 10);
+      for (let k = 0; k < 4; k++) canopy(cx + lean + (k - 1.5) * r * S * .52, base - hh * (.62 + (k % 2) * .1) * S, r * S * (.42 + R() * .14), hh * S * .16, 4);
+      for (let k = 0; k < r * 22; k++) { const a = R() * 6.28, d = Math.sqrt(R()); const fx = cx + lean + Math.cos(a) * d * (r + .3) * S, fy = base - hh * .68 * S + Math.sin(a) * d * hh * .26 * S, col = R() < .6 ? '#fff4f8' : '#f7c6d6'; if (HD) { if (S >= 6) softDot(fx, fy, S * .08, hexRGB(col)); } else set(fx, fy, pk(col)); }
+      break; }
     case 'azalea': case 'gorse': case 'bush': {
       canopy(cx, base - hh * S * .5, (r + .2) * S, hh * S * .52, 6);
       if (tr.type !== 'bush') { const fc = tr.type === 'gorse' ? '#e2c83a' : base0[2]; for (let k = 0; k < r * r * 10; k++) { const a = R() * 6.28, d = Math.sqrt(R()) * (HD ? .78 : .9); const fx = cx + Math.cos(a) * d * r * S, fy = base - hh * S * .5 + Math.sin(a) * d * hh * S * .5, col = R() < .7 ? fc : shadeHex(fc, 1.2); if (HD) { if (S >= 8) softDot(fx, fy, S * (.06 + R() * .05), hexRGB(col)); } else set(fx, fy, pk(col)); } }
@@ -3119,12 +3163,15 @@ function backdrop(course) {
         else if (c >= s1 && c < s1 + .02) { const k = (c - s1) / .02; v = (k > .2 && k < .32) || (k > .55 && k < .62) ? amp * .55 * (1 - k * .6) : 0; }
         else v = 0; }
       else if (kind === 'stacks') { /* a few sea stacks and a far headland standing out of the ocean */ const c = ((i / n) + .61) % 1; v = c < .05 ? Math.pow(Math.sin(c / .05 * Math.PI), .5) * amp * .7 : (c > .07 && c < .078) || (c > .09 && c < .094) ? amp * (c < .08 ? .9 : .6) : (c > .3 && c < .36) ? Math.sin((c - .3) / .06 * Math.PI) * amp * .35 : 0; }
+      else if (kind === 'fuji') { /* v125: Mount Fuji from Gotemba. One great cone with concave flanks, a flat crater rim and the Hoei hump on the left shoulder */
+        let d = i / n * 6.2832 + .12; d = ((d + Math.PI) % 6.2832 + 6.2832) % 6.2832 - Math.PI; const u = Math.abs(d) / .5, tp = .045;
+        if (u < 1) { v = u < tp ? amp * (.985 + .015 * Math.cos(u / tp * 3.1416)) : amp * Math.pow((1 - u) / (1 - tp), 1.75); if (d < 0) { const hb = (Math.abs(d) - .2) / .045; if (Math.abs(hb) < 1) v += amp * .03 * (1 - hb * hb); } v += (N(a * 7, 41) - .5) * amp * .012; } else v = 0; }
       else if (kind === 'yachts') v = 0; /* drawn as boats in drawSky, not as a silhouette */
       else if (kind === 'island') { const c = Math.abs(((i / n) + .5) % 1 - .5); v = c > .2 && c < .28 ? Math.sin((c - .2) / .08 * Math.PI) * amp : 0; }
       else v = 0;
       h[i] = Math.max(0, v);
     }
-    const sn = new Float32Array(n); if (kind === 'alps') for (let i = 0; i < n; i++) sn[i] = .42 + N(i / n * 64 * 2.3, 31) * .22;
+    const sn = new Float32Array(n); if (kind === 'fuji') for (let i = 0; i < n; i++) { const rv = Math.pow(Math.max(0, Math.sin(i * .37 + Math.sin(i * .09) * 2)), 6); sn[i] = .52 + (N(i / n * 64 * 6, 43) - .5) * .12 - rv * .16; } if (kind === 'alps') for (let i = 0; i < n; i++) sn[i] = .42 + N(i / n * 64 * 2.3, 31) * .22;
     const boats = []; if (kind === 'yachts') { const ids = ['benetti', 'lurssen', 'sunseeker', 'riva', 'viking']; for (let b = 0; b < amp; b++) boats.push({ az: R() * 6.2832, id: ids[Math.floor(R() * ids.length)], s: .2 + R() * .14, ph: R() * 9 }); }
     return { kind, col, h, amp, sn, boats };
   });
@@ -3208,6 +3255,7 @@ function drawSky(h, c) {
     if (L.kind === 'yachts') { /* superyachts at anchor out on the horizon */ if (typeof drawYacht !== 'function') continue; ctx.imageSmoothingEnabled = true;
       for (const B of L.boats) { const a = wrap(B.az - c.yaw); if (Math.abs(a) > 1.1) continue; const y = YACHTS.find(k => k.id === B.id); if (y) drawYacht(ctx, CX + Math.tan(a) * FOC, hy + .6, B.s, y, G.t * .4 + B.ph); }
       ctx.imageSmoothingEnabled = false; continue; }
+    if (L.kind === 'fuji') { drawFuji(L, c, hy, n); continue; }
     if (L.kind === 'alps' || L.kind === 'ridge') { /* smooth per-column mountains: interpolated ridgeline, sunlit and shaded faces, snow, haze at the foot */
       const base = L.col, lit = shadeHex(base, 1.12), dark = shadeHex(base, .82), hz = mixHex(base, '#dfe8f0', .5);
       for (let x = 0; x < VW; x++) {
@@ -3266,6 +3314,26 @@ function drawSky(h, c) {
 }
 /* HD skyline: tree layers become rows of rounded crowns, everything else a smooth interpolated silhouette, both
    shaded with a vertical gradient that fades into the horizon haze */
+/* v125: Mount Fuji. The cone in soft blue-violet, the sunlit left flank and the shaded right, a snow cap with ravine streaks
+   running down from it, a haze at the foot. Built from paths, so it is smooth at every resolution and cheap */
+function drawFuji(L, c, hy, n) {
+  const hAt = a => { const fi = ((a / 6.2832 * n) % n + n) % n, i0 = Math.floor(fi), fr = fi - i0; return L.h[i0] * (1 - fr) + L.h[(i0 + 1) % n] * fr; };
+  const sAt = a => { const fi = ((a / 6.2832 * n) % n + n) % n, i0 = Math.floor(fi), fr = fi - i0; return L.sn[i0] * (1 - fr) + L.sn[(i0 + 1) % n] * fr; };
+  const pts = []; let any = false; for (let x = -2; x <= VW + 2; x += HD ? .5 : 1) { const a = c.yaw + Math.atan((x - CX) / FOC), h = hAt(a); if (h > .3) any = true; pts.push([x, h, sAt(a) * L.amp, a]); }
+  if (!any) return;
+  const top = hy - L.amp, g = ctx.createLinearGradient(0, top, 0, hy + 1); g.addColorStop(0, shadeHex(L.col, .92)); g.addColorStop(.55, L.col); g.addColorStop(1, mixHex(L.col, '#d6e0ec', .55));
+  ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-2, hy + 1); for (const [x, h] of pts) ctx.lineTo(x, hy - h); ctx.lineTo(VW + 2, hy + 1); ctx.closePath(); ctx.fill();
+  ctx.save(); ctx.clip();
+  /* the shaded right flank */ let pk = pts[0]; for (const p of pts) if (p[1] > pk[1]) pk = p; ctx.fillStyle = 'rgba(28,36,78,.16)'; ctx.beginPath(); ctx.moveTo(pk[0], hy - pk[1] - 2); for (const p of pts) if (p[0] >= pk[0]) ctx.lineTo(p[0], hy - p[1]); ctx.lineTo(VW + 2, hy + 1); ctx.lineTo(pk[0] + L.amp * .3, hy + 1); ctx.closePath(); ctx.fill();
+  /* the snow cap: down to the snow line, ravines carrying streaks further down */
+  const snow = (side, col) => { ctx.fillStyle = col; ctx.beginPath(); let on = false; const lo = [];
+    for (const [x, h, line] of pts) { if ((side < 0 && x > pk[0] + .5) || (side > 0 && x < pk[0] - .5)) continue; const y0 = hy - h, y1 = hy - Math.min(h, line); if (on) ctx.lineTo(x, y0); else { ctx.moveTo(x, y0); on = true; } lo.push([x, y1]); }
+    for (let i = lo.length - 1; i >= 0; i--) ctx.lineTo(lo[i][0], lo[i][1]); ctx.closePath(); ctx.fill(); };
+  snow(-1, '#f7f9fd'); snow(1, '#cdd6e6');
+  /* the shadow line where the snow meets rock, so the cap reads as lying on the slope */ ctx.strokeStyle = 'rgba(60,70,110,.22)'; ctx.lineWidth = .6; ctx.beginPath(); let on = false; for (const [x, h, line] of pts) { if (h <= line + .4) { on = false; continue; } if (on) ctx.lineTo(x, hy - line); else { ctx.moveTo(x, hy - line); on = true; } } ctx.stroke();
+  const hz = ctx.createLinearGradient(0, hy - L.amp * .45, 0, hy); hz.addColorStop(0, 'rgba(214,226,238,0)'); hz.addColorStop(1, 'rgba(214,226,238,.6)'); ctx.fillStyle = hz; ctx.fillRect(0, hy - L.amp * .45, VW, L.amp * .45 + 2);
+  ctx.restore();
+}
 function drawLayerHD(L, c, hy, n) {
   const hAt = a => { const fi = ((a / 6.2832 * n) % n + n) % n, i0 = Math.floor(fi), fr = fi - i0; return L.h[i0] * (1 - fr) + L.h[(i0 + 1) % n] * fr; };
   const top = hy - L.amp * 1.4, g = ctx.createLinearGradient(0, top, 0, hy + 1);
@@ -3978,8 +4046,8 @@ function drawHeadSideHD(g, x, y, r, k) {
     for (let i = 0; i < 4; i++) pLine(x + r * (-.7 + i * .25), y + r * (-.6 - i * .08), x + r * (-.45 + i * .25), y + r * (-.95 + (i > 1 ? .04 : 0)), lw(.18), HD2);
   }
   if (lk.glasses) { pLine(x + r * .5, y - r * .12, x + r * .82, y - r * .12, lw(.55), '#263238'); pLine(x + r * .5, y - r * .12, x - r * .1, y - r * .05, lw(.4), '#263238'); }
-  if (lk.shades && !lk.shadesUp) { const st = lk.shades, fr = st === 'oakley' ? '#f2f2f0' : st === 'wayfarer' || st === 'meta' ? '#0d0d0f' : typeof st === 'string' ? st : '#16181b';
-    pPoly(P(st === 'oakley' ? [[.38, -.3], [1.0, -.32], [.98, -.04], [.7, .08], [.5, .02]] : [[.5, -.24], [.92, -.24], [.9, -.02], [.56, .0]]), fr); pPoly(P(st === 'oakley' ? [[.44, -.25], [.96, -.27], [.94, -.07], [.7, .03], [.52, -.02]] : [[.55, -.2], [.88, -.2], [.86, -.05], [.59, -.03]]), st === 'oakley' ? (lk.oakLens || '#c2412a') : st === 'meta' ? '#33414f' : '#0f1316'); if (st === 'meta') pDisc(P([[.54, -.2]])[0][0], P([[.54, -.2]])[0][1], Math.max(.5, r * .05), '#9ad0ff');
+  if (lk.shades && !lk.shadesUp) { const st = lk.shades, fr = st === 'oakley' ? '#f2f2f0' : st === 'diamond' ? '#eef3f8' : st === 'wayfarer' || st === 'meta' ? '#0d0d0f' : typeof st === 'string' ? st : '#16181b';
+    pPoly(P(st === 'oakley' ? [[.38, -.3], [1.0, -.32], [.98, -.04], [.7, .08], [.5, .02]] : [[.5, -.24], [.92, -.24], [.9, -.02], [.56, .0]]), fr); pPoly(P(st === 'oakley' ? [[.44, -.25], [.96, -.27], [.94, -.07], [.7, .03], [.52, -.02]] : [[.55, -.2], [.88, -.2], [.86, -.05], [.59, -.03]]), st === 'oakley' ? (lk.oakLens || '#c2412a') : st === 'meta' ? '#33414f' : st === 'diamond' ? '#6fb6e8' : '#0f1316'); if (st === 'meta') pDisc(P([[.54, -.2]])[0][0], P([[.54, -.2]])[0][1], Math.max(.5, r * .05), '#9ad0ff');
     if (st === 'oakley') pPoly(P([[.6, -.25], [.96, -.27], [.95, -.17], [.62, -.15]]), ((typeof OAK_LENS !== 'undefined' && OAK_LENS[lk.oakLens]) || ['', '#f2a03a'])[1]); pLine(x + r * .5, y - r * .2, x - r * .12, y - r * .08, lw(.34), fr); }
   if (lk.shadesUp) { pPoly(P([[.25, -.78], [.72, -.82], [.74, -.68], [.28, -.66]]), '#1d2328'); pLine(x + r * .3, y - r * .76, x + r * .7, y - r * .78, lw(.2), 'rgba(255,255,255,.4)'); }
   if (lk.earrings && !longH) pDisc(x - r * .17, y + r * .45, r * .07, lk.earrings);
@@ -4223,6 +4291,7 @@ function legDeco(parts, SP, h, kn, ft, sd, c, lk, bw) { const ps = lk.pstyle; if
   else if (ps === 'wide') { P(quadU(h, kn, 7.7 * bw, 6.9), leg); P(quadU(kn, lerpP(kn, ft, .93), 6.9, 6.5), leg); P(quadU(at(1.88), at(1.97), 6.6, 6.7), shadeHex(leg, .8)); along(sd * 1.2, .3, shadeHex(leg, 1.18), .03, 1.9); }
   else if (ps === 'crop') { P(quadU(at(1.58), ft, 3.8, 3.4), sd < 0 ? c.s : shadeHex(c.s, .88)); P(quadU(at(1.84), ft, 3.5, 3.4), '#f5f5f0'); }
   else if (ps === 'camo') { const cs = [pc, lk.pat2 || shadeHex(c.p, .55), shadeHex(c.p, 1.35)]; for (let k = 0; k < 14; k++) { const t = .06 + ((k * 37) % 19) / 10.2, a = at(t); P(ovalU(a[0] + (((k * 53) % 7) - 3) * .55, a[1], 1.0 + (k % 3) * .38, .8 + (k % 2) * .4, 7), cs[k % 3]); } }
+  else if (ps === 'midas') { const hi = shadeHex(c.p, 1.42), lo = shadeHex(c.p, .62); along(-sd * .9, 1.5, shadeHex(c.p, 1.18), .02, 1.94); along(-sd * .5, .55, hi, .04, 1.9); along(sd * 2.5, 1.1, lo, .02, 1.97); along(sd * 3.1, .22, shadeHex(c.p, .45), .02, 1.97); band(1.86, .1, shadeHex(c.p, .78)); } /* v124: the Midas trousers: liquid gold with a bright crease, deep shadowed sides and a turn-up */
   else if (ps === 'side') { along(sd * 2.3, 1.0, pc, .02, 1.97); along(sd * 2.3 + sd * .7, .18, shadeHex(pc, .7), .02, 1.97); }
 }
 function drawGolferFront(...a) { SH3++; const k0 = CHK; CHK = a[3] || 1; const P = a[4], sp = P && P.spin; if (sp) { DC.save(); DC.translate(a[1], 0); DC.scale(Math.max(.12, Math.abs(Math.cos(sp))), 1); DC.translate(-a[1], 0); } try { return drawGolferFront_(...a); } finally { if (sp) DC.restore(); SH3--; CHK = k0; } } /* P.spin: turning on the spot (squash through side-on) */
@@ -4267,7 +4336,7 @@ function drawGolferFront_(g, X, Y, k, P, opt) {
   const torso = [[-6 * bw + ln * .3, 34], [-W42 * bw + ln * .6, 42], [-8.2 * bw + ln * .9, 48], shL, [-3 + ln, shY + 2.6], [3 + ln, shY + 2.6], shR, [8.2 * bw + ln * .9, 48], [W42 * bw + ln * .6, 42], [6 * bw + ln * .3, 34]];
   let SGL = null; if (lk.singlet) { parts.push([SP(torso), c.s]); parts.push([SGL = SP([[-6 * bw + ln * .3, 34], [-W42 * bw + ln * .6, 42], [-6.3 * bw + ln * .8, 44.4], [-5.0 * bw + ln * .92, 46.4], [-3.9 * bw + ln, shY + 1.2], [-2.7 + ln, shY + 1.2], [-2.4 + ln, shY - .6], [-1.4 + ln, shY - 3.4], [1.4 + ln, shY - 3.4], [2.4 + ln, shY - .6], [2.7 + ln, shY + 1.2], [3.9 * bw + ln, shY + 1.2], [5.0 * bw + ln * .92, 46.4], [6.3 * bw + ln * .8, 44.4], [W42 * bw + ln * .6, 42], [6 * bw + ln * .3, 34]]), c.S]); /* v96: a real singlet: deep armholes, narrow straps, a scoop neck */ if (lk.fem) { parts.push([SP([[-1.4 + ln, 44], [1.4 + ln, 44], [1.2 + ln, 43.4], [-1.2 + ln, 43.4]]), shadeHex(c.S, .9)]); parts.push([SP([[-W42 * bw + ln * .6 + .2, 42], [-W42 * bw + ln * .6 + 1.4, 42], [-6.5 * bw + ln * .9 + 1.2, 48], [-7.4 * bw + ln * .9 + .2, 48]]), shadeHex(c.S, .93)]); } }
   else parts.push([SP(torso), c.S]);
-  parts.push(lk.skirt ? [SP([[-8.4 * bw + ln * .2, 24], [8.4 * bw + ln * .2, 24], [6.4 * bw + ln * .3, 37], [-6.4 * bw + ln * .3, 37]]), c.p] : [SP([[-6.4 * bw + ln * .3, 30], [6.4 * bw + ln * .3, 30], [6.2 * bw + ln * .3, 37], [-6.2 * bw + ln * .3, 37]]), c.p]);
+  parts.push(lk.skirt ? [SP([[-8.4 * bw + ln * .2, 24], [8.4 * bw + ln * .2, 24], [6.4 * bw + ln * .3, 37], [-6.4 * bw + ln * .3, 37]]), c.p] : [SP([[-6.4 * bw + ln * .3, 30], [6.4 * bw + ln * .3, 30], [6.2 * bw + ln * .3, lk.qzip || lk.suit ? 34.4 : 37], [-6.2 * bw + ln * .3, lk.qzip || lk.suit ? 34.4 : 37]]), c.p]); /* v124: under a quarter-zip or a jacket the waistband stays hidden under the hem */
   const armParts = [];
   const arm = (sh, hand, side) => {
     /* never stretch past full reach, and always bend the elbow outward, away from the body */
@@ -4301,6 +4370,7 @@ function drawGolferFront_(g, X, Y, k, P, opt) {
   const a0 = armParts.length; arm(shL, P.lh, -1); const a1 = armParts.length; arm(shR, P.rh, 1);
   if (lk.singlet) { /* v98: arms hanging at the sides sit behind the singlet, so it isn't covered */ const out = (h, e) => Math.abs(h[0] - ln) > 6.4 * bw && h[1] < 47; const eL = ik(shL[0], shL[1], P.lh[0], P.lh[1], 12, 12, 1), eR = ik(shR[0], shR[1], P.rh[0], P.rh[1], 12, 12, -1); const bl = out(P.lh) && Math.abs(eL[0] - ln) > 6 * bw, br = out(P.rh) && Math.abs(eR[0] - ln) > 6 * bw; const keep = []; armParts.forEach((q, i) => { const behind = i < a1 ? bl : br; if (behind) pPoly(q[0], q[1]); else keep.push(q); }); armParts.length = 0; keep.forEach(q => armParts.push(q)); }
   for (const [poly, col] of parts) pPoly(poly, col);
+  if (lk.pstyle === 'midas' && !lk.skirt && typeof exclLegFx === 'function') exclLegFx(S, [hipL, kL, fL], [hipR, kR, fR], k, c);
   /* skirt pleats */
   if (lk.skirt) { pPoly(SP([[-8.4 * bw + ln * .2, 24], [8.4 * bw + ln * .2, 24], [8.2 * bw + ln * .2, 25.5], [-8.2 * bw + ln * .2, 25.5]]), lk.stripe || shadeHex(c.p, 1.4)); for (const u of [-4, 0, 4]) pPoly(SP([[u - .3 + ln * .25, 25.5], [u + .3 + ln * .25, 25.5], [u * .8 + .3 + ln * .3, 35], [u * .8 - .3 + ln * .3, 35]]), shadeHex(c.p, 1.5)); }
   /* shirt: lit side, stripe, collar, placket, belt */
@@ -4359,14 +4429,15 @@ function drawGolferFront_(g, X, Y, k, P, opt) {
   pPoly(SP([[-.45 + ln, shY - .4], [.45 + ln, shY - .4], [.45 + ln, shY - 4.5], [-.45 + ln, shY - 4.5]]), dk(c.S)); }
   if (lk.emblem && typeof drawEmblem === 'function') { const a = S([-4.4 * bw + ln * .7, 47]); drawEmblem(a[0], a[1], k * 1.7, lk.emblem); } /* v94: club crest on the chest */
   if (lk.puffer) { for (const yy of [37.5, 41.5, 45.5, 49.5, 53.5]) pLine(...S([-6.4 * bw + ln * .5, yy]), ...S([6.4 * bw + ln * .5, yy]), Math.max(.35 / PXR, k * .3), shadeHex(c.S, .72)); } /* v94: puffer quilting */
+  if (lk.xTop && typeof exclTop === 'function') exclTop(lk, c, S, SP, k, bw, ln, shY);
   if (lk.crown && !lk.suit && !lk.qzip) { const a = S([5 * bw + ln * .7, 46.2]), t = Math.max(.9, .95 * k); /* v88: the crown on a polo too */
     DC.fillStyle = '#e0b84a'; DC.beginPath(); DC.moveTo(a[0] - t, a[1] + t * .55); DC.lineTo(a[0] + t, a[1] + t * .55); DC.lineTo(a[0] + t, a[1] - t * .35); DC.lineTo(a[0] + t * .5, a[1] + t * .05); DC.lineTo(a[0], a[1] - t * .6); DC.lineTo(a[0] - t * .5, a[1] + t * .05); DC.lineTo(a[0] - t, a[1] - t * .35); DC.closePath(); DC.fill(); }
   if (!lk.suit && !lk.qzip) { pPoly(SP([[-6.3 * bw + ln * .3, 35.6], [6.3 * bw + ln * .3, 35.6], [6.3 * bw + ln * .3, 37.4], [-6.3 * bw + ln * .3, 37.4]]), '#26211c');
-  pPoly(SP([[-1 + ln * .3, 35.5], [1 + ln * .3, 35.5], [1 + ln * .3, 37.5], [-1 + ln * .3, 37.5]]), '#cfd8dc'); }
+  pPoly(SP([[-1 + ln * .3, 35.5], [1 + ln * .3, 35.5], [1 + ln * .3, 37.5], [-1 + ln * .3, 37.5]]), '#cfd8dc'); if (lk.pstyle === 'midas' && typeof exclBuckle === 'function') exclBuckle(S, k, ln); }
   if (HD) { /* fabric folds at the waist and chest, belt loops, shoe laces */
     const ln2 = (p, q, w, col) => { const A = S(p), B = S(q); pLine(A[0], A[1], B[0], B[1], Math.max(.5 / PXR, w * k), col); }, fold = shadeHex(c.S, .82);
     if (!lk.singlet) { ln2([-4.6 * bw + ln * .3, 38.2], [-2.2 + ln * .4, 41.5], .38, fold); ln2([4.6 * bw + ln * .3, 38.2], [2.4 + ln * .4, 41.8], .38, fold); ln2([-.8 + ln * .4, 38], [-1.4 + ln * .5, 40.8], .3, fold); ln2([-6.2 * bw + ln * .8, 47], [-4.2 * bw + ln * .8, 49.5], .3, shadeHex(c.S, .86)); }
-    for (const u of [-4.3, 4.3]) pPoly(SP([[u * bw - .35 + ln * .3, 35.4], [u * bw + .35 + ln * .3, 35.4], [u * bw + .35 + ln * .3, 37.6], [u * bw - .35 + ln * .3, 37.6]]), lk.skirt ? shadeHex(c.p, .8) : shadeHex(c.p, .85));
+    if (!lk.qzip && !lk.suit) for (const u of [-4.3, 4.3]) pPoly(SP([[u * bw - .35 + ln * .3, 35.4], [u * bw + .35 + ln * .3, 35.4], [u * bw + .35 + ln * .3, 37.6], [u * bw - .35 + ln * .3, 37.6]]), lk.skirt ? shadeHex(c.p, .8) : shadeHex(c.p, .85));
     for (const [ft, sd] of [[fL, -1], [fR, 1]]) for (let j = 0; j < 2; j++) pDisc(...S([ft[0] + sd * .6 + (j - .5) * 1.1, ft[1] + 1.75]), Math.max(.4 / PXR, .3 * k), '#f2f2ec');
   }
   /* club held */
@@ -4396,7 +4467,8 @@ function drawGolferFront_(g, X, Y, k, P, opt) {
     const am2 = lk.muscle || 1, fw = t => am2 > 1.05 ? am2 * (t < .3 ? 4.1 + (t - .08) / .22 * .4 : t < .65 ? 4.5 - (t - .3) / .35 * 1.1 : 3.4 - (t - .65) / .35 * .6) : 4 - .8 * t; /* forearm width along its length */
     if (wl && ELB[0]) { drawWatchFront(S(ELB[0]), S(P.lh), k, wl, 0, fw, FARM[0]); if (lk.wrist2) drawWatchFront(S(ELB[0]), S(P.lh), k, lk.wrist2[0], 1, fw, FARM[0]); }
     if (wr && ELB[1]) { drawWatchFront(S(ELB[1]), S(P.rh), k, wr, 0, fw, FARM[1]); if (lk.wrist2) drawWatchFront(S(ELB[1]), S(P.rh), k, lk.wrist2[1], 1, fw, FARM[1]); } }
-  if (lk.chain) { /* heavy gold cuban link chain with an iced name plate */ const c0 = S([ln - 3.1, shY + 2.6]), c1 = S([ln + 3.1, shY + 2.6]), cm = S([ln, shY - 8.2]);
+  if (lk.chain && lk.chainStyle === 'collector' && typeof exclChain === 'function') exclChain(S, ln, shY, k);
+  else if (lk.chain) { /* heavy gold cuban link chain with an iced name plate */ const c0 = S([ln - 3.1, shY + 2.6]), c1 = S([ln + 3.1, shY + 2.6]), cm = S([ln, shY - 8.2]);
     const sh0 = SH3; SH3 = 0; const N = 24, bz = t2 => [(1 - t2) * (1 - t2) * c0[0] + 2 * (1 - t2) * t2 * cm[0] + t2 * t2 * c1[0], (1 - t2) * (1 - t2) * c0[1] + 2 * (1 - t2) * t2 * (cm[1] + 1.4 * k) + t2 * t2 * c1[1]];
     for (let i = 0; i <= N; i++) { const [px, py] = bz(i / N), [qx, qy] = bz(Math.min(1, i / N + .01)), a = Math.atan2(qy - py, qx - px);
       DC.save(); DC.translate(px, py); DC.rotate(a + (i % 2 ? .45 : -.45)); DC.fillStyle = '#7a5a14'; DC.beginPath(); DC.ellipse(0, .08 * k, .78 * k, .5 * k, 0, 0, 6.29); DC.fill();
@@ -4796,6 +4868,7 @@ function drawHeadFront(g, x, y, r, k, P, lk) {
     if (rEff >= 7 && !(P && P.squint)) for (const sd of [-1, 1]) pLine(x + sd * r * .38 - px, ey - px * 1.05, x + sd * r * .38 + px, ey - px * 1.05, Math.max(.3 / PXR, k * .18), shadeHex(sk, .75));
   }
   if (lk.shades === 'oakley') drawOakleyFront(x, ey, r, k, lk.oakLens);
+  else if (lk.shades === 'diamond' && typeof exclShades === 'function') exclShades(x, ey, r, k);
   else if (lk.shades === 'meta') { /* v121: Meta glasses redrawn: rounded glossy black wayfarer frames, smoke lenses with a blue sheen and a glint, temple arms, a camera ring at one corner and a little light at the other */
     const lwv = Math.max(.5 / PXR, r * .05);
     for (const sd of [-1, 1]) { const cx = x + sd * r * .4;
@@ -4857,6 +4930,7 @@ function drawHeadFront(g, x, y, r, k, P, lk) {
     pPoly([[x - r * .55, y - r * .32 - lift], [x - r * .5, y - r * 1.1 - lift], [x + r * .5, y - r * 1.1 - lift], [x + r * .55, y - r * .32 - lift]], lk.capPanel || shadeHex(hc, 1.12));
     if (lk.capStripe) for (const sd of [-1, 1]) { pPoly([[x + sd * r * .62, y - r * .3 - lift], [x + sd * r * .56, y - r * 1.12 - lift], [x + sd * r * .7, y - r * 1.06 - lift], [x + sd * r * .8, y - r * .3 - lift]], lk.capStripe); if (lk.capPipe) { pLine(x + sd * r * .62, y - r * .3 - lift, x + sd * r * .56, y - r * 1.12 - lift, Math.max(1 / PXR, r * .045), lk.capPipe); pLine(x + sd * r * .8, y - r * .3 - lift, x + sd * r * .7, y - r * 1.06 - lift, Math.max(1 / PXR, r * .045), lk.capPipe); } }
     else if (lk.capPipe) for (const sd of [-1, 1]) pLine(x + sd * r * .55, y - r * .32 - lift, x + sd * r * .5, y - r * 1.1 - lift, Math.max(1 / PXR, r * .045), lk.capPipe); /* piping down the seams */
+    if (lk.capBadge && typeof exclCapBadge === 'function') exclCapBadge(lk.capBadge, x, y - r * .72 - lift, r, k); else
     if (lk.capEmblem && typeof drawEmblem === 'function') drawEmblem(x, y - r * .72 - lift, r * .42, lk.capEmblem); else
     if (lk.capCrown) { const t = r * .2, cy0 = y - r * .74 - lift; DC.fillStyle = '#e0b84a'; const q = (u, v) => tf(x + u * t, cy0 + v * t); DC.beginPath(); [[-1, .55], [1, .55], [1, -.35], [.5, .05], [0, -.6], [-.5, .05], [-1, -.35]].forEach(([u, v], j) => { const [a2, b2] = q(u, v); j ? DC.lineTo(a2, b2) : DC.moveTo(a2, b2); }); DC.closePath(); DC.fill(); } else
     if ((lk.capBrand || lk.brand) && r * PXR * .34 >= 4) brandText(lk.capBrand || lk.brand, x, y - r * .72 - lift, r * .34, lk.brandCap, 0, 'center', r * 1.02);
@@ -6531,6 +6605,13 @@ const tourPayNow = () => { const bank = Math.max(0, save.coins || 0); save.peakB
 const spPay = (base, frac) => Math.max(base, Math.round(Math.min(Math.max(0, save.coins || 0), 2e9) * frac / 100) * 100); /* v94: sponsor money that still means something when you are rich */
 const tourPay = () => G.r && G.r.tp ? G.r.tp : 1;
 const coinMult = () => tourPay() *  (typeof outfitCoin === 'function' ? outfitCoin() : 1) * bestBag().coin * (G.r && G.r.champ > 0 ? 2 : 1) * courseById(G.r.courseId).mult * TEES[G.r.tee].mult * diff().mult * (cadLvl() >= 6 ? 1.35 : cadLvl() >= 5 ? 1.18 : cadLvl() >= 4 ? 1.1 : 1) * (cartDef().coin || 1) * (typeof jetCoin === 'function' ? jetCoin() : 1) * wxCoinMult(G.r && G.r.wx) * spGear() * (typeof yachtCoin === 'function' ? yachtCoin() * shotBoost(true).coin : 1);
+/* v125: golf pays a share of your bank, so it is worth playing however rich you are. Per hole: an ace 2%, an albatross 1%, an eagle 0.4%,
+   a birdie 0.15%, a par 0.05%, a bogey 0.02%, worse nothing. Your course, tees, difficulty, caddie and so on raise it a little (up to x3).
+   So a round of pars is about 1% of your bank, and a good round with birdies 2 to 5%. Not in 1v1 or practice. */
+const GOLF_BANK_CAP = 1e21;
+const golfBankRate = (score, par) => { const d = score - par; return score === 1 ? .02 : d <= -3 ? .01 : d === -2 ? .004 : d === -1 ? .0015 : d === 0 ? .0005 : d === 1 ? .0002 : 0; };
+function golfBankPay(score, par) { if (!G.r || G.mode !== 'round' || G.r.mp || G.r.practice) return 0; const b = save.coins || 0; if (!(b > 0) || b >= 1e290) return 0;
+  let m = 1; try { m = Math.min(3, Math.sqrt(Math.max(1, coinMult() / Math.max(1, tourPay())))); } catch (e) {} return Math.round(Math.min(b, GOLF_BANK_CAP) * golfBankRate(score, par) * m); }
 function holeCoins(score, par) {
   const d = score - par;
   const base = score === 1 ? 2500 : d <= -3 ? 1500 : d === -2 ? 600 : d === -1 ? 180 : d === 0 ? 70 : d === 1 ? 30 : d === 2 ? 12 : 5;
@@ -6574,7 +6655,7 @@ function holeComplete(picked) {
   if (r.event && r.field && r.field.length) setTimeout(() => evTicker(r), 2200);
   const key = r.courseId + '_' + (r.start + r.cur);
   if (!picked) {
-    if (score === 1) { s.aces++; if (G.mode === 'round') save.shout = { cid: r.courseId, n: 4 + Math.floor(Math.random() * 5) };
+    if (score === 1) { s.aces++; if (h.par >= 4) s.acePar4 = (s.acePar4 || 0) + 1; if (h.par >= 5) s.acePar5 = (s.acePar5 || 0) + 1; if (G.mode === 'round') save.shout = { cid: r.courseId, n: 4 + Math.floor(Math.random() * 5) };
       if (G.mode === 'round' && !r.mp) { const ab = Math.round(Math.max(250000, 400000 * tourPay() * courseById(r.courseId).mult) / 1000) * 1000; save.coins += ab; s.coinsEarned += ab; r.coins += ab; r.coinLog = r.coinLog || {}; r.coinLog.ace = ab; setTimeout(() => { banner('HOLE IN ONE BONUS', '+' + fmt(ab), '#ffd54f', 3.2); SFX.play('crowd'); }, 1800); } } /* v95: an ace pays a fortune */ /* tradition: the ace buys the bar a drink */
     if (d <= -3) s.albatross++; else if (d === -2) s.eagles++; else if (d === -1) s.birdies++; else if (d === 0) s.pars++; else if (d === 1) s.bogeys++; else s.worse++;
     if (snap && snap.lie !== T.GREEN && snap.strokes > 0) s.chipins++;
@@ -6582,10 +6663,10 @@ function holeComplete(picked) {
     if (snap && snap.lie === T.GREEN) s.longPutt = Math.max(s.longPutt, Math.round(snap.pinD * 10) / 10);
     if (!save.holeBest[key] || score < save.holeBest[key]) save.holeBest[key] = score;
   } else s.worse++;
-  const coins = holeCoins(score, h.par);
+  const coins0 = holeCoins(score, h.par), bankC = picked ? 0 : golfBankPay(score, h.par), coins = coins0 + bankC;
   save.coins += coins; r.coins += coins; s.coinsEarned += coins;
   if (save.patekSp && typeof PATEK_PER_SHOT !== 'undefined') { const pk = score * spPay(PATEK_PER_SHOT, .00004); save.coins += pk; r.coins += pk; s.coinsEarned += pk; r.coinLog = r.coinLog || {}; r.coinLog.patek = (r.coinLog.patek || 0) + pk; } /* Patek Philippe pay for every shot */
-  r.coinLog = r.coinLog || {}; r.coinLog.holes = (r.coinLog.holes || 0) + coins;
+  r.coinLog = r.coinLog || {}; r.coinLog.holes = (r.coinLog.holes || 0) + coins0; if (bankC) r.coinLog.bank = (r.coinLog.bank || 0) + bankC;
   coinPop(coins);
   G.phase = 'holed'; G.holeCoins = coins;
   G.cele = { stage: picked ? 'card' : 'drop', t: 0, id: null, score, d, picked };
@@ -6721,6 +6802,7 @@ function finishRound() { if (G.r && jCurse() < 0) save.jBless = 1; if (G.r && !G
       let prize = Math.round(E.purse * evBoost(E) * share * Math.min(1.5, DIFFS[r.diff].mult) * tourPay() / 10) * 10; /* v88: tour status raises prize money too */ if (pos === 1 && ties === 1 && E.winPrize) prize = typeof watchPrize === 'function' ? watchPrize(E) : E.winPrize; /* v103: the watch events pay the winner a fixed cheque */
       s.eventsPlayed++; if (pos === 1 && E.id === 'clubchamp') { save.champs = save.champs || {}; const yr = 2025 + (save.season ? save.season.no : 1); save.champs[c.id] = yr; save.champHist = save.champHist || []; save.champHist.push({ cid: c.id, y: yr, n: save.name }); persist(); }
       if (pos === 1) { s.eventWins++; save.wins[E.id] = (save.wins[E.id] || 0) + 1; if (idx0 !== null && idx0 < 0) s.plusWins = (s.plusWins || 0) + 1; if (['NATIONAL', 'INTERNATIONAL', 'MAJOR'].includes(E.tier) && E.id !== 'invitational') { s.bigWins = (s.bigWins || 0) + 1; s.bigWinName = E.name; } }
+      { const tier = { MAJOR: .25, INTERNATIONAL: .15, NATIONAL: .08, BLUEWATER: .2, GRAND: .3 }[E.tier] || .04, b = save.coins || 0; if (!r.mp && b > 0 && b < 1e290 && share > 0) { const bp = Math.round(Math.min(b, GOLF_BANK_CAP) * tier * share); prize += bp; r.coinLog.prizeBank = bp; } } /* v125: prize money grows with your bank */
       if (prize > 0) { s.eventCash += prize; save.coins += prize; s.coinsEarned += prize; r.coins += prize; r.coinLog.prize = prize; }
       if (pos === 1 && typeof rolexOn === 'function' && rolexOn()) { const RB = spPay(ROLEX_BONUS, .006); save.coins += RB; s.coinsEarned += RB; r.coins += RB; r.coinLog.rolex = RB; } /* Rolex pay for every win in a Rolex */
       if (pos === 1 && save.patron && save.patron.thanks) { const pb = E.tier === 'MAJOR' ? 25000 : E.tier === 'INTERNATIONAL' ? 15000 : E.tier === 'NATIONAL' ? 8000 : 3000; save.coins += pb; s.coinsEarned += pb; r.coins += pb; r.coinLog.patron = pb; } /* Grant Ashworth pays for every win you thank him at */
@@ -7964,7 +8046,7 @@ function checkAch() {
     save.ach[a.id] = Date.now(); save.coins += a.coins; save.stats.coinsEarned += a.coins; if (G.summary && G.summary.collect) G.summary.trophy = (G.summary.trophy || 0) + a.coins;
     toast(`<b style="color:${TIER[a.tier].col}">${TIER[a.tier].name.toUpperCase()} TROPHY</b><br>${a.name} <span class="coin"></span>+${fmt(a.coins)}`); SFX.play('trophy');
   }
-  if (!save.celebs.includes('moonshot') && ((save.hcp.low !== null && save.hcp.low <= 10) || (save.hcp.index !== null && save.hcp.index <= 10))) { save.celebs.push('moonshot'); toast('<b>NEW CELEBRATION</b><br>Moonshot unlocked at handicap 10'); }
+  if (!save.celebs.includes('moonshot') && ((save.hcp.low !== null && save.hcp.low <= -15) || (save.hcp.index !== null && save.hcp.index <= -15))) { save.celebs.push('moonshot'); toast('<b>NEW CELEBRATION</b><br>Moonshot unlocked at a plus 15 handicap'); }
   /* Hayden only calls after a win at national level or bigger (Waikato Amateur Open, Remarkables, Kidnappers, the internationals, the Tour Championship) */
   if (!save.augusta && (save.stats.bigWins || 0) >= 1) {
     save.augusta = 'invited';
@@ -8726,9 +8808,9 @@ function shopItems(tab) {
   if (tab === 'gear') return GEAR.map(g => { const own = hasGear(g.id); return { id: g.id, cost: own ? 0 : g.price, name: g.name, sub: own ? 'Owned' : 'Keep forever', badge: own ? 'OWNED' : priceHTML(g.price), on: own, spr: sprTag('icon', g.id, 12), big: sprTag('icon', g.id, 44), desc: g.desc, stats: [], act: own ? (g.bag ? (eqBagDef() && eqBagDef().id === g.id ? '<button class="btn g" disabled>ON YOUR CADDIE\'S SHOULDER</button>' : `<button class="btn b" data-a="eqBag" data-v="${g.id}">GIVE IT TO YOUR CADDIE</button>`) + (save.sponsor && eqBagDef() && eqBagDef().id === g.id ? `<button class="btn g" data-a="eqBag" data-v="sponsor">USE THE ${esc(mySponsor().name.toUpperCase())} STAFF BAG</button>` : '') : '<button class="btn g" disabled>OWNED</button>') : `<button class="btn y" data-a="buyGear" data-v="${g.id}">BUY ${priceHTML(g.price)}</button>`,
       extra: g.bag && own ? `<div class="bagprev">${sprTag('caddie', save.caddie || (CADDIES[0] && CADDIES[0].id), 34)}</div>` : '' }; });
   return CELEBS.map(c => { const own = save.celebs.includes(c.id), eq = save.celebEq.indexOf(c.id);
-    return { id: c.id, cost: own ? 0 : c.price, name: c.name, sub: eq >= 0 ? 'Equipped, slot ' + (eq + 1) : own ? 'Owned' : 'Celebration', badge: c.team ? (celebOK(c.id) ? 'READY' : 'CADDIE') : c.earn && !own ? 'HCP ' + c.earn : eq >= 0 ? 'SLOT ' + (eq + 1) : own ? 'OWNED' : priceHTML(c.price), on: eq >= 0, spr: sprTag('celeb', c.id, 8), big: '<canvas id="celPrev" width="90" height="120" class="celprev"></canvas>',
+    return { id: c.id, cost: own ? 0 : c.price, name: c.name, sub: eq >= 0 ? 'Equipped, slot ' + (eq + 1) : own ? 'Owned' : 'Celebration', badge: c.team ? (celebOK(c.id) ? 'READY' : 'CADDIE') : c.earn && !own ? 'HCP ' + fmtIdx(c.earn) : eq >= 0 ? 'SLOT ' + (eq + 1) : own ? 'OWNED' : priceHTML(c.price), on: eq >= 0, spr: sprTag('celeb', c.id, 8), big: '<canvas id="celPrev" width="90" height="120" class="celprev"></canvas>',
       desc: `${c.desc ? c.desc + '<br>' : ''}After a par or better, pick from the wheel: every celebration you own appears there, and you can do as many as you like. Equipped ones (${save.celebEq.length}/4) also map to keys 1-4.`, stats: [],
-      act: c.team ? `<button class="btn g" disabled>${c.only ? 'NEEDS ' + CADDIES.find(k => k.id === c.only).name.toUpperCase() + ' ON THE BAG' : 'NEEDS A CADDIE'}</button>` : c.earn && !own ? `<button class="btn g" disabled>EARN AT HANDICAP ${c.earn}</button>` : !own ? `<button class="btn y" data-a="buyCeleb" data-v="${c.id}">BUY ${priceHTML(c.price)}</button>` : eq >= 0 ? `<button class="btn g" data-a="unEqCeleb" data-v="${c.id}">UNEQUIP</button>` : `<button class="btn b" data-a="eqCeleb" data-v="${c.id}" ${save.celebEq.length >= 4 ? 'disabled' : ''}>EQUIP</button>` }; });
+      act: c.team ? `<button class="btn g" disabled>${c.only ? 'NEEDS ' + CADDIES.find(k => k.id === c.only).name.toUpperCase() + ' ON THE BAG' : 'NEEDS A CADDIE'}</button>` : c.earn && !own ? `<button class="btn g" disabled>EARN AT HANDICAP ${fmtIdx(c.earn)}</button>` : !own ? `<button class="btn y" data-a="buyCeleb" data-v="${c.id}">BUY ${priceHTML(c.price)}</button>` : eq >= 0 ? `<button class="btn g" data-a="unEqCeleb" data-v="${c.id}">UNEQUIP</button>` : `<button class="btn b" data-a="eqCeleb" data-v="${c.id}" ${save.celebEq.length >= 4 ? 'disabled' : ''}>EQUIP</button>` }; });
 }
 function bagChart(sel) {
   const cl = CLUBS.filter(c => !c.putter && save.clubs[c.id] !== undefined || c.id === sel).filter(c => !c.putter);
@@ -8913,7 +8995,7 @@ SCR.summary = () => {
     <div class="panel" style="margin-bottom:calc(var(--u)*4)">${scorecardHTML(r, false)}</div>
     <div class="row" style="align-items:stretch">${cell('GROSS', S.total + ' (' + fmtPar(S.toPar) + ')', S.toPar < 0 ? 'red' : 'gold')}${S.net !== null ? cell('NET', S.net + ' (' + fmtPar(S.net - S.par) + ')', S.net < S.par ? 'red' : 'gold') : ''}${cell('FAIRWAYS', st.fir + '/' + st.firP)}${cell('GIR', st.gir + '/' + r.n)}${cell('PUTTS', st.putts)}${cell('COINS', '+' + fmt(r.coins))}</div>
     <div class="u1" style="margin-top:calc(var(--u)*3);line-height:1.7">${hc ? `HANDICAP: this round's differential <b>${hc.diff.toFixed(1)}</b> · index ${fmtIdx(hc.before)} → <b class="gold">${fmtIdx(hc.after)}</b>${hc.after === null ? ` (${save.hcp.rounds.length}/3 rounds)` : ''}` : 'Rounds of 1, 3 or 6 holes do not count for handicap.'}</div>
-    <div class="panel coinsum"><div class="u2">COINS EARNED</div>${(() => { const L = r.coinLog || {}, row = (l, v, why) => v ? `<tr><td>${l}</td><td class="dimtxt">${why}</td><td><b>+${fmt(v)}</b></td></tr>` : ''; return `<table class="lb">${row('HOLE SCORES', L.holes, 'pars, birdies and better pay most')}${row('HOLES PLAYED', L.played, '12 per hole, x course, tees and difficulty')}${row('BEAT YOUR ' + (S.net !== null ? 'HANDICAP' : 'PAR'), L.beat, S.beat ? 'by ' + S.beat + ' stroke' + (S.beat > 1 ? 's' : '') : '')}${row('PRIZE MONEY', L.prize, ev ? ev.E.name : '')}${row('SPONSOR', L.sponsor, mySponsor() ? mySponsor().name + ' retainer' : 'retainer')}${row('GRANT ASHWORTH', L.patron, 'his bonus for every win you thank him at')}${row('TROPHIES', S.trophy, 'unlocked this round')}<tr><td><b>TOTAL</b></td><td></td><td><b class="gold">+${fmt((r.coins || 0) + (S.trophy || 0))}</b></td></tr></table>`; })()}</div></div>
+    <div class="panel coinsum"><div class="u2">COINS EARNED</div>${(() => { const L = r.coinLog || {}, row = (l, v, why) => v ? `<tr><td>${l}</td><td class="dimtxt">${why}</td><td><b>+${fmt(v)}</b></td></tr>` : ''; return `<table class="lb">${row('HOLE SCORES', L.holes, 'pars, birdies and better pay most')}${row('YOUR STANDING', L.bank, 'a share of your bank for every par or better')}${row('HOLES PLAYED', L.played, '12 per hole, x course, tees and difficulty')}${row('BEAT YOUR ' + (S.net !== null ? 'HANDICAP' : 'PAR'), L.beat, S.beat ? 'by ' + S.beat + ' stroke' + (S.beat > 1 ? 's' : '') : '')}${row('PRIZE MONEY', L.prize, ev ? ev.E.name + (L.prizeBank ? ' (' + fmt(L.prizeBank) + ' of it scales with your bank)' : '') : '')}${row('SPONSOR', L.sponsor, mySponsor() ? mySponsor().name + ' retainer' : 'retainer')}${row('GRANT ASHWORTH', L.patron, 'his bonus for every win you thank him at')}${row('TROPHIES', S.trophy, 'unlocked this round')}<tr><td><b>TOTAL</b></td><td></td><td><b class="gold">+${fmt((r.coins || 0) + (S.trophy || 0))}</b></td></tr></table>`; })()}</div></div>
     ${S.spNews ? `<div class="panel spcall ${S.spNews.kind}"><div><div class="u2">${S.spNews.kind === 'drop' ? 'SPONSOR LOST' : S.spNews.kind === 'warn' ? 'SPONSOR WARNING' : S.spNews.kind === 'renew' ? 'DEAL RENEWED' : 'SPONSOR'}</div><div class="u1">${S.spNews.txt}</div></div>${S.spNews.poach ? `<button class="btn y" data-a="spOpen" data-v="${S.spNews.poach}">${sponsorDef(S.spNews.poach).name.toUpperCase()} WANTS YOU</button>` : ''}</div>` : ''}
     ${S.spOffer && save.sponsorOffer && !save.sponsor ? `<div class="panel spcall"><div><div class="u2">${sponsorDef(S.spOffer).name.toUpperCase()} CALLED</div><div class="u1">They want to sponsor you. Visit their office to sign.</div></div><button class="btn y" data-a="spOpen">VISIT ${sponsorDef(S.spOffer).name.toUpperCase()}</button></div>` : ''}
     ${r.mp && typeof mpSummaryHTML === 'function' ? mpSummaryHTML() : ''}<div class="row" style="justify-content:flex-end;flex-wrap:wrap;margin-top:calc(var(--u)*3)">${save.ceremony ? `<div class="u1 dimtxt" style="align-self:center;margin-right:auto">Everyone's heading to the clubhouse for the prize giving.</div><button class="btn y" data-a="toClub">PRIZE GIVING ▶</button></div></div>` : ''}${save.ceremony ? '<!--' : ''}${save.shout && save.shout.cid === S.c.id && !save.ceremony ? `<div class="u1 gold" style="align-self:center;margin-right:auto">Hole in one! Tradition says you shout the bar before you go anywhere.</div><button class="btn y" data-a="toClub">SHOUT THE BAR ▶</button></div></div>` : ''}${save.shout && save.shout.cid === S.c.id && !save.ceremony ? '<!--' : ''}${S.best ? `<button class="btn y replayb" data-a="replay">▶ WATCH REPLAY<span class="u1">SHOT OF THE ROUND: ${esc(S.best.label.toUpperCase())}</span></button>` : ''}<button class="btn ${S.trial || ev || (save.shout && save.shout.cid === S.c.id) ? 'y' : 'b'}" data-a="toClub">${S.trial ? 'MEET THE CHAIRMAN' : ev && ev.mid && !ev.missed ? 'BACK TO THE CLUBHOUSE' : ev && !ev.mid ? 'PRIZE GIVING' : 'CLUBHOUSE'}</button><button class="btn b" data-a="go" data-v="board">PLAYER CARD</button>${ev ? '<button class="btn" data-a="go" data-v="events">EVENTS</button>' : '<button class="btn" data-a="again">PLAY AGAIN</button>'}<button class="btn g" data-a="go" data-v="title">MAIN MENU</button></div></div>${save.ceremony || (save.shout && save.shout.cid === S.c.id) ? '-->' : ''}`;
@@ -9466,7 +9548,7 @@ function chTvAd(x, X, Y, W, H, n, t) {
   x.save(); x.beginPath(); x.rect(X, Y, W, H); x.clip(); x.textAlign = 'left'; x.textBaseline = 'alphabetic';
   const fade = Math.min(1, t / .35, (7 - t) / .35), kind = n % 3;
   if (kind === 2) { /* v92: a course advert: the course photo drifting slowly (Ken Burns), its name, where it is and a line to tempt you */
-    const L = COURSES.filter(c => typeof COURSE_IMG !== 'undefined' && COURSE_IMG[c.id] && COURSE_IMG[c.id].thumb && (!c.l3 || (typeof l3Unlocked === 'function' && l3Unlocked())) && (!c.l2 || (typeof l2Unlocked === 'function' && l2Unlocked()))), c = L[Math.floor(n / 3) % Math.max(1, L.length)];
+    const L = COURSES.filter(c => !c.oma && typeof COURSE_IMG !== 'undefined' && COURSE_IMG[c.id] && COURSE_IMG[c.id].thumb && (!c.l3 || (typeof l3Unlocked === 'function' && l3Unlocked())) && (!c.l2 || (typeof l2Unlocked === 'function' && l2Unlocked()))), c = L[Math.floor(n / 3) % Math.max(1, L.length)];
     if (!c) { x.fillStyle = '#0b1420'; x.fillRect(X, Y, W, H); }
     else { drawCourseAd(x, X, Y, W, H, c, t);
       let g = x.createLinearGradient(0, Y + H * .45, 0, Y + H); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.72)'); x.fillStyle = g; x.fillRect(X, Y, W, H);
@@ -10895,7 +10977,7 @@ Object.assign(ACT, {
    ===================================================================== */
 const POOL_CLUBS = { ngahinapouri: { cloth: '#1f6b43', wood: '#6b3a1e' }, hamilton: { cloth: '#1d4f86', wood: '#4a2a16' }, tieke: { cloth: '#2a5d3a', wood: '#3a2a1e' }, cape: { cloth: '#7a1f2a', wood: '#5a3a22' }, portrush: { cloth: '#1f4a2a', wood: '#4a2c18' }, oldhead: { cloth: '#2a3f6b', wood: '#3e2614' }, jacks: { cloth: '#1b5f5a', wood: '#5a4030' }, cabotcliffs: { cloth: '#38404a', wood: '#2e1e12' } }; /* v76: more clubhouses have a table */
 const poolStyle = cid => { const cl = ['#1f6b43', '#1d4f86', '#7a1f2a', '#2a3f6b', '#1b5f5a', '#38404a'], wd = ['#6b3a1e', '#4a2a16', '#3a2a1e', '#5a3a22']; const h = hashStr(String(cid)) >>> 0; /* v101: unsigned, so the index is never negative (that broke Yas Links and other clubhouses) */ return { cloth: cl[h % cl.length], wood: wd[(h >>> 3) % wd.length] }; };
-const hasPool = cid => !!cid; /* v77: every clubhouse has a table (POOL_CLUBS sets the cloth where a club has its own) */
+const hasPool = cid => !!cid && cid !== 'taiheiyo'; /* v125: not in the traditional Japanese clubhouse at Taiheiyo */ /* v77: every clubhouse has a table (POOL_CLUBS sets the cloth where a club has its own) */
 const PW = 320, PH = 160, BR = 4.6, PKC = 9.2, PKM = 8.4;
 const POCKETS = [[-2.4, -2.4, PKC], [PW / 2, -5.2, PKM], [PW + 2.4, -2.4, PKC], [-2.4, PH + 2.4, PKC], [PW / 2, PH + 5.2, PKM], [PW + 2.4, PH + 2.4, PKC]];
 const BALLC = { cue: ['#fbfaf4', '#cfcbbd'], r: ['#e0322b', '#8e1410'], y: ['#f6c92e', '#a87a08'], b: ['#2a2a2e', '#050506'] };
@@ -11350,6 +11432,10 @@ function drawDartsRoom(x) {
    Tables are HTML for crisp cards and chips; the roulette wheel is a small canvas; the room is drawn once.
    ===================================================================== */
 const CAS = { name: 'THE AURELIA', min: 10, max: 10000000 }; /* v77: house limit 10M a hand */
+/* v125: short amount for a chip stack on the felt, so a big bet never spills out of its spot */
+function cxStk(v) { v = +v || 0; for (const [d, u] of [[1e21, ' SEXT'], [1e18, ' QUINT'], [1e15, ' QUAD'], [1e12, 'T'], [1e9, 'B'], [1e6, 'M'], [1e3, 'K']]) if (v >= d) { const q = v / d; return (q >= 100 ? Math.round(q) : +q.toFixed(q >= 10 ? 1 : 2)) + u; } return String(Math.round(v)); }
+/* v125: a number for a canvas box: with commas if it fits, otherwise in words (12.5 quintillion) */
+function cvFit(x, n, maxW, pre) { pre = pre || ''; const t = pre + fmt(n); if (x.measureText(t).width <= maxW) return t; const a = Math.abs(n); for (const [d, u] of [[1e21, 'sextillion'], [1e18, 'quintillion'], [1e15, 'quadrillion'], [1e12, 'trillion'], [1e9, 'billion'], [1e6, 'million']]) if (a >= d && a < 1e290) { const q = n / d; return pre + (Math.abs(q) >= 1000 ? fmt(q) : +q.toFixed(2)) + ' ' + u; } return t; }
 const SUITS = ['♠', '♥', '♦', '♣'], RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
 const RL_ORDER = [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26];
 const RL_RED = new Set([1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]);
@@ -11460,7 +11546,7 @@ function bjView() {
     <div class="cseat dealer"><div class="clab">DEALER</div><div class="cards">${B && B.dealer.length ? B.dealer.map(cardHTML).join('') : '<div class="cd ghost"></div><div class="cd ghost"></div>'}</div>${B && B.dealer.length ? `<div class="cpill ${dv.t > 21 ? 'bust' : ''}">${dv.t}${B.dealer.some(c => c.down) ? ' + ?' : ''}</div>` : ''}</div>
     <div class="cmsg">${B ? B.msg : (betNow ? 'Tap DEAL when you are ready.' : 'Tap a chip to place your bet.')}</div>
     <div class="cseat you">${hands || `<div class="chand"><div class="cards"><div class="cd ghost"></div><div class="cd ghost"></div></div></div>`}</div>
-    ${idle ? `<div class="cbetspot ${betNow ? 'on' : ''}">${betNow ? `<b class="stack">${betNow >= 1e6 ? (betNow / 1e6).toFixed(betNow % 1e6 ? 1 : 0) + 'M' : betNow >= 1000 ? Math.round(betNow / 100) / 10 + 'K' : betNow}</b><u>YOUR BET ${priceHTML(betNow)}</u>` : ''}<i>BET</i></div>` : ''}
+    ${idle ? `<div class="cbetspot ${betNow ? 'on' : ''}">${betNow ? `<b class="stack">${cxStk(betNow)}</b><u>YOUR BET ${priceHTML(betNow)}</u>` : ''}<i>BET</i></div>` : ''}
     ${B && B.phase === 'done' ? `<div class="cres ${B.net > 0 ? 'w' : B.net < 0 ? 'l' : ''}">${B.net > 0 ? 'YOU WIN ' + priceHTML(B.net) : B.net < 0 ? 'YOU LOSE ' + priceHTML(-B.net) : 'PUSH · BET RETURNED'}</div>` : ''}</div>
     <div class="cctrl">${play ? `<button class="btn cbtn" data-a="bjAct" data-v="hit">HIT <u>H</u></button><button class="btn cbtn" data-a="bjAct" data-v="stand">STAND <u>S</u></button><button class="btn cbtn" data-a="bjAct" data-v="double" ${canDbl ? '' : 'disabled'}>DOUBLE <u>D</u></button><button class="btn cbtn" data-a="bjAct" data-v="split" ${canSplit ? '' : 'disabled'}>SPLIT <u>P</u></button>`
       : !idle ? '<div class="cwait">Dealer\'s turn…</div>' : `${casChips(C.chip)}<div class="cbetbox"><i>BET</i><b>${priceHTML(betNow)}</b><button class="sbtn" data-a="casClear" data-v="bj">Clear</button></div><button class="btn cbtn gold" data-a="bjDeal" ${betNow >= CAS.min ? '' : 'disabled'}>DEAL</button>`}</div>`;
@@ -11496,7 +11582,7 @@ function bcSettle(B) {
 }
 function bcView() {
   const C = G.cas, B = C.bc, bets = C.bcBets || {}, busy = C.busy || (B && B.phase === 'deal'), tot = (bets.p || 0) + (bets.b || 0) + (bets.t || 0), shown = B && B.phase === 'deal' ? B.bets : bets;
-  const spot = (k, lab, pay) => `<button class="bcspot ${k} ${B && B.phase === 'done' && B.win === k ? 'win' : ''}" data-a="bcBet" data-v="${k}" ${busy ? 'disabled' : ''}><i>${lab}</i><s>${pay}</s>${shown[k] ? `<b class="stack">${fmt(shown[k])}</b>` : ''}</button>`;
+  const spot = (k, lab, pay) => `<button class="bcspot ${k} ${B && B.phase === 'done' && B.win === k ? 'win' : ''}" data-a="bcBet" data-v="${k}" ${busy ? 'disabled' : ''}><i>${lab}</i><s>${pay}</s>${shown[k] ? `<b class="stack">${cxStk(shown[k])}</b>` : ''}</button>`;
   const lastTot = C.bcLast ? (C.bcLast.p || 0) + (C.bcLast.b || 0) + (C.bcLast.t || 0) : 0;
   return `<div class="ctable bc"><div class="crule">PLAYER PAYS 1 TO 1 · BANKER PAYS 19 TO 20 · TIE PAYS 8 TO 1</div>
     <div class="bcrow"><div class="bcside"><div class="clab">PLAYER</div><div class="cards">${B && B.p.length ? B.p.map(cardHTML).join('') : '<div class="cd ghost"></div><div class="cd ghost"></div>'}</div><div class="cpill big">${B && B.p.length ? bcVal(B.p) : '–'}</div></div>
@@ -11530,7 +11616,7 @@ function rlSettle() {
   const res = R.res; casSweep(C2 => C2.rl === R && R.res === res && !R.spin && C2.view === 'rl', () => { R.res = null; }, 4200);
 }
 function rlView() {
-  const C = G.cas, R = C.rl = C.rl || { bets: {}, wa: 0, ba: 0 }, spin = !!R.spin, chip = k => R.bets[k] ? `<b class="stack">${R.bets[k] >= 1000 ? (R.bets[k] / 1000).toFixed(R.bets[k] % 1000 ? 1 : 0) + 'K' : R.bets[k]}</b>` : '', win = k => R.res && rlPays(k, R.res.n) ? 'win' : '';
+  const C = G.cas, R = C.rl = C.rl || { bets: {}, wa: 0, ba: 0 }, spin = !!R.spin, chip = k => R.bets[k] ? `<b class="stack">${cxStk(R.bets[k])}</b>` : '', win = k => R.res && rlPays(k, R.res.n) ? 'win' : '';
   let grid = `<button class="rc zero g ${win('n:0')}" data-a="rlBet" data-v="n:0" ${spin ? 'disabled' : ''}>0${chip('n:0')}</button>`;
   for (let row = 3; row >= 1; row--) for (let col = 0; col < 12; col++) { const n = col * 3 + row; grid += `<button class="rc ${rlColor(n)} ${win('n:' + n)}" style="grid-row:${4 - row};grid-column:${col + 2}" data-a="rlBet" data-v="n:${n}" ${spin ? 'disabled' : ''}>${n}${chip('n:' + n)}</button>`; }
   for (let row = 3; row >= 1; row--) grid += `<button class="rc out ${win('col:' + row)}" style="grid-row:${4 - row};grid-column:14" data-a="rlBet" data-v="col:${row}" ${spin ? 'disabled' : ''}>2:1${chip('col:' + row)}</button>`;
@@ -11682,7 +11768,7 @@ function pkView() {
     <div class="cseat dealer"><div class="clab">DEALER</div><div class="cards">${K ? K.dealer.map(cardHTML).join('') : ghost}</div>${K && K.dl ? `<div class="cpill">${PK_NAMES[K.dl.cat]}</div>` : ''}</div>
     <div class="cmsg">${K ? K.msg : ante ? 'Add Pair Plus if you like, then DEAL.' : 'Tap a chip to place your ante.'}</div>
     <div class="cseat you"><div class="chand"><div class="cards">${K ? K.you.map(cardHTML).join('') : ghost}</div>${K && K.you.length === 3 ? `<div class="cpill">${PK_NAMES[pkEval(K.you).cat]}${K.res ? ` · <b class="${K.res === 'WIN' ? 'grn' : K.res === 'PUSH' ? '' : 'red'}">${K.res}</b>` : ''}</div>` : ''}</div></div>
-    ${!K ? `<div class="row" style="gap:calc(var(--u)*6);justify-content:center"><div class="cbetspot ${ante ? 'on' : ''}">${ante ? `<b class="stack">${fmt(ante)}</b>` : ''}<i>ANTE</i></div><button class="cbetspot pp ${pp ? 'on' : ''}" data-a="pkPP">${pp ? `<b class="stack">${fmt(pp)}</b>` : ''}<i>PAIR PLUS</i></button></div>` : ''}
+    ${!K ? `<div class="row" style="gap:calc(var(--u)*6);justify-content:center"><div class="cbetspot ${ante ? 'on' : ''}">${ante ? `<b class="stack">${cxStk(ante)}</b>` : ''}<i>ANTE</i></div><button class="cbetspot pp ${pp ? 'on' : ''}" data-a="pkPP">${pp ? `<b class="stack">${cxStk(pp)}</b>` : ''}<i>PAIR PLUS</i></button></div>` : ''}
     ${K && K.phase === 'done' ? `<div class="cres ${K.net > 0 ? 'w' : K.net < 0 ? 'l' : ''}">${K.net > 0 ? 'YOU WIN ' + priceHTML(K.net) : K.net < 0 ? 'YOU LOSE ' + priceHTML(-K.net) : K.res === 'PUSH' ? 'PUSH · BETS RETURNED' : 'BREAK EVEN'}</div>` : ''}</div>
     <div class="cctrl">${dec ? `<button class="btn cbtn gold" data-a="pkAct" data-v="play">PLAY ${priceHTML(K.ante)} <u>P</u></button><button class="btn cbtn" data-a="pkAct" data-v="fold">FOLD <u>F</u></button>`
       : !idle ? '<div class="cwait">Dealer\'s turn…</div>' : `${casChips(C.chip)}<div class="cbetbox"><i>ANTE${pp ? ' + PP' : ''}</i><b>${priceHTML(ante + pp)}</b><button class="sbtn" data-a="casClear" data-v="pk">Clear</button></div><button class="btn cbtn gold" data-a="pkDeal" ${ante >= CAS.min ? '' : 'disabled'}>DEAL</button>`}</div>`;
@@ -11978,7 +12064,7 @@ const L1_GOALS = () => [
   ['Own the Amalfi Jet Club card', hasJet(), hasJet() ? 'Yes' : '—']];
 function l2Unlocked() { if (save.l2) return true; if ((save.stats.intlWins || 0) >= 3) { save.l2 = { since: Date.now() }; persist(); setTimeout(() => { if (G.scr === 'title') { SFX.play('trophy'); showModal(bwInviteHTML()); } }, 600); return true; } return false; }
 const bwInviteHTML = () => `<div class="col" style="max-width:calc(var(--u)*250);gap:calc(var(--u)*3)"><div class="u2">THE BLUEWATER INVITATIONAL</div><div class="bubble in" style="margin:0">"You have won everywhere there is to win. The Bluewater Invitational is for a very small number of players: four clifftop courses on four coasts, reached only by sea. Bring your own yacht."</div><div class="u1">Level 2 unlocked. Buy a yacht to start.</div><div class="row"><button class="btn y" data-a="bwOpen">OPEN BLUEWATER</button><button class="btn g" data-m="close">LATER</button></div></div>`;
-const visCourses = () => COURSES.filter(c => (!c.l3 || (typeof GRAND_EVENTS !== 'undefined' && GRAND_EVENTS.some(e => e.course === c.id && grandDone(e.id)))) && (!c.l2 || l2Unlocked())); /* v77: a Grand Season course joins Play a Round once you've played its event (no scenes, just the golf: $500k a round, $25M to join) */
+const visCourses = () => COURSES.filter(c => !c.oma && (!c.l3 || (typeof GRAND_EVENTS !== 'undefined' && GRAND_EVENTS.some(e => e.course === c.id && grandDone(e.id)))) && (!c.l2 || l2Unlocked())); /* v77: a Grand Season course joins Play a Round once you've played its event (no scenes, just the golf: $500k a round, $25M to join) */
 
 /* ---------- yachts ---------- */
 const YACHTS = [
@@ -16127,7 +16213,7 @@ function slLoop() { const cv = $('slCv'); if (!cv || cv.dataset.on) return; cv.d
     /* cabinet */ let g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, sov ? '#123a32' : '#5a0f1a'); g.addColorStop(.5, sov ? '#08201b' : '#2a0610'); g.addColorStop(1, sov ? '#030c0a' : '#120206'); x.fillStyle = g; x.fillRect(0, 0, W, H);
     x.strokeStyle = sov ? '#e9d9a8' : '#c9a24a'; x.lineWidth = 6; x.strokeRect(3, 3, W - 6, H - 6);
     /* marquee with chasing bulbs */ x.fillStyle = '#0b0b0d'; x.fillRect(150, 14, 480, 58); for (let i = 0; i < 30; i++) { const on = (Math.floor(now * 8) + i) % 3 === 0; const bx = 156 + i * 16.3; x.fillStyle = on ? '#fff3b0' : '#6a5a2a'; x.beginPath(); x.arc(bx, 18, 3, 0, 6.29); x.arc(bx, 68, 3, 0, 6.29); x.fill(); }
-    x.font = '900 34px "Barlow Condensed",sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; g = x.createLinearGradient(0, 26, 0, 60); g.addColorStop(0, '#fff6c8'); g.addColorStop(1, '#c9962a'); x.fillStyle = g; x.font = '900 26px "Barlow Condensed",sans-serif'; x.fillText(sov ? 'THE SOVEREIGN CROWN' : 'AURELIA GOLD', W / 2, 36); if (typeof slJP === 'function') { x.fillStyle = '#ff4a3a'; x.shadowColor = '#ff4a3a'; x.shadowBlur = 8; x.font = '800 18px "Barlow Condensed"'; x.fillText('JACKPOT  ' + fmt(Math.round(slJP()[casK()])), W / 2, 60); x.shadowBlur = 0; }
+    x.font = '900 34px "Barlow Condensed",sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; g = x.createLinearGradient(0, 26, 0, 60); g.addColorStop(0, '#fff6c8'); g.addColorStop(1, '#c9962a'); x.fillStyle = g; x.font = '900 26px "Barlow Condensed",sans-serif'; x.fillText(sov ? 'THE SOVEREIGN CROWN' : 'AURELIA GOLD', W / 2, 36); if (typeof slJP === 'function') { x.fillStyle = '#ff4a3a'; x.shadowColor = '#ff4a3a'; x.shadowBlur = 8; x.font = '800 18px "Barlow Condensed"'; x.fillText(cvFit(x, Math.round(slJP()[casK()]), 270, 'JACKPOT  '), W / 2, 60, 280); x.shadowBlur = 0; }
     /* reel window */ const X0 = 105, Y0 = 92, RW = 114, RH = 96, gap = 0; x.fillStyle = '#000'; x.fillRect(X0 - 10, Y0 - 8, RW * 5 + 20, RH * 3 + 16);
     for (let i = 0; i < 5; i++) { const rx = X0 + i * (RW + gap); x.save(); x.beginPath(); x.rect(rx + 2, Y0, RW - 4, RH * 3); x.clip(); g = x.createLinearGradient(0, Y0, 0, Y0 + RH * 3); g.addColorStop(0, '#b9ae92'); g.addColorStop(.18, '#fbf6e6'); g.addColorStop(.82, '#fbf6e6'); g.addColorStop(1, '#b9ae92'); x.fillStyle = g; x.fillRect(rx, Y0, RW, RH * 3);
       const sp = S.spin && S.spin[i], strip = S.strips[i]; let o = S.o[i], vel = 0;
@@ -16140,8 +16226,8 @@ function slLoop() { const cv = $('slCv'); if (!cv || cv.dataset.on) return; cv.d
     /* payline numbers both sides, lit when they pay */ SL_LINES.forEach((L, k) => { const lit = S.lines.some(w => w.k === k); for (const [sx, row, e] of [[X0 - 26, L[0], 0], [X0 + RW * 5 + 26, L[4], 4]]) { const same = SL_LINES.map((q, j) => [q, j]).filter(([q]) => q[e] === row), ix = same.findIndex(([, j]) => j === k), yy = Y0 + row * RH + RH / 2 + (ix - (same.length - 1) / 2) * 21; x.fillStyle = lit ? SL_LCOL[k] : 'rgba(255,255,255,.12)'; x.beginPath(); x.arc(sx, yy, 9, 0, 6.29); x.fill(); x.fillStyle = lit ? '#111' : 'rgba(255,255,255,.55)'; x.font = '800 11px "Barlow Condensed"'; x.fillText(String(k + 1), sx, yy + 1); } });
     /* winning lines: one at a time, with the symbols boxed */ if (!S.spinning && S.lines.length) { const w = S.lines[Math.floor(now / .9) % S.lines.length], L = SL_LINES[w.k]; x.strokeStyle = SL_LCOL[w.k]; x.lineWidth = 5; x.shadowColor = SL_LCOL[w.k]; x.shadowBlur = 12; x.beginPath(); L.forEach((row, i) => { const px = X0 + i * RW + RW / 2, py = Y0 + row * RH + RH / 2; i ? x.lineTo(px, py) : x.moveTo(X0 - 16, py); }); x.lineTo(X0 + RW * 5 + 16, Y0 + L[4] * RH + RH / 2); x.stroke(); x.shadowBlur = 0;
       for (let i = 0; i < w.n; i++) { x.strokeStyle = (Math.floor(now * 6) % 2) ? '#fff' : SL_LCOL[w.k]; x.lineWidth = 4; x.strokeRect(X0 + i * RW + 6, Y0 + L[i] * RH + 4, RW - 12, RH - 8); } }
-    /* meters */ const mt = (lx, lab, val, col) => { x.fillStyle = '#050505'; x.fillRect(lx, 408, 200, 50); x.strokeStyle = '#3a3a3a'; x.lineWidth = 2; x.strokeRect(lx, 408, 200, 50); x.fillStyle = '#9a9a9a'; x.font = '700 11px "Barlow Condensed"'; x.textAlign = 'left'; x.fillText(lab, lx + 8, 420); x.fillStyle = col; x.font = '800 26px "Barlow Condensed"'; x.textAlign = 'right'; x.fillText(val, lx + 192, 442); };
-    const wv = S.winT ? Math.round(S.winAmt * Math.min(1, (now - S.winT) / Math.min(3, .6 + S.winAmt / Math.max(1, S.betAmt) / 20))) : 0; mt(40, 'CREDIT', fmt(save.coins), '#7ef07e'); mt(290, 'BET', fmt(G.cas.slBet || 0), '#ffd23a'); mt(540, 'WIN', fmt(wv), wv ? '#ff6a6a' : '#5a2a2a');
+    /* meters */ const mt = (lx, lab, val, col) => { x.fillStyle = '#050505'; x.fillRect(lx, 408, 200, 50); x.strokeStyle = '#3a3a3a'; x.lineWidth = 2; x.strokeRect(lx, 408, 200, 50); x.fillStyle = '#9a9a9a'; x.font = '700 11px "Barlow Condensed"'; x.textAlign = 'left'; x.fillText(lab, lx + 8, 420); x.fillStyle = col; x.font = '800 26px "Barlow Condensed"'; x.textAlign = 'right'; x.fillText(cvFit(x, val, 184), lx + 192, 442, 184); };
+    const wv = S.winT ? Math.round(S.winAmt * Math.min(1, (now - S.winT) / Math.min(3, .6 + S.winAmt / Math.max(1, S.betAmt) / 20))) : 0; mt(40, 'CREDIT', save.coins, '#7ef07e'); mt(290, 'BET', G.cas.slBet || 0, '#ffd23a'); mt(540, 'WIN', wv, wv ? '#ff6a6a' : '#5a2a2a');
     if (S.big && now - S.winT < 4) { x.save(); x.globalAlpha = Math.min(1, (now - S.winT) * 2); x.fillStyle = 'rgba(0,0,0,.55)'; x.fillRect(X0, Y0 + RH - 10, RW * 5, RH + 20); x.font = '900 64px "Barlow Condensed"'; x.textAlign = 'center'; g = x.createLinearGradient(0, Y0 + RH, 0, Y0 + RH * 2); g.addColorStop(0, '#fff6c8'); g.addColorStop(1, '#e0a020'); x.fillStyle = g; x.fillText(S.big, W / 2, Y0 + RH * 1.5 + 4); x.restore(); }
     /* v101: richer cabinet: light columns down both sides that chase faster on a win, and a shower of coins for a big win */ { const hot = S.winT && now - S.winT < 3; for (const cx of [24, W - 24]) { x.fillStyle = '#0a0a0c'; x.fillRect(cx - 10, 92, 20, 300); for (let i = 0; i < 15; i++) { const ph = (now * (hot ? 14 : 4) + i + (cx > W / 2 ? 7 : 0)) % 15, on = ph < 3, col = sov ? `hsla(${45 + i * 4},80%,${on ? 78 : 30}%,1)` : `hsla(${(i * 24 + now * 40) % 360},90%,${on ? 70 : 28}%,1)`; x.fillStyle = col; x.beginPath(); x.arc(cx, 102 + i * 19.5, on ? 6 : 4.5, 0, 6.29); x.fill(); if (on) { const gg = x.createRadialGradient(cx, 102 + i * 19.5, 0, cx, 102 + i * 19.5, 16); gg.addColorStop(0, 'rgba(255,255,255,.35)'); gg.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gg; x.beginPath(); x.arc(cx, 102 + i * 19.5, 16, 0, 6.29); x.fill(); } } }
       if (S.big && now - S.winT < 4) { const u = now - S.winT, R2 = mulberry32(Math.floor(S.winT * 10)); for (let k = 0; k < 46; k++) { const sx = 60 + R2() * (W - 120), vy = 160 + R2() * 220, y0 = -40 - R2() * 200, yy = y0 + vy * u + 60 * u * u, sp = R2() * 6; if (yy > H + 20) continue; x.save(); x.translate(sx + Math.sin(u * 3 + sp) * 12, yy); x.scale(Math.abs(Math.cos(u * 6 + sp)) * .9 + .1, 1); x.fillStyle = '#f3c84a'; x.beginPath(); x.arc(0, 0, 11, 0, 6.29); x.fill(); x.fillStyle = '#c9962a'; x.beginPath(); x.arc(0, 0, 8, 0, 6.29); x.fill(); x.fillStyle = '#fff3b0'; x.fillRect(-2, -6, 4, 12); x.restore(); } } }
@@ -16236,7 +16322,7 @@ blDraw = function () { const cv = $('blCv'); if (!cv || cv.dataset.on) return; c
       x.fillStyle = c2; x.beginPath(); x.moveTo(cx - 6, cy + sz + 1); x.lineTo(cx + 6, cy + sz + 1); x.lineTo(cx + 3, cy + sz + 9); x.lineTo(cx - 3, cy + sz + 9); x.fill();
       x.fillStyle = 'rgba(255,255,255,.5)'; x.beginPath(); x.ellipse(cx - sz * .38, cy - sz * .42, sz * .13, sz * .27, -.5, 0, 6.29); x.fill();
       x.fillStyle = '#fff'; x.font = `900 ${Math.max(18, sz * .34)}px "Barlow Condensed"`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(m.toFixed(2) + 'x', cx, cy + 2); x.textBaseline = 'alphabetic'; }
-    if (B.live) { x.fillStyle = 'rgba(0,0,0,.55)'; x.fillRect(20, 52, 190, 52); x.fillStyle = '#9a9a9a'; x.font = '700 12px "Barlow Condensed"'; x.textAlign = 'left'; x.fillText('CASH OUT NOW', 30, 68); x.fillStyle = '#7ef07e'; x.font = '800 24px "Barlow Condensed"'; x.fillText(fmt(Math.round(B.bet * B.m)), 30, 95); }
+    if (B.live) { x.fillStyle = 'rgba(0,0,0,.55)'; x.fillRect(20, 52, 190, 52); x.fillStyle = '#9a9a9a'; x.font = '700 12px "Barlow Condensed"'; x.textAlign = 'left'; x.fillText('CASH OUT NOW', 30, 68); x.fillStyle = '#7ef07e'; x.font = '800 24px "Barlow Condensed"'; x.fillText(cvFit(x, Math.round(B.bet * B.m), 172), 30, 95, 176); }
     requestAnimationFrame(loop); }; loop(); };
 { const _pump = ACT.blPump, _cash = ACT.blCash; ACT.blPump = () => { const B = G.cas.bl; if (!B.live) return; const was = B.m; _pump(); if (!B.live && B.popT) { B.popM = Math.max(was, B.popAt); B.m = 1; (B.hist = B.hist || []).push(B.popAt); B.hist = B.hist.slice(-12); } };
   ACT.blCash = () => { const B = G.cas.bl; if (!B.live) return; const m = B.m; _cash(); B.cashT = performance.now() / 1000; B.cashM = m; B.m = 1; (B.hist = B.hist || []).push(B.popAt); B.hist = B.hist.slice(-12); }; }
@@ -16474,7 +16560,7 @@ ckDraw = function () { const cv = $('ckCv'); if (!cv || cv.dataset.on) return; c
     if (K.dead && t > K.hop + .36) { const u = Math.min(1, (t - K.hop - .36) / .5); x.fillStyle = `rgba(255,255,255,${.9 * (1 - u)})`; for (let k = 0; k < 10; k++) { const a = k * .63, d = u * (30 + k * 4); x.beginPath(); x.ellipse(cxw + Math.cos(a) * d, MY - 26 + Math.sin(a) * d * .6 - u * 20, 5, 2, a, 0, 6.29); x.fill(); } }
     x.restore();
     /* the result box, like the reference: red when it's over, green when you cash out */ if (!K.live && K.endT && (K.dead || K.cashed || K.across)) { const u = Math.min(1, (t - K.endT) / .3), red = K.dead, bw = 300, bh = 130, bx = W / 2 - bw / 2, by2 = 46; x.save(); x.globalAlpha = u; x.fillStyle = red ? 'rgba(70,24,32,.88)' : 'rgba(16,60,40,.9)'; x.beginPath(); x.roundRect ? x.roundRect(bx, by2, bw, bh, 18) : x.rect(bx, by2, bw, bh); x.fill(); x.strokeStyle = red ? '#e04848' : '#22c07b'; x.lineWidth = 3; x.stroke();
-      x.fillStyle = red ? '#ff6a6a' : '#5cf0a8'; x.font = '800 62px "Barlow"'; x.textAlign = 'center'; x.fillText((red ? 0 : K.endM).toFixed(2) + 'x', W / 2, by2 + 74); x.fillStyle = '#d8dde6'; x.font = '600 20px "Barlow"'; x.fillText(red ? '0' : '+' + fmt(K.won || 0), W / 2, by2 + 108); x.restore(); }
+      x.fillStyle = red ? '#ff6a6a' : '#5cf0a8'; x.font = '800 62px "Barlow"'; x.textAlign = 'center'; x.fillText((red ? 0 : K.endM).toFixed(2) + 'x', W / 2, by2 + 74); x.fillStyle = '#d8dde6'; x.font = '600 20px "Barlow"'; x.fillText(red ? '0' : cvFit(x, K.won || 0, bw - 24, '+'), W / 2, by2 + 108, bw - 20); x.restore(); }
     requestAnimationFrame(loop); }; loop(); };
 /* each lane ahead: cars every 1.6-3 s at its own speed; a car keeps its colour all the way down */
 function ckLaneCars(i, t) { const sp = 380 + (i * 97) % 260, gap = 1.6 + ((i * 53) % 14) / 10, ph = (i * .77) % gap, out = []; for (let k = -1; k < 2; k++) { const n = Math.floor((t + ph) / gap) - k, t0 = n * gap - ph, y = -150 + (t - t0) * sp; if (y > -160 && y < 560) out.push({ y, col: CK_COLS[((n * 7 + i * 3) % CK_COLS.length + CK_COLS.length) % CK_COLS.length], n }); } return out; }
@@ -16594,7 +16680,7 @@ ckDraw = function () { const cv = $('ckCv'); if (!cv || cv.dataset.on) return; c
       if (u < 2) { const R = mulberry32(K.fs || 7); for (let k = 0; k < 18; k++) { const vx = (R() - .5) * 260, vy = -120 - R() * 200, sw = R() * 6, tt = Math.min(u, 2), ex = cxw + vx * tt * (1 - tt * .25) + Math.sin(tt * 5 + sw) * 10, ey = MY - 30 + vy * tt + 140 * tt * tt; x.fillStyle = `rgba(255,255,255,${Math.max(0, 1 - u / 2)})`; x.beginPath(); x.ellipse(ex, Math.min(ey, MY + 30), 6, 2.2, tt * 4 + sw, 0, 6.29); x.fill(); } } } /* feathers everywhere */
     x.restore();
     if (!K.live && K.endT && t >= K.endT && (K.dead || K.cashed || K.across)) { const u = Math.min(1, (t - K.endT) / .3), red = K.dead, bw = 300, bh = 130, bx = W / 2 - bw / 2, by2 = 46; x.save(); x.globalAlpha = u; x.fillStyle = red ? 'rgba(70,24,32,.9)' : 'rgba(18,60,40,.9)'; x.beginPath(); x.roundRect ? x.roundRect(bx, by2, bw, bh, 18) : x.rect(bx, by2, bw, bh); x.fill(); x.strokeStyle = red ? '#ff6a6a' : '#5cf0a8'; x.lineWidth = 3; x.stroke();
-      x.fillStyle = red ? '#ff6a6a' : '#5cf0a8'; x.font = '800 62px "Barlow"'; x.textAlign = 'center'; const em = red ? 0 : K.endM; x.fillText((em >= 1000 ? fmt(Math.round(em)) : em.toFixed(2)) + 'x', W / 2, by2 + 74, bw - 20); x.fillStyle = '#d8dde6'; x.font = '600 20px "Barlow"'; x.fillText(red ? '0' : '+' + fmt(K.won || 0), W / 2, by2 + 108); x.restore(); }
+      x.fillStyle = red ? '#ff6a6a' : '#5cf0a8'; x.font = '800 62px "Barlow"'; x.textAlign = 'center'; const em = red ? 0 : K.endM; x.fillText((em >= 1000 ? fmt(Math.round(em)) : em.toFixed(2)) + 'x', W / 2, by2 + 74, bw - 20); x.fillStyle = '#d8dde6'; x.font = '600 20px "Barlow"'; x.fillText(red ? '0' : cvFit(x, K.won || 0, bw - 24, '+'), W / 2, by2 + 108, bw - 20); x.restore(); }
     requestAnimationFrame(loop); }; loop(); };
 { const _go = ACT.ckGo; ACT.ckGo = function () { const K = G.cas && G.cas.ck; if (K) { K.side = Math.random() < .5 ? -1 : 1; K.fs = Math.floor(Math.random() * 1e6); } const r = _go.apply(this, arguments); if (K && K.dead && K.endT) K.endT = K.hop + 1.3; return r; }; }
 
@@ -16845,7 +16931,9 @@ const omaMx = () => (tunaS().mx || 1);
 const omaMxNext = () => OMA_MX.find(v => v > omaMx()) || 0;
 const omaMxCost = v => Math.round(2.5e6 * Math.pow(v, 1.1) / 1e5) * 1e5;
 const omaMxFmt = v => v >= 1e12 ? v / 1e12 + ' trillion' : v >= 1e9 ? v / 1e9 + ' billion' : v >= 1e6 ? v / 1e6 + ' million' : v.toLocaleString('en-US', { maximumFractionDigits: 1 });
-const omaMxTag = c => (c && (c.mult || 1) > 1) ? ` <span class="omx">x${omaMxFmt(c.mult)} PRICE</span>` : '';
+const omaMxAdd = c => Math.max(0, (c.value || 0) - (c.base != null ? c.base : (c.value || 0) / (c.mult || 1))); /* v125: how much of the price the multiplier adds */
+const omaBig = n => { for (const [d, u] of [[1e21, 'sextillion'], [1e18, 'quintillion'], [1e15, 'quadrillion'], [1e12, 'trillion']]) if (n >= d) return +(n / d).toFixed(2) + ' ' + u; return fmt(n); };
+const omaMxTag = c => (c && (c.mult || 1) > 1) ? ` <span class="omx">x${omaMxFmt(c.mult)} PRICE</span> <span class="omxadd">the multiplier adds +${omaBig(omaMxAdd(c))}</span>` : '';
 const omaMxApply = c => { const M = omaMx(); if (c.base == null) c.base = c.value; c.value = Math.round(c.base * M); c.mult = M; if (c.offers) c.offers = null; return c; };
 const omaFishName = c => c.sp && c.sp !== 'bluefin' ? OMA_SPECIES[c.sp].short : c.size === 'prize' ? 'PRIZE BLUEFIN' : (c.size || '').toUpperCase() + ' BLUEFIN';
 
@@ -17075,7 +17163,7 @@ const OMA_CSS = `<style>.omascr{background:#0a1016!important;overflow:hidden;pad
 .omamid{position:absolute;left:5%;right:5%;top:15%;bottom:19%;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*3.4)}
 .omah{font:800 calc(var(--u)*9) 'Barlow Condensed',sans-serif;letter-spacing:.06em;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.8);text-align:center;line-height:1}.omasub{font:500 calc(var(--u)*4.2) 'Barlow',sans-serif;color:#e4e8ea;text-align:center;text-shadow:0 1px 4px rgba(0,0,0,.9);max-width:calc(var(--u)*260)}
 .omacards{display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(var(--u)*50),1fr));gap:calc(var(--u)*3);width:100%;max-width:calc(var(--u)*330)}
-.omacard{background:rgba(8,14,22,.84);border:1px solid rgba(255,255,255,.18);border-radius:calc(var(--u)*2.4);padding:calc(var(--u)*4) calc(var(--u)*4.4);color:#eef0ee;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:calc(var(--u)*1.2);transition:transform .15s,border-color .15s;backdrop-filter:blur(2px)}
+.omacard.tccard{border-color:rgba(242,179,198,.55);background:linear-gradient(160deg,rgba(60,20,36,.86),rgba(8,14,22,.86))}.omacard{background:rgba(8,14,22,.84);border:1px solid rgba(255,255,255,.18);border-radius:calc(var(--u)*2.4);padding:calc(var(--u)*4) calc(var(--u)*4.4);color:#eef0ee;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:calc(var(--u)*1.2);transition:transform .15s,border-color .15s;backdrop-filter:blur(2px)}
 .omacard:hover:not(:disabled){transform:translateY(calc(var(--u)*-1));border-color:#e8892a}.omacard.pri{border-color:#e8892a;background:linear-gradient(170deg,rgba(60,30,8,.9),rgba(14,10,8,.9))}.omacard:disabled{opacity:.45;cursor:default}
 .omacard b{font:800 calc(var(--u)*6.6) 'Barlow Condensed';letter-spacing:.04em;color:#fff}.omacard i{font-style:normal;font-size:calc(var(--u)*3.7);color:#cfd6da;line-height:1.4}.omacard em{font-style:normal;font:700 calc(var(--u)*4.2) 'Barlow Condensed';color:#f3a14a;letter-spacing:.04em}
 .omasteps{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*2.4);width:100%;max-width:calc(var(--u)*360)}.omastep{background:rgba(8,14,22,.8);border:1px solid rgba(255,255,255,.14);border-radius:calc(var(--u)*2);padding:calc(var(--u)*3.4);color:#e4e8ea;font-size:calc(var(--u)*3.6);line-height:1.4}.omastep span{display:inline-flex;align-items:center;justify-content:center;width:calc(var(--u)*7);height:calc(var(--u)*7);border-radius:50%;background:#e8892a;color:#1a0d04;font:800 calc(var(--u)*4.4) 'Barlow Condensed';margin-bottom:calc(var(--u)*1.4)}.omastep b{display:block;font:800 calc(var(--u)*4.8) 'Barlow Condensed';color:#fff;letter-spacing:.04em;margin-bottom:calc(var(--u)*.6)}
@@ -17118,7 +17206,7 @@ SCR.oma = () => { const O = G.oma || (G.oma = { view: 'hub', t0: performance.now
       <button class="omacard ${!mustSell ? 'pri' : ''}" data-a="omaFishGo" ${mustSell ? 'disabled' : ''}><b>FISH TODAY</b><em>${fmt(fee)}</em><i>${mustSell ? 'Sell what is on ice first.' : `Out with ${omaTogiOn() ? 'Togi and ' : ''}Captain Sato from 4:30 am to 12:30 pm. Catch as many as you can.`}</i></button>
       <button class="omacard ${mustSell || warn ? 'pri' : ''}" data-a="omaMarket" ${cold.length ? '' : 'disabled'}><b>SELL IN OMA</b><em>quick, but cheap</em><i>${cold.length ? `Three sushi shops on the main street bid for your ${cold.length} fish. They pay a lot less than Toyosu, but it doesn't use the day: you can still go out after.` : 'Nothing on ice to sell.'}</i></button>
       <button class="omacard ${mustSell ? 'pri' : ''}" data-a="omaToyosu" ${cold.length ? '' : 'disabled'}><b>TOYOSU AUCTION</b><em>${cold.length ? fmt(5000 * cold.length) + ' freight' : 'Tokyo'}</em><i>${cold.length ? 'The catch goes by truck to Tokyo for the 5:30 am auction. Pays most for big fish and swordfish. Uses today.' : 'Nothing on ice to send.'}</i></button>
-      ${mustSell ? '' : `<button class="omacard" data-a="omaRest"><b>REST</b><i>The onsen and a bowl of maguro-don. ${cold.length ? 'The ice keeps ticking.' : ''}</i></button><button class="omacard" data-a="kbOpen"><b>THE RACES</b><em>horses and boats</em><i>Hakodate Racecourse and the Mutsu Bay Boat Race: bet on the races, play the pachislo. Uses today.</i></button>`}</div>`;
+      ${mustSell ? '' : `<button class="omacard" data-a="omaRest"><b>REST</b><i>The onsen and a bowl of maguro-don. ${cold.length ? 'The ice keeps ticking.' : ''}</i></button><button class="omacard" data-a="kbOpen"><b>THE RACES</b><em>horses and boats</em><i>Hakodate Racecourse and the Mutsu Bay Boat Race: bet on the races, play the pachislo. Uses today.</i></button>${typeof tcOmaCard === 'function' ? tcOmaCard() : ''}`}</div>`;
     bot = `<div class="say">${O.say || (omaTogiOn() ? '<b>Togi:</b> "Sato does not say much. When he points, you reel."' : `<b>Captain Sato:</b> "${pickLine(['Ohayo. The tide turns at ten. The bluefin come with it.', 'Birds were working off the point yesterday.', 'Calm sea today. Good for fishing.'])}"`)}</div>${O.confirmFly ? '' : `<button class="omabtn g" data-a="omaFlyHome">FLY HOME</button>`}`; }
   else if (O.view === 'street') { top = omaTopBar("MARKET DAY · OMA'S SUSHI SHOPS", 'HOME');
     mid = cold.length ? `<div class="omalist">${cold.map((c, i) => { const b = omaBest(c); return `<div class="omaitem"><canvas data-omafish="${c.sp || 'bluefin'}" width="160" height="60"></canvas><div style="flex:1"><b>${omaFishName(c)} · ${c.kg} kg${omaMxTag(c)}</b><i>${OMA_SHOPS.map((S, si) => `${S.owner} <b style="display:inline;font-size:inherit;color:${omaOffer(c, si).amt === b[0] ? '#f3dc9a' : '#cfd6da'}">${fmt(omaOffer(c, si).amt)}</b>`).join(' · ')}<br>${omaFreshTag(c)}</i></div><button class="omabtn" data-a="omaSell" data-v="${i}">SELL ${fmt(b[0])}${(c.mult || 1) > 1 ? `<small>x${omaMxFmt(c.mult)} price</small>` : ''}</button><button class="omabtn g" data-a="omaHaggle" data-v="${i}" ${c.hag ? 'disabled' : ''}>HAGGLE</button></div>`; }).join('')}</div>` : `<div class="omah">ALL SOLD</div><div class="omasub">The chilli bin is empty.</div>`;
@@ -17258,7 +17346,7 @@ function omaFishFrame(x, O, t, dt) { O.pt = (O.pt || 0) + dt; const togi = omaTo
   if (O.ph === 'gaff') omaDeckhand(x, O, t, heave, dt, togi);
   if (O.ph === 'haul' || O.ph === 'landed') { const H = O.haul; H.u = Math.min(1, H.u + dt / 5.2); const L = omaLpx(O.fish); if (O.ph === 'haul') { omaHaulFrame(x, O, H, t, heave, dt, L, sp, togi); if (H.u >= 1) omaPh('landed'); }
     else { const kk = Math.min(1, O.pt / .5); x.fillStyle = `rgba(0,0,0,${.55 * kk})`; x.fillRect(0, 0, OMA_W, OMA_H); const L = Math.min(880, Math.max(360, 260 + (O.fish.kg || 100) * 1.75)) * (sp === 'swordfish' ? 1.08 : 1), flop = Math.sin(O.pt * 9) * .08 * Math.max(0, 1 - O.pt / 3); /* v100: a giant fills the screen, an albacore doesn't */ x.globalAlpha = kk; x.fillStyle = 'rgba(0,0,0,.35)'; x.beginPath(); x.ellipse(640, 430, L * .42, 16, 0, 0, 6.29); x.fill(); omaFish(x, sp, 640, 360, L, flop * .2, flop, { wet: true });
-      x.fillStyle = '#f3dc9a'; x.font = '800 46px "Barlow Condensed"'; x.textAlign = 'center'; x.fillText(omaFishName(O.fish), 640, 170); x.fillStyle = '#fff'; x.font = '700 24px "Barlow Condensed"'; x.fillText(`${O.fish.kg} kg · worth about ${fmt(O.fish.value)}`, 640, 206); x.globalAlpha = 1; } }
+      x.fillStyle = '#f3dc9a'; x.font = '800 46px "Barlow Condensed"'; x.textAlign = 'center'; x.fillText(omaFishName(O.fish), 640, 170); x.fillStyle = '#fff'; x.font = '700 24px "Barlow Condensed"'; x.fillText(`${O.fish.kg} kg · worth about ${fmt(O.fish.value)}`, 640, 206); if ((O.fish.mult || 1) > 1) { x.fillStyle = '#f3c84a'; x.font = '700 20px "Barlow Condensed"'; x.fillText(`x${omaMxFmt(O.fish.mult)} price multiplier · it adds +${omaBig(omaMxAdd(O.fish))} (${omaBig(O.fish.value - omaMxAdd(O.fish))} without it)`, 640, 236, 1100); } x.globalAlpha = 1; } }
   /* HUD: the clock, the catch, line out and strain, the lift meter */
   x.fillStyle = 'rgba(6,10,16,.8)'; x.fillRect(96, 72, 250, O.ph === 'fight' || O.ph === 'gaff' ? 160 : 92); x.fillStyle = '#fff'; x.font = '800 28px "Barlow Condensed"'; x.textAlign = 'left'; x.fillText(omaClock(O.clock), 110, 102); x.fillStyle = '#cfd6da'; x.font = '700 13px "Barlow Condensed"'; const tr = tunaS().trip; x.fillText(`DAY ${(tr ? tr.day : 0) + 1} OF ${tr ? tr.days : 1} · CAUGHT ${O.caught.length}`, 210, 92, 128); x.fillStyle = W ? '#f3dc9a' : '#8a949a'; x.fillText(W ? 'WORKUP · BIRDS' : O.clock >= OMA_DAY1 ? 'LINES UP' : O.clock < 420 ? 'FIRST LIGHT BITE' : 'TROLLING', 210, 108, 128);
   x.fillStyle = '#2a2e34'; x.fillRect(110, 124, 222, 6); x.fillStyle = '#e8892a'; x.fillRect(110, 124, 222 * (O.clock - OMA_DAY0) / (OMA_DAY1 - OMA_DAY0), 6); x.fillStyle = '#9aa4aa'; x.font = '600 11px "Barlow Condensed"'; x.fillText('4:30 AM', 110, 146); x.textAlign = 'right'; x.fillText('12:30 PM', 332, 146);
@@ -17473,7 +17561,7 @@ function omaCastEnd(O, tip) { const c = O.cast; if (!c || O.ph !== 'troll') retu
 /* v123: price multiplier actions and styles */
 Object.assign(ACT, { omaMxOpen: () => omaGo('mult'),
   omaMxBuy: () => { const N = omaMxNext(); if (!N) return; const cost = omaMxCost(N); spend(cost, () => { const T = tunaS(); T.mx = N; for (const c of T.cold || []) omaMxApply(c); toast(`Fish are now worth <b>x${omaMxFmt(N)}</b>`); SFX.play('trophy'); }); } });
-(() => { const st = document.createElement('style'); st.textContent = `.omx{display:inline-block;margin-left:.5em;padding:.05em .45em;border-radius:.4em;background:linear-gradient(135deg,#f3dc9a,#c9962a);color:#2a1a04;font:800 .8em 'Barlow Condensed',sans-serif;letter-spacing:.06em;vertical-align:middle;white-space:nowrap}
+(() => { const st = document.createElement('style'); st.textContent = `.omxadd{color:#f3c84a;font-weight:700;font-size:.92em}.omx{display:inline-block;margin-left:.5em;padding:.05em .45em;border-radius:.4em;background:linear-gradient(135deg,#f3dc9a,#c9962a);color:#2a1a04;font:800 .8em 'Barlow Condensed',sans-serif;letter-spacing:.06em;vertical-align:middle;white-space:nowrap}
 .omxbig{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*6);margin:calc(var(--u)*3) 0}.omxbig>div{display:flex;flex-direction:column;align-items:center}.omxbig i{font:700 calc(var(--u)*3.6) 'Barlow Condensed';letter-spacing:.2em;color:#cfd6da;font-style:normal}.omxbig b{font:800 calc(var(--u)*16) 'Barlow Condensed';color:#fff;line-height:1}.omxbig b.nx{color:#f3dc9a;text-shadow:0 0 calc(var(--u)*4) rgba(243,220,154,.45)}.omxarr{font:800 calc(var(--u)*14) 'Barlow Condensed';color:#f3dc9a}
 .omxlad{display:flex;gap:calc(var(--u)*2);justify-content:center;flex-wrap:wrap;margin-top:calc(var(--u)*3)}.omxlad>div{padding:calc(var(--u)*1.6) calc(var(--u)*3);border-radius:calc(var(--u)*2);background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.12);text-align:center}.omxlad>div.on{border-color:#f3dc9a}.omxlad b{display:block;font:800 calc(var(--u)*5) 'Barlow Condensed';color:#f3dc9a}.omxlad i{font:600 calc(var(--u)*3.4) 'Barlow';color:#cfd6da;font-style:normal}
 .omxbtn{background:linear-gradient(135deg,#f3dc9a,#c9962a)!important;color:#2a1a04!important}`; document.head.appendChild(st); })();
@@ -18496,7 +18584,7 @@ function admDeliverHTML(d) { const L = d.lines || [], th = ADM_THEMES[d.theme] ?
   const head = d.head ? esc(d.head) : `${d.msgOnly ? 'A message for' : 'A delivery for'} <span>${nm}</span>`;
   return `<div class="dlv${d.fx === 'embers' ? ' burn' : ''}" style="${vars}"><style>${ADM_CSS}</style><div class="u2">${d.msgOnly ? 'A MESSAGE' : 'YOUR DELIVERY'}</div>
   ${lead || '<div></div>'}
-  ${d.emote ? '<canvas id="admEmo" class="dlemo" width="240" height="250"></canvas>' : ''}
+  ${d.emote && d.emoWho ? '<canvas id="admEmo" class="dlemo" width="240" height="250"></canvas>' : ''}
   <div><div class="dlk">FROM THE OWNER</div><div class="dlh">${head}</div></div>
   ${d.spr ? `<div class="dlitem"><div class="spr">${d.spr}</div>${d.sprName ? `<b>${esc(d.sprName)}</b>` : ''}</div>` : ''}
   ${L.length ? `<div class="dlcard">${L.map(l => `<div class="dlrow"><i>${esc(l.k)}</i><b>${esc(l.v)}</b></div>`).join('')}</div>` : ''}
@@ -18510,14 +18598,14 @@ function admBoxAnim() { const cv = $('admBox'); if (!cv) return; const x = cv.ge
     if (u < 1 || lid < 1) requestAnimationFrame(loop); }; loop(); }
 /* deliveries wait in a queue until nothing else is on screen (never in the middle of a shot) */
 const ADM_Q = [];
-function admShowNext() { if (!ADM_Q.length || modalOpen() || G.scr === 'game') return; const d = ADM_Q.shift(); SFX.play('trophy'); showModal(admDeliverHTML(d)); admBoxAnim(); admEmoAnim(d.emote); admFxRun(d.fx); }
+function admShowNext() { if (!ADM_Q.length || modalOpen() || G.scr === 'game') return; const d = ADM_Q.shift(); SFX.play('trophy'); showModal(admDeliverHTML(d)); admBoxAnim(); admEmoAnim(d.emote, d.emoWho); admFxRun(d.fx); }
 function admDeliver(d) { ADM_Q.push(d); admShowNext(); }
 setInterval(admShowNext, 3000);
 { const _c = closeModal; closeModal = function () { const r = _c.apply(this, arguments); setTimeout(admShowNext, 350); return r; }; }
 const ADM_SEEN = new Set();
 admApply = async function (g) { if (ADM_SEEN.has(g.id)) return; ADM_SEEN.add(g.id); try { await onApi('rpc/claim_gift', { method: 'POST', body: { p_id: g.id, p_target: devId() } }); } catch (e) { return; }
   const n = +g.amount || 0, raw = String(g.item || ''), quiet = raw === 'q' || raw.endsWith('#q'), item = raw.replace(/#q$/, ''), note = String(g.note || '').trim().slice(0, 300), k = g.kind, [lth, lbx, lfx, lfo, lac, lhc, lem] = String(g.look || '').split(','); let lines = [], shown = String(g.shown || '');
-  const D = x => Object.assign({ theme: lth, box: lbx, fx: lfx, font: lfo, ac: lac, hc: lhc, emote: lem, head: String(g.head || '').trim().slice(0, 60) }, x);
+  const charGift = k === 'item' && admIsChar(item), D = x => Object.assign({ theme: lth, box: lbx, fx: lfx, font: lfo, ac: lac, hc: lhc, emote: charGift ? lem : '', emoWho: charGift ? item : '', head: String(g.head || '').trim().slice(0, 60) }, x);
   try {
     if (k === 'name') { save.name = item.slice(0, 16) || save.name; persist(); rerender(); return; } /* renames are silent */
     if (k === 'msg') { admDeliver(D({ msgOnly: true, note: item, spr: shown ? admItemSpr(shown) : '', sprName: shown ? admItemName(shown) : '' })); return; }
@@ -18654,7 +18742,9 @@ ACT.welcomeGo = async () => { const v = admNameOk(($('welcomeIn') || {}).value),
   let last = ''; const tick = () => { const hide = !save || needName() || G.scr === 'welcome', o = hide ? [] : items(), h = o.map(([c, t, v]) => `<div class="bh" style="--c:${c}"><i></i>${t}<b>${v}</b></div>`).join(''); if (h !== last) { el.innerHTML = h; last = h; } el.style.top = G.scr === 'game' ? 'calc(var(--u)*15)' : 'calc(var(--u)*2)'; };
   setInterval(tick, 1000); setTimeout(tick, 500); }
 /* ---- sending, now with a look (headline, colour, opening style, a picture of the thing) ---- */
-function admLookRead() { const A = G.admin; if (!A) return {}; const L = A.look = A.look || {}; const g = id => $(id); if (g('admLkH')) L.head = g('admLkH').value.trim(); if (g('admLkTh')) L.theme = g('admLkTh').value; if (g('admLkBx')) L.box = g('admLkBx').value; if (g('admLkFx')) L.fx = g('admLkFx').value; if (g('admLkFo')) L.font = g('admLkFo').value; if (g('admLkAc')) L.ac = g('admLkAc').value; if (g('admLkHc')) L.hc = g('admLkHc').value; if (g('admLkUse')) L.use = g('admLkUse').checked; if (g('admLkEm')) L.emote = g('admLkEm').value; if (g('admLkSh')) L.shown = g('admLkSh').value; if (g('admLkNote')) L.note = g('admLkNote').value.trim(); return L; }
+const admEmoSel = (id, hide) => `<label class="admlb" id="${id}W" style="${hide ? 'display:none' : ''}">Emote they do on arrival<select class="sin" id="${id}"><option value="">None</option>${CELEBS.filter(c => !c.team).map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></label>`;
+const admIsChar = it => /^(caddie|golfer):/.test(String(it || ''));
+function admLookRead() { const A = G.admin; if (!A) return {}; const L = A.look = A.look || {}; const g = id => $(id); if (g('admLkH')) L.head = g('admLkH').value.trim(); if (g('admLkTh')) L.theme = g('admLkTh').value; if (g('admLkBx')) L.box = g('admLkBx').value; if (g('admLkFx')) L.fx = g('admLkFx').value; if (g('admLkFo')) L.font = g('admLkFo').value; if (g('admLkAc')) L.ac = g('admLkAc').value; if (g('admLkHc')) L.hc = g('admLkHc').value; if (g('admLkUse')) L.use = g('admLkUse').checked; L.emote = A.emoNow || ''; /* v125: only a caddie or player gift carries an emote, set when it is sent */ if (g('admLkSh')) L.shown = g('admLkSh').value; if (g('admLkNote')) L.note = g('admLkNote').value.trim(); return L; }
 addEventListener('input', e => { if (e.target && /^admLk/.test(e.target.id || '')) admLookRead(); }); addEventListener('change', e => { if (e.target && /^admLk/.test(e.target.id || '')) admLookRead(); });
 admSend = async function (target, kind, amount, item, note) { const A = G.admin; if (!A) return; const L = admLookRead(), it = kind === 'name' || kind === 'msg' ? item : A.quiet ? (item ? item + '#q' : 'q') : item, nt = (note || L.note || '').trim().slice(0, 300);
   try { await onApi('rpc/admin_gift', { method: 'POST', body: { p_secret: A.secret, p_target: target, p_kind: kind, p_amount: amount, p_item: it || null, p_note: kind === 'name' ? null : (nt || null), p_look: kind === 'name' ? null : admLookStr(L), p_shown: kind === 'name' ? null : (L.shown || null), p_head: kind === 'name' ? null : (L.head || null) } });
@@ -18670,7 +18760,7 @@ function admLookPanel(A) { const L = A.look || {}, items = ADM_ITEMS();
   return `<div class="panel col" style="gap:calc(var(--u)*2)"><div class="admsh"><b>HOW THE DELIVERY LOOKS</b><i>Applies to everything you send from this screen. The player sees a delivery page with these choices. Press PREVIEW to see it.</i></div>
     <div class="row" style="gap:calc(var(--u)*2);flex-wrap:wrap;align-items:center"><label class="admlb">Headline<input class="sin" id="admLkH" maxlength="60" placeholder="e.g. Happy birthday! (blank = A delivery for NAME)" value="${esc(L.head || '')}" style="width:calc(var(--u)*80)"></label>
       <label class="admlb">Colour${admSelHtml('admLkTh', Object.keys(ADM_THEMES).map(k => [k, ADM_THEMES[k].n]), L.theme || 'gold')}</label>
-      <label class="admlb">Opens with${admSelHtml('admLkBx', ADM_BOXES, L.box || 'box')}</label><label class="admlb">Effect${admSelHtml('admLkFx', ADM_FX, L.fx || 'none')}</label><label class="admlb">Emote (your player does it)<select class="sin" id="admLkEm"><option value="">None</option>${CELEBS.filter(c => !c.team).map(c => `<option value="${c.id}" ${L.emote === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label><label class="admlb">Font${admSelHtml('admLkFo', Object.keys(ADM_FONTS).map(k => [k, ADM_FONTS[k].n]), L.font || 'bold')}</label></div>
+      <label class="admlb">Opens with${admSelHtml('admLkBx', ADM_BOXES, L.box || 'box')}</label><label class="admlb">Effect${admSelHtml('admLkFx', ADM_FX, L.fx || 'none')}</label><label class="admlb">Font${admSelHtml('admLkFo', Object.keys(ADM_FONTS).map(k => [k, ADM_FONTS[k].n]), L.font || 'bold')}</label></div>
     <div class="row" style="gap:calc(var(--u)*3);flex-wrap:wrap;align-items:center"><label class="admlb" style="flex-direction:row;align-items:center;gap:calc(var(--u)*2)"><input type="checkbox" id="admLkUse" ${L.use ? 'checked' : ''}>Use my own colours</label><label class="admlb">Main colour<input type="color" id="admLkAc" value="${admHex(L.ac) || '#f3c84a'}" style="width:calc(var(--u)*22);height:calc(var(--u)*10)"></label><label class="admlb">Headline colour<input type="color" id="admLkHc" value="${admHex(L.hc) || '#ffffff'}" style="width:calc(var(--u)*22);height:calc(var(--u)*10)"></label><span class="u1 dimtxt">Tick the box to use these instead of the colour above.</span></div>
     <div class="row" style="gap:calc(var(--u)*2);flex-wrap:wrap;align-items:center"><label class="admlb">Show a picture of<select class="sin" id="admLkSh" style="max-width:calc(var(--u)*90)"><option value="">Automatic (the item being gifted, if any)</option>${items.map(([v, n]) => `<option value="${esc(v)}" ${L.shown === v ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
       <label class="admlb grow">Message that goes with the next gift<input class="sin" id="admLkNote" maxlength="300" placeholder="optional, shown on a letter. Cleared after you send." value="${esc(L.note || '')}" style="width:100%"></label>
@@ -18689,8 +18779,8 @@ SCR.admin = () => { const A = G.admin || {}, all = admUniq(A.rows || []), q = (A
   const tool = P ? `<div class="panel col" style="gap:calc(var(--u)*2)"><div class="row" style="gap:calc(var(--u)*3);align-items:baseline;flex-wrap:wrap"><b class="u2">${esc(P.name)}</b><span class="${+P.coins < 0 ? 'red' : 'gold'}">${P.inf ? '∞' : fmt(+P.coins)} cash</span>${P.ghost ? '<b class="red">HIDDEN FROM EVERYONE</b>' : ''}<span class="dimtxt">${fmt(worthOf(P))} net worth</span><span class="dimtxt u1">${admAgo(P.updated_at)}</span>${P.hide_rich ? '<span class="u1 dimtxt">hidden from the Fortune Board</span>' : ''}${P.hide_board ? '<span class="u1 dimtxt">hidden from leaderboards</span>' : ''}</div>
       ${admSec('1. MONEY', 'Type a number, then choose what to do with it. ADD puts it on top of their bank, TAKE removes it, SET replaces their bank with exactly this amount.', `<div class="row" style="gap:calc(var(--u)*2);flex-wrap:wrap;align-items:center">${inp('admAmt', 'amount of coins', 60, 'inputmode="numeric"')}<button class="btn sm y" data-a="admMoney" data-v="${P.id}|add">ADD COINS</button><button class="btn sm r" data-a="admMoney" data-v="${P.id}|take">TAKE COINS</button><button class="btn sm b" data-a="admMoney" data-v="${P.id}|set">SET THEIR BANK TO THIS</button><button class="btn sm r" data-a="admMoney" data-v="${P.id}|neg">SET THEIR BANK TO MINUS THIS</button></div><div class="row" style="gap:calc(var(--u)*2);flex-wrap:wrap;align-items:center;margin-top:calc(var(--u)*2)"><button class="btn sm y" data-a="admInf" data-v="${P.id}|on">GIVE INFINITE MONEY (∞)</button><button class="btn sm g" data-a="admInf" data-v="${P.id}|off">END INFINITE MONEY</button><span class="u1 dimtxt">Minus money shows in red and they cannot buy anything until they are back above zero. Infinite money shows as ∞ and never runs out; END sets their bank to the amount typed above (or 0).</span></div>`)}
       ${admSec('1b. HIDE FROM EVERYONE', 'A hidden player is left off everything: who is online, 1v1 invites, live rounds, the leaderboards and the Fortune Board, and their money is not counted in the totals. They cannot turn it back on themselves, and they do not see themselves on the boards either. You still see them here.', `<div class="row" style="gap:calc(var(--u)*2);flex-wrap:wrap;align-items:center"><button class="btn sm r" data-a="admGhost" data-v="${P.id}|on">HIDE THIS PLAYER EVERYWHERE</button><button class="btn sm g" data-a="admGhost" data-v="${P.id}|off">SHOW THEM AGAIN</button>${P.ghost ? '<b class="red u1">HIDDEN NOW</b>' : ''}</div>`)}
-      ${admSec('2. SEND AN ITEM', 'A cart, car, yacht, jet, watch, outfit, golfer and so on. It goes straight into their collection and they get a delivery with its picture.', `<div class="row" style="gap:calc(var(--u)*2);flex-wrap:wrap;align-items:center">${itemSel('admItem')}<button class="btn sm y" data-a="admItemSend" data-v="${P.id}">SEND THIS ITEM</button></div>`)}
-      ${admSec('2b. ★ ADMIN-ONLY ITEMS', 'These cannot be bought or earned. They never appear in the shop until a player has one. Sending one gives it straight to them with a delivery.', `<div class="row" style="gap:calc(var(--u)*2);flex-wrap:wrap;align-items:center"><button class="btn sm y" data-a="admOnly" data-v="${P.id}|caddie:baddie">GIVE BADDIE CADDIE</button><span class="u1 dimtxt">The best caddie in the game: a 10% bigger strike zone and +35% coins.</span></div><div class="row" style="gap:calc(var(--u)*2);flex-wrap:wrap;align-items:center"><button class="btn sm y" data-a="admOnly" data-v="${P.id}|clubs:jack">GIVE THE JACK SET</button><span class="u1 dimtxt">Better than the Sovereign set: every club at level 16, upgradable to 17.</span></div>`)}
+      ${admSec('2. SEND AN ITEM', 'A cart, car, yacht, jet, watch, outfit, golfer and so on. It goes straight into their collection and they get a delivery with its picture.', `<div class="row" style="gap:calc(var(--u)*2);flex-wrap:wrap;align-items:center">${itemSel('admItem')}${admEmoSel('admItemEmo', true)}<button class="btn sm y" data-a="admItemSend" data-v="${P.id}">SEND THIS ITEM</button></div><div class="u1 dimtxt">Sending a caddie or a golfer? Pick an emote and that caddie or golfer does it on their screen when it arrives.</div>`)}
+      ${admSec('2b. ★ ADMIN-ONLY ITEMS', 'These cannot be bought or earned. They never appear in the shop until a player has one. Sending one gives it straight to them with a delivery.', `<div class="row" style="gap:calc(var(--u)*2);flex-wrap:wrap;align-items:center">${admEmoSel('admOnlyEmo')}<button class="btn sm y" data-a="admOnly" data-v="${P.id}|caddie:baddie">GIVE BADDIE CADDIE</button><span class="u1 dimtxt">The best caddie in the game: a 10% bigger strike zone and +35% coins.</span></div><div class="row" style="gap:calc(var(--u)*2);flex-wrap:wrap;align-items:center"><button class="btn sm y" data-a="admOnly" data-v="${P.id}|clubs:jack">GIVE THE JACK SET</button><span class="u1 dimtxt">Better than the Sovereign set: every club at level 16, upgradable to 17.</span></div>`)}
       ${admSec('3. BOOSTS', 'Lucky hands make casino hands more likely to land. The coin boost doubles golf earnings for a number of rounds.', `<div class="row" style="gap:calc(var(--u)*2);flex-wrap:wrap;align-items:center">${inp('admLuckN', 'hands', 24, 'inputmode="numeric" value="25"')}<button class="btn sm b" data-a="admBoostSend" data-v="${P.id}|luck">SEND LUCKY CASINO HANDS</button>${inp('admBoostN', 'rounds', 24, 'inputmode="numeric" value="3"')}<button class="btn sm b" data-a="admBoostSend" data-v="${P.id}|cboost">SEND DOUBLE-COINS ROUNDS</button></div>`)}
       ${admSec('3b. STACKED CASINO LUCK', 'Sets how often this player wins at the casino for a set time. At 100% every blackjack hand is an ace and a ten (21) and the other games are tilted to win. At 101% (max mode) every game pays the most it possibly can: plinko hits the top slot, slots pay 8000x or the jackpot, roulette lands on your best number, and so on. Any stacked luck stops the balloon popping. It ends by itself after the minutes you set (max 240). STOP removes it straight away. If you switched deliveries off above, the player is shown nothing.', `<div class="row" style="gap:calc(var(--u)*2);flex-wrap:wrap;align-items:center"><label class="admlb">Win chance %${inp('admStkPct', '0 to 101', 22, 'inputmode="numeric" value="100"')}</label><label class="admlb">For how many minutes${inp('admStkMin', 'minutes', 26, 'inputmode="numeric" value="30"')}</label><label class="admlb admchk"><input type="checkbox" id="admStkInf"> No time limit (until STOP)</label><button class="btn sm y" data-a="admStackStart" data-v="${P.id}">START STACKED LUCK</button><button class="btn sm r" data-a="admStackStop" data-v="${P.id}">STOP STACKED LUCK</button></div>`)}
       ${admSec('3c. MAX EVERY CLUB', 'Gives them every club in the game and upgrades the whole bag to the top level, free. They get a delivery.', `<div class="row"><button class="btn sm y" data-a="admMaxClubs" data-v="${P.id}">MAX EVERY CLUB</button></div>`)}
@@ -18734,7 +18824,7 @@ Object.assign(ACT, {
   admTab: v => { if (G.admin) { G.admin.tab = v; rerender(); } },
   admPick: v => { if (G.admin) { G.admin.sel = v; rerender(); } },
   admMoney: v => { const [id, m] = String(v).split('|'), el = $('admAmt'), amt = Math.round(+String(el && el.value || '0').replace(/[^0-9.]/g, '')) || 0; if (!amt) { toast('Type an amount of coins first.'); return; } admSend(id, m === 'set' || m === 'neg' ? 'set' : 'add', m === 'take' || m === 'neg' ? -amt : amt, null, ''); },
-  admItemSend: id => { const it = ($('admItem') || {}).value; if (it) admSend(id, 'item', 0, it, ''); },
+  admItemSend: id => { const it = ($('admItem') || {}).value; if (!it) return; G.admin.emoNow = admIsChar(it) ? (($('admItemEmo') || {}).value || '') : ''; const p = admSend(id, 'item', 0, it, ''); G.admin.emoNow = ''; return p; },
   admBoostSend: v => { const [id, k] = String(v).split('|'), n = Math.max(1, Math.round(+(($(k === 'luck' ? 'admLuckN' : 'admBoostN') || {}).value) || (k === 'luck' ? 25 : 3))); admSend(id, k, n, null, ''); },
   admMsgSend: id => { const t = ((($('admMsg') || {}).value) || '').trim().slice(0, 200); if (!t) { toast('Type the message first.'); return; } admSend(id, 'msg', 0, t, ''); },
   admRenameDo: async id => { const t = admNameOk(($('admRename') || {}).value); if (!t) { toast('Type a new name first (2 to 16 characters, not “Player”).'); return; } if (!(await admNameFree(t, id))) { toast('“' + esc(t) + '” is already taken. Pick another.'); SFX.play('err'); return; } admSend(id, 'name', 0, t, ''); toast('Rename sent. It shows after their game next checks in.'); },
@@ -18890,12 +18980,13 @@ function heRig(deck, n) { const take = (r, st) => { const i = deck.findIndex(c =
   for (let i = 1; i < n; i++) seq.push(rnd()); seq.push(K); for (let i = 1; i < n; i++) seq.push(rnd()); seq.push(rnd(), Q, J, T, rnd(), rnd(), rnd(), rnd()); return deck.concat(seq.reverse()); }
 
 /* ---- v114: admin-only items (Baddie Caddie, the Jack Set) are hidden from the shop until you own them; and the emote on a delivery ---- */
-ACT.admOnly = v => { const [id, code] = String(v).split('|'); admSend(id, 'item', 0, code, ''); };
+ACT.admOnly = v => { const [id, code] = String(v).split('|'); G.admin.emoNow = admIsChar(code) ? (($('admOnlyEmo') || {}).value || '') : ''; const p = admSend(id, 'item', 0, code, ''); G.admin.emoNow = ''; return p; };
+document.addEventListener('change', e => { if (e.target && e.target.id === 'admItem') { const w = $('admItemEmoW'); if (w) w.style.display = admIsChar(e.target.value) ? '' : 'none'; } });
 { const _si2 = shopItems; shopItems = function (tab) { let r = _si2(tab); if (!Array.isArray(r)) return r;
   if (tab === 'caddies') r = r.filter(c => { const d = CADDIES.find(x => x.id === c.id); return !(d && d.adminOnly) || (save.caddies || []).includes(c.id); });
   if (tab === 'clubs' && save.jack) r.unshift({ id: 'jack', cost: 0, name: 'The Jack Set', sub: 'Admin only · yours', badge: 'IN YOUR BAG', on: true, spr: sprTag('club', CLUBS[0].id, 16, 'data-lvl="17"'), big: sprTag('club', CLUBS[0].id, 64, 'data-lvl="17"'), desc: 'Obsidian heads with cyan and magenta inlays. The finest clubs ever made: every club starts at level 16 and upgrades to 17. It cannot be bought.', stats: [['LEVEL', 17, 17]], act: '<button class="btn g" disabled>IN YOUR BAG</button>' });
   return r; }; }
-function admEmoAnim(id) { const cv = $('admEmo'); if (!cv || !id) return; const x = cv.getContext('2d'), g = golferById(save.golfer) || GOLFERS[0], t0 = performance.now(), dur = (CELEB_T[id] || .5) * 3.2 + .8;
+function admEmoAnim(id, who) { const cv = $('admEmo'); if (!cv || !id || !who) return; const [wk, wid] = String(who).split(':'), x = cv.getContext('2d'), g = (wk === 'caddie' ? CADDIES.find(c => c.id === wid) : golferById(wid)) || GOLFERS[0], t0 = performance.now(), dur = (CELEB_T[id] || .5) * 3.2 + .8;
   const loop = () => { if (!cv.isConnected) return; const t = ((performance.now() - t0) / 1000) % dur; x.clearRect(0, 0, 240, 250); const d0 = DC, p0 = PXR, h0 = HD; DC = x; PXR = 1; HD = true; try { drawGolferFront(g, 120, id === 'flip' ? 195 : 236, 3.1, frontPose(id, t)); } catch (e) {} DC = d0; PXR = p0; HD = h0; requestAnimationFrame(loop); }; loop(); }
 
 /* v119: money can never be NaN (or null from an old broken save): it is put right within two seconds, and every purchase refuses a price that is not a real number */
@@ -19074,30 +19165,33 @@ let cxPkRig = false;
 const ACHV = [];
 const stat = k => () => (save.stats && save.stats[k]) || 0, cnt = f => () => { try { return f() || 0; } catch (e) { return 0; } };
 const addA = o => ACHV.push(Object.assign({ goal: 1, reward: 500, low: false }, o));
-const ladder = (cat, base, names, desc, goals, rewards, prog, extra) => goals.forEach((g, i) => addA(Object.assign({ id: base + g, cat, name: names[Math.min(i, names.length - 1)], desc: desc(g), goal: g, reward: rewards[Math.min(i, rewards.length - 1)], prog }, extra || {})));
+const ladder = (cat, base, names, desc, goals, rewards, prog, extra) => goals.forEach((g, i) => addA(Object.assign({ id: base + g, cat, name: names[Math.min(i, names.length - 1)], desc: desc(g), goal: g, reward: rewards[Math.min(i, rewards.length - 1)], prog }, extra || {}, { old: undefined, oldId: extra && extra.old && extra.old[i] !== undefined && extra.old[i] !== g ? base + extra.old[i] : undefined })));
+/* v124: when a goal is lowered its id changes; oldId carries over a claim made on the old step so nothing is paid twice */
 const nf = n => n >= 1e21 ? (n / 1e21) + ' sextillion' : n >= 1e18 ? (n / 1e18) + ' quintillion' : n >= 1e15 ? (n / 1e15) + ' quadrillion' : n >= 1e12 ? (n / 1e12) + ' trillion' : n >= 1e9 ? (n / 1e9) + ' billion' : n >= 1e6 ? (n / 1e6) + ' million' : n >= 1e4 ? n.toLocaleString('en-NZ') : String(n);
 /* ---- golf ---- */
-ladder('GOLF', 'rounds', ['First Steps', 'Getting Regular', 'Member Material', 'Course Veteran', 'Lifer', 'The Eternal Golfer'], g => `Finish ${nf(g)} round${g > 1 ? 's' : ''}`, [1, 10, 50, 100, 500, 1000], [500, 2000, 10000, 25000, 150000, 600000], stat('rounds'));
-ladder('GOLF', 'r18_', ['The Full Eighteen', 'Eighteen Regular', 'Eighteen Fanatic'], g => `Finish ${g} full 18-hole round${g > 1 ? 's' : ''}`, [1, 10, 50], [1500, 12000, 80000], stat('rounds18'));
-ladder('GOLF', 'drive', ['Big Hitter', 'Bomber', 'Absolute Missile', 'Over the Horizon'], g => `Hit a drive ${g} yards`, [280, 320, 360, 420], [2000, 20000, 250000, 4000000], stat('longest'));
-ladder('GOLF', 'fir', ['Fairway Finder', 'Down the Middle', 'The Fairway Machine'], g => `Hit ${nf(g)} fairways`, [50, 500, 3000], [3000, 40000, 500000], stat('fir'));
-ladder('GOLF', 'gir', ['Green Seeker', 'Greens in Regulation', 'The Green Machine'], g => `Hit ${nf(g)} greens in regulation`, [50, 500, 3000], [3000, 40000, 500000], stat('gir'));
-ladder('GOLF', 'pure', ['Sweet Strike', 'Pure Contact', 'Flushing Machine'], g => `Strike ${nf(g)} perfect shots`, [25, 250, 2500], [2500, 30000, 400000], stat('pure'));
-ladder('GOLF', 'chip', ['Chip Shot', 'Chip-in Artist', 'Short Game Wizard'], g => `Chip in ${g} time${g > 1 ? 's' : ''}`, [1, 10, 50], [2000, 20000, 200000], stat('chipins'));
-ladder('GOLF', 'sand', ['Out of the Bunker', 'Sand Saver', 'Beach Master'], g => `Get up and down from the sand ${g} times`, [5, 30, 150], [2000, 25000, 300000], stat('sandOuts'));
+ladder('GOLF', 'rounds', ['First Steps', 'Getting Regular', 'Member Material', 'Course Veteran', 'Lifer', 'The Eternal Golfer'], g => `Finish ${nf(g)} round${g > 1 ? 's' : ''}`, [1, 10, 25, 50, 100, 250], [500, 2000, 10000, 25000, 150000, 600000], stat('rounds'), { old: [1, 10, 50, 100, 500, 1000] });
+ladder('GOLF', 'r18_', ['The Full Eighteen', 'Eighteen Regular', 'Eighteen Fanatic'], g => `Finish ${g} full 18-hole round${g > 1 ? 's' : ''}`, [1, 5, 20], [1500, 12000, 80000], stat('rounds18'), { old: [1, 10, 50] });
+ladder('GOLF', 'drive', ['Big Hitter', 'Bomber', 'Absolute Missile', 'Over the Horizon'], g => `Hit a drive ${g} yards`, [280, 320, 360, 400], [2000, 20000, 250000, 4000000], stat('longest'), { old: [280, 320, 360, 420] });
+ladder('GOLF', 'fir', ['Fairway Finder', 'Down the Middle', 'The Fairway Machine'], g => `Hit ${nf(g)} fairways`, [25, 150, 600], [3000, 40000, 500000], stat('fir'), { old: [50, 500, 3000] });
+ladder('GOLF', 'gir', ['Green Seeker', 'Greens in Regulation', 'The Green Machine'], g => `Hit ${nf(g)} greens in regulation`, [25, 150, 600], [3000, 40000, 500000], stat('gir'), { old: [50, 500, 3000] });
+ladder('GOLF', 'pure', ['Sweet Strike', 'Pure Contact', 'Flushing Machine'], g => `Strike ${nf(g)} perfect shots`, [25, 150, 600], [2500, 30000, 400000], stat('pure'), { old: [25, 250, 2500] });
+ladder('GOLF', 'chip', ['Chip Shot', 'Chip-in Artist', 'Short Game Wizard'], g => `Chip in ${g} time${g > 1 ? 's' : ''}`, [1, 5, 20], [2000, 20000, 200000], stat('chipins'), { old: [1, 10, 50] });
+ladder('GOLF', 'sand', ['Out of the Bunker', 'Sand Saver', 'Beach Master'], g => `Get up and down from the sand ${g} times`, [5, 20, 60], [2000, 25000, 300000], stat('sandOuts'), { old: [5, 30, 150] });
 ladder('GOLF', 'lp', ['Long Putt', 'Putting Wizard'], g => `Hole a putt of ${g} or more`, [15, 40], [4000, 80000], stat('longPutt'));
 addA({ id: 'water', cat: 'GOLF', name: 'Aquaman', desc: 'Put 50 balls in the water. Somebody had to.', goal: 50, reward: 3000, prog: stat('water') });
 addA({ id: 'trees', cat: 'GOLF', name: 'Tree Hugger', desc: 'Hit 50 trees', goal: 50, reward: 3000, prog: stat('trees') });
-addA({ id: 'strokes', cat: 'GOLF', name: 'Stroke of Luck', desc: 'Take 10,000 shots in your career', goal: 10000, reward: 60000, prog: stat('strokes') });
-addA({ id: 'holes', cat: 'GOLF', name: 'Hole by Hole', desc: 'Complete 1,000 holes', goal: 1000, reward: 80000, prog: stat('holes') });
+addA({ id: 'strokes', cat: 'GOLF', name: 'Stroke of Luck', desc: 'Take 5,000 shots in your career', goal: 5000, reward: 60000, prog: stat('strokes') });
+addA({ id: 'holes', cat: 'GOLF', name: 'Hole by Hole', desc: 'Complete 500 holes', goal: 500, reward: 80000, prog: stat('holes') });
 /* ---- scoring ---- */
-ladder('SCORING', 'bird', ['First Birdie', 'Birdie Hunter', 'Birdie Machine', 'Birdie Factory', 'The Birdie King'], g => `Make ${nf(g)} birdie${g > 1 ? 's' : ''}`, [1, 25, 100, 500, 2500], [1000, 8000, 30000, 200000, 2000000], stat('birdies'));
-ladder('SCORING', 'eagle', ['Eagle Has Landed', 'Eagle Eye', 'Eagle Farm'], g => `Make ${g} eagle${g > 1 ? 's' : ''}`, [1, 10, 50], [6000, 80000, 1500000], stat('eagles'));
+ladder('SCORING', 'bird', ['First Birdie', 'Birdie Hunter', 'Birdie Machine', 'Birdie Factory', 'The Birdie King'], g => `Make ${nf(g)} birdie${g > 1 ? 's' : ''}`, [1, 10, 50, 150, 400], [1000, 8000, 30000, 200000, 2000000], stat('birdies'), { old: [1, 25, 100, 500, 2500] });
+ladder('SCORING', 'eagle', ['Eagle Has Landed', 'Eagle Eye', 'Eagle Farm'], g => `Make ${g} eagle${g > 1 ? 's' : ''}`, [1, 5, 20], [6000, 80000, 1500000], stat('eagles'), { old: [1, 10, 50] });
+addA({ id: 'ace4', cat: 'SCORING', name: 'Driver, Putter Away', desc: 'Make a hole in one on a par 4', goal: 1, reward: 1500000000, prog: stat('acePar4') });
+addA({ id: 'ace5p', cat: 'SCORING', name: 'Condor', desc: 'Make a hole in one on a par 5. It has barely ever happened', goal: 1, reward: 10000000000, prog: stat('acePar5') });
 addA({ id: 'albatross', cat: 'SCORING', name: 'Albatross', desc: 'Make an albatross (3 under par on a hole)', goal: 1, reward: 150000, prog: stat('albatross') });
-ladder('SCORING', 'ace', ['Hole in One', 'Ace Collector', 'Ace Hunter'], g => `Make ${g} hole${g > 1 ? 's' : ''} in one`, [1, 3, 10], [30000, 500000, 50000000], stat('aces'), {});
-ladder('SCORING', 'par', ['Par for the Course', 'Mr Consistent', 'Par Machine'], g => `Make ${nf(g)} pars`, [50, 500, 3000], [2000, 20000, 250000], stat('pars'));
-ladder('SCORING', 'bf', ['Clean Card', 'Bogey Free Regular', 'The Clean Sheet'], g => `Finish ${g} bogey-free round${g > 1 ? 's' : ''}`, [1, 10, 50], [6000, 60000, 800000], stat('bogeyFree'));
-ladder('SCORING', 'under', ['Under Par', 'Red Numbers', 'Always Under', 'Permanently Red'], g => `Finish ${g} round${g > 1 ? 's' : ''} under par`, [1, 10, 50, 200], [4000, 40000, 400000, 4000000], stat('underRounds'));
+ladder('SCORING', 'ace', ['Hole in One', 'Ace Collector', 'Ace Hunter'], g => `Make ${g} hole${g > 1 ? 's' : ''} in one`, [1, 3, 10], [30000, 500000, 50000000], stat('aces'));
+ladder('SCORING', 'par', ['Par for the Course', 'Mr Consistent', 'Par Machine'], g => `Make ${nf(g)} pars`, [25, 150, 600], [2000, 20000, 250000], stat('pars'), { old: [50, 500, 3000] });
+ladder('SCORING', 'bf', ['Clean Card', 'Bogey Free Regular', 'The Clean Sheet'], g => `Finish ${g} bogey-free round${g > 1 ? 's' : ''}`, [1, 5, 20], [6000, 60000, 800000], stat('bogeyFree'), { old: [1, 10, 50] });
+ladder('SCORING', 'under', ['Under Par', 'Red Numbers', 'Always Under', 'Permanently Red'], g => `Finish ${g} round${g > 1 ? 's' : ''} under par`, [1, 10, 30, 75], [4000, 40000, 400000, 4000000], stat('underRounds'), { old: [1, 10, 50, 200] });
 [[90, 'Breaking 90', 3000], [80, 'Breaking 80', 20000], [72, 'Level Par Round', 80000], [68, 'Four Under Territory', 600000], [64, 'The Course Record', 6000000], [60, 'Ridiculous', 100000000]].forEach(([g, n, r]) => addA({ id: 'best' + g, cat: 'SCORING', name: n, desc: `Shoot ${g} or better over 18 holes`, goal: g, reward: r, low: true, prog: () => (save.stats && save.stats.best18) || 99, show: v => v >= 99 ? 'No round yet' : 'Best: ' + v, none: v => v >= 99 }));
 addA({ id: 'best59', cat: 'SCORING', name: 'Fifty-Nine', desc: 'Shoot 59 or better over 18 holes. Almost nobody ever has.', goal: 59, reward: 500000000, low: true, prog: () => (save.stats && save.stats.best18) || 99, show: v => v >= 99 ? 'No round yet' : 'Best: ' + v, none: v => v >= 99, item: 'ach_diamond' });
 /* ---- handicap (lower is better; a plus handicap is a negative index) ---- */
@@ -19105,9 +19199,9 @@ const idx = () => (save.hcp && save.hcp.index !== null && save.hcp.index !== und
 [[36, 'Getting a Handicap', 1000], [28, 'Twenty-Something', 4000], [20, 'Breaking 20', 15000], [15, 'Mid Handicapper', 50000], [10, 'Single Figures', 250000], [5, 'Low Handicapper', 1500000], [0, 'Scratch Golfer', 15000000], [-3, 'Plus Three', 80000000], [-8, 'Plus Eight: Tour Level', 400000000]].forEach(([g, n, r]) => addA({ id: 'hcp' + g, cat: 'HANDICAP', name: n, desc: g === 36 ? 'Get a handicap index of 36 or better' : g === 0 ? 'Reach a scratch (0) handicap' : g < 0 ? `Reach a plus ${-g} handicap` : `Get your index to ${g} or better`, goal: g, reward: r, low: true, prog: idx, show: v => v === null ? 'No index yet' : 'Index ' + fmtIdx(v), none: v => v === null, span: 40 }));
 addA({ id: 'hcp-21', cat: 'HANDICAP', name: 'Plus Twenty-One', desc: 'Reach a plus 21 handicap. The best the game has ever seen.', goal: -21, reward: 2000000000, low: true, prog: idx, show: v => v === null ? 'No index yet' : 'Index ' + fmtIdx(v), none: v => v === null, span: 40, item: 'ach_plus21' });
 /* ---- events and career ---- */
-ladder('EVENTS', 'evp', ['Entered', 'Tournament Regular', 'Circuit Veteran'], g => `Play in ${g} event${g > 1 ? 's' : ''}`, [1, 10, 50], [1500, 20000, 300000], stat('eventsPlayed'));
-ladder('EVENTS', 'evw', ['Winner', 'Serial Winner', 'Event Specialist', 'Dominant', 'The Centurion'], g => `Win ${g} event${g > 1 ? 's' : ''}`, [1, 5, 25, 50, 100], [10000, 80000, 800000, 8000000, 400000000], stat('eventWins'), { itemAt: { 100: 'ach_centurion' } });
-ladder('EVENTS', 'intl', ['International Winner', 'World Class', 'Global Star', 'The World Number One'], g => `Win ${g} international event${g > 1 ? 's' : ''}`, [1, 5, 10, 25], [50000, 600000, 6000000, 80000000], stat('intlWins'));
+ladder('EVENTS', 'evp', ['Entered', 'Tournament Regular', 'Circuit Veteran'], g => `Play in ${g} event${g > 1 ? 's' : ''}`, [1, 10, 30], [1500, 20000, 300000], stat('eventsPlayed'), { old: [1, 10, 50] });
+ladder('EVENTS', 'evw', ['Winner', 'Serial Winner', 'Event Specialist', 'Dominant', 'The Laurel'], g => `Win ${g} event${g > 1 ? 's' : ''}`, [1, 5, 15, 30, 50], [10000, 80000, 800000, 8000000, 400000000], stat('eventWins'), { itemAt: { 50: 'ach_centurion' }, old: [1, 5, 25, 50, 100] });
+ladder('EVENTS', 'intl', ['International Winner', 'World Class', 'Global Star', 'The World Number One'], g => `Win ${g} international event${g > 1 ? 's' : ''}`, [1, 3, 6, 12], [50000, 600000, 6000000, 80000000], stat('intlWins'), { old: [1, 5, 10, 25] });
 ladder('EVENTS', 'cash', ['Prize Money', 'Money Maker', 'Tour Millionaire', 'Tour Billionaire'], g => `Earn ${nf(g)} coins in prize money`, [100000, 10000000, 1000000000, 100000000000], [5000, 80000, 2000000, 40000000], stat('eventCash'));
 addA({ id: 'bwwin', cat: 'EVENTS', name: 'Bluewater Champion', desc: 'Win the Bluewater Invitational', goal: 1, reward: 2000000, prog: () => (save.wins && save.wins.bw_final) ? 1 : 0 });
 addA({ id: 'bwopen', cat: 'EVENTS', name: 'Welcome Aboard', desc: 'Unlock the Bluewater Invitational', goal: 1, reward: 100000, prog: () => (typeof l2Unlocked === 'function' && l2Unlocked()) ? 1 : 0 });
@@ -19121,62 +19215,70 @@ ladder('COLLECTION', 'yachts', ['Boat Owner', 'Fleet Admiral', 'Harbour Master']
 ladder('COLLECTION', 'jets', ['Wheels Up', 'Frequent Flyer', 'Air Force'], g => `Own ${g} private jet${g > 1 ? 's' : ''}`, [1, 2, 4], [300000, 6000000, 100000000], cnt(() => (save.jets || []).length));
 ladder('COLLECTION', 'watches', ['Time Keeper', 'Watch Collector', 'The Horologist'], g => `Own ${g} watches`, [1, 4, 10], [6000, 200000, 20000000], cnt(() => (save.watches || []).length));
 ladder('COLLECTION', 'clothes', ['Smart Dresser', 'Wardrobe', 'Walk-in Wardrobe', 'The Whole Boutique'], g => `Own ${g} items of clothing`, [5, 15, 35, 70], [3000, 25000, 400000, 8000000], cnt(() => (save.clothes || []).length));
-ladder('COLLECTION', 'golfers', ['A Few Friends', 'Squad Goals', 'The Whole Tour'], g => `Unlock ${g} golfers`, [4, 10, 20], [8000, 150000, 4000000], cnt(() => (save.golfers || []).length));
+ladder('COLLECTION', 'golfers', ['A Few Friends', 'Squad Goals', 'The Whole Tour'], g => `Unlock ${g} golfers`, [4, 8, 12], [8000, 150000, 4000000], cnt(() => (save.golfers || []).length));
 ladder('COLLECTION', 'caddies', ['Caddie Crew', 'Big Bag Energy', 'Every Caddie'], g => `Hire ${g} different caddies`, [2, 4, 5], [8000, 100000, 2000000], cnt(() => (save.caddies || []).length));
-ladder('COLLECTION', 'celebs', ['Celebrator', 'Showboat', 'Born Performer'], g => `Own ${g} celebrations`, [8, 14, 20], [4000, 40000, 600000], cnt(() => (save.celebs || []).length));
+ladder('COLLECTION', 'celebs', ['Celebrator', 'Showboat', 'Born Performer'], g => `Own ${g} celebrations`, [6, 10, 15], [4000, 40000, 600000], cnt(() => (save.celebs || []).length), { old: [8, 14, 20] });
 ladder('COLLECTION', 'balls', ['Ball Brand', 'Ball Collector'], g => `Own ${g} different golf balls`, [3, 8], [4000, 60000], cnt(() => Object.keys(save.ballStock || {}).filter(k => (save.ballStock[k] || 0) > 0).length));
 addA({ id: 'allmax', cat: 'COLLECTION', name: 'Full Bag, Full Power', desc: 'Upgrade every club in your bag to the top level', goal: 1, reward: 1500000, prog: () => { const cs = Object.keys(save.clubs || {}); return cs.length >= 10 && cs.every(k => save.clubs[k] >= clubMax()) ? 1 : 0; } });
 [['set2', 'Black Series Owner', 'Buy the Black Series set', 100000], ['set3', 'Carbon Series Owner', 'Buy the Carbon Series set', 1500000], ['set4', 'Abyss Ocean Owner', 'Buy the Abyss Ocean Series set', 40000000], ['set5', 'Sovereign Set Owner', 'Buy the Sovereign Grand Series set', 600000000]].forEach(([k, n, d, r]) => addA({ id: 'club_' + k, cat: 'COLLECTION', name: n, desc: d, goal: 1, reward: r, prog: () => save[k] ? 1 : 0 }));
 /* ---- casino and games ---- */
 ladder('CASINO', 'cnet', ['In the Black', 'High Roller', 'Whale', 'Casino Royale', 'Own the House'], g => `Be up ${nf(g)} coins in the casino overall`, [100000, 10000000, 1000000000, 100000000000, 10000000000000], [5000, 120000, 3000000, 80000000, 2000000000], stat('casinoNet'));
 ladder('CASINO', 'cbig', ['Big Win', 'Huge Win', 'Jackpot', 'The Biggest Win', 'Legendary Hand'], g => `Win ${nf(g)} coins in one go`, [1000000, 100000000, 10000000000, 1000000000000, 100000000000000], [10000, 200000, 4000000, 100000000, 4000000000], stat('casBig'), { itemAt: { 100000000000000: 'ach_highroller' } });
-ladder('CASINO', 'cwins', ['Lucky Streak', 'Hot Streak', 'Winners Circle'], g => `Pull off ${g} big casino wins`, [5, 25, 100], [8000, 80000, 1500000], stat('bigWins'));
+ladder('CASINO', 'cwins', ['Lucky Streak', 'Hot Streak', 'Winners Circle'], g => `Pull off ${g} big casino wins`, [5, 20, 50], [8000, 80000, 1500000], stat('bigWins'), { old: [5, 25, 100] });
 ladder('CASINO', 'poker', ['Poker Face', 'Big Pot', 'Pot of Gold'], g => `Win a poker pot of ${nf(g)}`, [100000, 10000000, 1000000000], [8000, 150000, 3000000], stat('pokerBig'));
-ladder('CASINO', 'pool', ['Pool Shark', 'Hustler'], g => `Win ${g} games of pool`, [5, 50], [6000, 150000], stat('poolW'));
-ladder('CASINO', 'darts', ['Bullseye', 'Arrow Master'], g => `Win ${g} games of darts`, [5, 50], [6000, 150000], stat('dartsW'));
+ladder('CASINO', 'pool', ['Pool Shark', 'Hustler'], g => `Win ${g} games of pool`, [5, 25], [6000, 150000], stat('poolW'), { old: [5, 50] });
+ladder('CASINO', 'darts', ['Bullseye', 'Arrow Master'], g => `Win ${g} games of darts`, [5, 25], [6000, 150000], stat('dartsW'), { old: [5, 50] });
 ladder('CASINO', 'trade', ['Day Trader', 'Market Mover', 'Wolf of the Course'], g => `Make ${nf(g)} coins from trading`, [100000, 10000000, 1000000000], [6000, 120000, 3000000], () => Math.max(0, ((save.stats && save.stats.dtNet) || 0) + ((save.stats && save.stats.fxNet) || 0)));
 /* ---- wealth ---- */
-ladder('WEALTH', 'worth', ['Pocket Money', 'Comfortable', 'Millionaire', 'Rich', 'Multi-Millionaire', 'Billionaire', 'Trillionaire', 'Ten Trillion Club'], g => `Reach a net worth of ${nf(g)} coins`, [10000, 1000000, 10000000, 100000000, 1000000000, 10000000000, 1000000000000, 10000000000000], [500, 5000, 25000, 150000, 1000000, 8000000, 400000000, 2000000000], () => (typeof netWorth === 'function' ? netWorth() : save.coins || 0), { itemAt: { 10000000000000: 'ach_midas' } });
+ladder('WEALTH', 'worth', ['Pocket Money', 'Comfortable', 'Millionaire', 'Rich', 'Multi-Millionaire', 'Billionaire', 'Trillionaire', 'Ten Trillion Club', 'Hundred Trillion Club'], g => `Reach a net worth of ${nf(g)} coins`, [10000, 1000000, 10000000, 100000000, 1000000000, 10000000000, 1000000000000, 10000000000000, 100000000000000], [500, 5000, 25000, 150000, 1000000, 8000000, 400000000, 2000000000, 10000000000], () => (typeof netWorth === 'function' ? netWorth() : save.coins || 0), { itemAt: { 100000000000000: 'ach_midas' } });
 ladder('WEALTH', 'earn', ['Making Money', 'Cash Machine', 'Money Printer', 'Coin Dynasty'], g => `Earn ${nf(g)} coins from golf in total`, [10000, 1000000, 100000000, 10000000000], [1500, 25000, 800000, 40000000], stat('coinsEarned'));
 /* ---- online ---- */
 const mpWins = () => Object.values(save.h2h || {}).reduce((a, r) => a + (r.w || 0), 0), mpGames = () => Object.values(save.h2h || {}).reduce((a, r) => a + (r.w || 0) + (r.l || 0) + (r.t || 0), 0);
-ladder('ONLINE', 'mpg', ['First Match', 'Rivalry', 'Match Play Regular'], g => `Play ${g} live 1v1 match${g > 1 ? 'es' : ''}`, [1, 10, 50], [3000, 30000, 400000], cnt(mpGames));
-ladder('ONLINE', 'mpw', ['First Blood', 'Giant Killer', 'Undefeated', 'The Online Champion'], g => `Win ${g} live 1v1 match${g > 1 ? 'es' : ''}`, [1, 5, 25, 100], [6000, 60000, 800000, 20000000], cnt(mpWins));
+ladder('ONLINE', 'mpg', ['First Match', 'Rivalry', 'Match Play Regular'], g => `Play ${g} live 1v1 match${g > 1 ? 'es' : ''}`, [1, 5, 20], [3000, 30000, 400000], cnt(mpGames), { old: [1, 10, 50] });
+ladder('ONLINE', 'mpw', ['First Blood', 'Giant Killer', 'Undefeated', 'The Online Champion'], g => `Win ${g} live 1v1 match${g > 1 ? 'es' : ''}`, [1, 3, 10, 25], [6000, 60000, 800000, 20000000], cnt(mpWins), { old: [1, 5, 25, 100] });
 addA({ id: 'rival', cat: 'ONLINE', name: 'Head to Head', desc: 'Play 5 matches against the same friend', goal: 5, reward: 20000, prog: cnt(() => Math.max(0, ...Object.values(save.h2h || {}).map(r => (r.w || 0) + (r.l || 0) + (r.t || 0)))) });
 addA({ id: 'friends', cat: 'ONLINE', name: 'Social Golfer', desc: 'Play against 3 different friends', goal: 3, reward: 15000, prog: cnt(() => Object.keys(save.h2h || {}).length) });
 /* ---- the exclusive clothing: only here, never in the shop ---- */
 const ACHV_ITEMS = {
   ach_plus21: { base: 'crown_qz', slot: 'top', name: 'The Plus Twenty-One Polo', sub: 'Only for a plus 21 handicap. +15% coins', fx: { coin: 1.15 }, look: { qzip: false, brand: null, stripe: '#d4af37', sleeve: 'short', suit: false, logo: null, crown: true }, c: { S: '#fbfaf5' } },
-  ach_centurion: { base: 'crown_qz', slot: 'top', name: 'The Centurion Jacket', sub: 'Only for 100 event wins. +12% coins', fx: { coin: 1.12 }, look: { qzip: true, brand: null, stripe: '#d4af37', sleeve: 'long', suit: false, logo: null, crown: true }, c: { S: '#0a0a0e' } },
+  ach_centurion: { base: 'crown_qz', slot: 'top', name: 'The Laurel Jacket', sub: 'Only for 50 event wins. +12% coins', fx: { coin: 1.12 }, look: { qzip: true, brand: null, stripe: '#d4af37', sleeve: 'long', suit: false, logo: null, crown: true }, c: { S: '#0a0a0e' } },
   ach_ace: { base: 'pm_cap', slot: 'hat', name: 'The Ace Hunter Cap', sub: 'Only for 10 holes in one. +5% coins', fx: { coin: 1.05 }, look: { hat: 'cap', capBrand: null, capCrown: true }, c: { h: '#7a0f1f' } },
   ach_highroller: { base: 'pm_cap', slot: 'hat', name: 'The High Roller Cap', sub: 'Only for a 100 trillion casino win. +8% coins', fx: { coin: 1.08 }, look: { hat: 'cap', capBrand: null, capCrown: true }, c: { h: '#0a0a0e' } },
-  ach_midas: { base: 'pm_trs', slot: 'pants', name: 'The Midas Trousers', sub: 'Only for a ten trillion net worth. +8% coins', fx: { coin: 1.08 }, look: { shorts: false, skirt: false }, c: { p: '#d4af37' } },
+  ach_midas: { base: 'pm_trs', slot: 'pants', name: 'The Midas Trousers', sub: 'Only for a 100 trillion net worth. +8% coins', fx: { coin: 1.08 }, look: { shorts: false, skirt: false }, c: { p: '#d4af37' } },
   ach_diamond: { base: 'metaglasses', slot: 'shades', name: 'The Diamond Shades', sub: 'Only for shooting 59. +8% coins', fx: { coin: 1.08 }, look: { shades: 'meta', shadesUp: false } },
   ach_founder: { base: 'chain', slot: 'neck', name: "The Collector's Chain", sub: 'Only for finishing every achievement. +10% coins', fx: { coin: 1.1 }, look: { chain: true } } };
 for (const [id, d] of Object.entries(ACHV_ITEMS)) { const b = CLOTHES.find(c => c.id === d.base) || {}; CLOTHES.push(Object.assign({}, b, { id, slot: d.slot, name: d.name, sub: d.sub, price: 999999999999, fx: d.fx, look: Object.assign({}, b.look, d.look), c: Object.assign({}, b.c, d.c || {}), ach: true })); }
 { const a = ACHV.find(x => x.id === 'ace10'); if (a) a.item = 'ach_ace'; }
 for (const a of ACHV) if (a.itemAt) { /* ladders with an item on one step */ } 
 for (const a of ACHV) { const it = a.itemAt && a.itemAt[a.goal]; if (it) a.item = it; }
-/* ---- v123: more goals (not needed for The Completionist, so that one stays as hard as it was) ---- */
+/* ---- v123: more goals ---- */
 const ACHV_N0 = ACHV.length;
 ladder('WEALTH', 'bank', ['Quadrillionaire', 'Quintillionaire', 'Sextillionaire'], g => `Have ${nf(g)} coins in the bank at once`, [1e15, 1e18, 1e21], [5e9, 2e11, 1e13], () => Math.max(0, save.coins || 0));
 ladder('WEALTH', 'earn2', ['Golf Tycoon', 'The Golden Swing'], g => `Earn ${nf(g)} coins from golf in total`, [1e12, 1e15], [5e8, 3e10], stat('coinsEarned'));
 addA({ id: 'hrl', cat: 'CASINO', name: 'Licensed to Bet', desc: 'Buy the High Roller Licence', goal: 1, reward: 2e9, prog: () => save.noLimit ? 1 : 0 });
 ladder('CASINO', 'cnet2', ['The House Fears You', 'Bank of the Casino'], g => `Be up ${nf(g)} coins in the casino overall`, [1e15, 1e18], [5e10, 4e12], stat('casinoNet'));
 const tunaT = () => (typeof tunaS === 'function' ? tunaS() : {});
-ladder('SCHEMES', 'tt', ['Off to Oma', 'Regular in Oma', 'Honorary Local'], g => `Go on ${g} tuna trip${g > 1 ? 's' : ''} to Oma`, [1, 10, 50], [20000, 400000, 8000000], () => tunaT().trips || 0);
+ladder('SCHEMES', 'tt', ['Off to Oma', 'Regular in Oma', 'Honorary Local'], g => `Go on ${g} tuna trip${g > 1 ? 's' : ''} to Oma`, [1, 10, 25], [20000, 400000, 8000000], () => tunaT().trips || 0, { old: [1, 10, 50] });
 ladder('SCHEMES', 'te', ['First Catch Cash', 'Fish Money', 'Tuna Tycoon', 'Bluefin Baron', 'King of Toyosu', 'The Quintillion Fish'], g => `Earn ${nf(g)} coins from fish`, [1e7, 1e9, 1e12, 1e15, 1e18, 1e21], [60000, 2000000, 1e9, 5e10, 3e12, 1e14], () => tunaT().earned || 0);
 addA({ id: 'tbig', cat: 'SCHEMES', name: 'Monster of the Deep', desc: 'Land a single fish worth 1 million', goal: 1e6, reward: 300000, prog: () => tunaT().bestV || 0 });
 ladder('SCHEMES', 'tmx', ['Better Buyers', 'Premium Grade', 'Imperial Grade', 'Priceless Fish'], g => `Buy the x${nf(g)} fish price multiplier`, [10, 1000, 1e6, 1e12], [500000, 2e8, 5e11, 5e15], () => tunaT().mx || 1);
-ladder('GOLF', 'holes2', ['Ten Thousand Holes', 'The Golf Monk'], g => `Complete ${nf(g)} holes`, [10000, 50000], [2000000, 40000000], stat('holes'));
-ladder('SCORING', 'alb2', ['Rare Bird', 'Albatross Colony'], g => `Make ${g} albatrosses`, [3, 10], [3000000, 80000000], stat('albatross'));
+ladder('GOLF', 'holes2', ['Two Thousand Holes', 'The Golf Monk'], g => `Complete ${nf(g)} holes`, [2000, 5000], [2000000, 40000000], stat('holes'));
+ladder('SCORING', 'alb2', ['Rare Bird', 'Albatross Colony'], g => `Make ${g} albatrosses`, [2, 5], [3000000, 80000000], stat('albatross'));
 ladder('COLLECTION', 'clothes2', ['Fashion House'], g => `Own ${g} items of clothing`, [120], [60000000], cnt(() => (save.clothes || []).length));
 addA({ id: 'excl3', cat: 'COLLECTION', name: 'Members Only', desc: 'Own 3 exclusive achievement items', goal: 3, reward: 250000000, prog: () => (save.clothes || []).filter(id => /^ach_/.test(id)).length });
-ladder('COLLECTION', 'achc', ['Getting Started', 'Trophy Hunter', 'Achievement Addict'], g => `Claim ${g} achievements`, [25, 75, 150], [50000, 5000000, 500000000], () => Object.keys(((save.ach2 || {}).claimed) || {}).length);
+ladder('COLLECTION', 'achc', ['Getting Started', 'Trophy Hunter', 'Achievement Addict'], g => `Claim ${g} achievements`, [25, 75, 150], [50000, 5000000, 500000000], () => { const C = ((save.ach2 || {}).claimed) || {}; return ACHV.filter(a => C[a.id]).length; });
+/* v124: a few more */
+const xOwn = re => (save.clothes || []).filter(id => re.test(id)).length, xWear = re => Object.values(save.outfit || {}).filter(id => re.test(String(id))).length;
+addA({ id: 'moon', cat: 'HANDICAP', name: 'To the Moon', desc: 'Unlock the Moonshot celebration (a plus 15 handicap)', goal: 1, reward: 250000000, prog: () => (save.celebs || []).includes('moonshot') ? 1 : 0 });
+addA({ id: 'xwear3', cat: 'COLLECTION', name: 'Dressed to Flex', desc: 'Wear 3 exclusive achievement items at once', goal: 3, reward: 500000000, prog: () => xWear(/^ach_/) });
+addA({ id: 'xwear5', cat: 'COLLECTION', name: 'The Untouchable', desc: 'Wear 5 exclusive achievement items at once', goal: 5, reward: 3000000000, prog: () => xWear(/^ach_/) });
+addA({ id: 'lux1', cat: 'COLLECTION', name: 'Expensive Taste', desc: 'Buy a piece from the luxury collection', goal: 1, reward: 20000000, prog: () => xOwn(/^lux_/) });
+addA({ id: 'luxall', cat: 'COLLECTION', name: 'Head to Toe in Luxury', desc: 'Own every piece of the luxury collection', goal: 7, reward: 2000000000, prog: () => xOwn(/^lux_/) });
+addA({ id: 'luxfit', cat: 'COLLECTION', name: 'A Billion on Your Back', desc: 'Wear luxury pieces worth over 1 billion at once', goal: 1000000000, reward: 1000000000, prog: () => Object.values(save.outfit || {}).reduce((t, id) => { const d = /^lux_/.test(String(id)) && CLOTHES.find(c => c.id === id); return t + (d ? d.price : 0); }, 0), show: v => fmt(v) + ' worn' });
 ACHV.slice(ACHV_N0).forEach(a => { a.v123 = true; });
-addA({ id: 'completionist', cat: 'LEGEND', name: 'The Completionist', desc: 'Complete every other achievement', goal: 1, reward: 5000000000, prog: () => ACHV.filter(a => a.id !== 'completionist' && !a.v123).every(a => achDone(a)) ? 1 : 0, item: 'ach_founder' });
+addA({ id: 'completionist', cat: 'LEGEND', name: 'The Completionist', desc: 'Complete every other achievement', goal: 1, reward: 5000000000, prog: () => ACHV.filter(a => a.id !== 'completionist').every(a => achDone(a)) ? 1 : 0, item: 'ach_founder' }); /* v124: every single one, including the newer goals */
 /* ---- state, claiming, rewards ---- */
-const achState = () => (save.ach2 = save.ach2 || { claimed: {}, seen: {} });
+const achState = () => { const S = save.ach2 = save.ach2 || { claimed: {}, seen: {} }; if (S.mig124 !== 1) { S.mig124 = 1; for (const a of ACHV) if (a.oldId) { if (S.claimed[a.oldId] && !S.claimed[a.id]) S.claimed[a.id] = S.claimed[a.oldId]; if (S.seen[a.oldId]) S.seen[a.id] = 1; } } return S; };
 function achVal(a) { try { const v = a.prog(); return v; } catch (e) { return a.low ? null : 0; } }
 function achDone(a) { const v = achVal(a); if (a.low) { if (v === null || v === undefined || (a.none && a.none(v))) return false; return v <= a.goal; } return (v || 0) >= a.goal; }
 function achPct(a) { const v = achVal(a); if (a.low) { if (v === null || v === undefined || (a.none && a.none(v))) return 0; if (v <= a.goal) return 1; const span = a.span || 40; return Math.max(0, Math.min(1, 1 - (v - a.goal) / Math.max(1, span))); } return Math.max(0, Math.min(1, (v || 0) / a.goal)); }
@@ -19216,7 +19318,7 @@ SCR.ach = function () { const S = achState(), tab = SEL.achTab || 'ALL', done = 
       <div class="acr"><b>+${fmt(cd ? a.reward : achPay(a))}</b>${cd ? '<span class="acok">CLAIMED</span>' : dn ? `<button class="btn sm y" data-a="achClaim" data-v="${a.id}">CLAIM</button>` : '<span class="acl">LOCKED</span>'}</div></div>`; };
   return `<div class="scr solid acscr"><style>.acscr{background:radial-gradient(120% 70% at 50% 0%,#1d3a2a 0%,#0b1a12 55%,#050a07 100%)!important}.acwrap{flex:1;min-height:0;overflow-y:auto;padding:0 calc(var(--u)*7) calc(var(--u)*6);display:flex;flex-direction:column;gap:calc(var(--u)*3)}
 .acsum{display:flex;align-items:center;gap:calc(var(--u)*5);flex-wrap:wrap;padding:calc(var(--u)*3.4) calc(var(--u)*5);border-radius:calc(var(--u)*3);background:linear-gradient(100deg,rgba(243,200,74,.14),rgba(243,200,74,.04));border:1px solid rgba(243,200,74,.45)}.acsum b{font:800 calc(var(--u)*10) 'Barlow Condensed',sans-serif;color:#f3dc9a;line-height:1}.acsum i{font:700 calc(var(--u)*3.6) 'Barlow Condensed',sans-serif;font-style:normal;letter-spacing:.14em;color:#9aa89c;display:block}.acsum .acb{flex:1;min-width:calc(var(--u)*80);height:calc(var(--u)*3);border-radius:99px;background:rgba(0,0,0,.4);overflow:hidden}.acsum .acb u{display:block;height:100%;background:linear-gradient(90deg,#c9902a,#f3dc9a);border-radius:99px}
-.actabs{display:flex;gap:calc(var(--u)*1.6);flex-wrap:wrap}.actabs button{padding:calc(var(--u)*1.6) calc(var(--u)*3.4);border-radius:99px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#d6dfd8;font:800 calc(var(--u)*3.8) 'Barlow Condensed',sans-serif;letter-spacing:.1em;cursor:pointer}.actabs button.on{background:#f3c84a;color:#1a1206;border-color:#f3c84a}
+.actabs{display:flex;gap:calc(var(--u)*1.6);flex-wrap:wrap;margin:calc(var(--u)*5) 0 calc(var(--u)*5)}.actabs button{padding:calc(var(--u)*1.6) calc(var(--u)*3.4);border-radius:99px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#d6dfd8;font:800 calc(var(--u)*3.8) 'Barlow Condensed',sans-serif;letter-spacing:.1em;cursor:pointer}.actabs button.on{background:#f3c84a;color:#1a1206;border-color:#f3c84a}
 .acgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(var(--u)*150),1fr));gap:calc(var(--u)*2.4)}.acc{display:flex;align-items:center;gap:calc(var(--u)*3);padding:calc(var(--u)*3);border-radius:calc(var(--u)*2.6);background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1)}.acc.acready{background:linear-gradient(100deg,rgba(243,200,74,.18),rgba(255,255,255,.04));border-color:var(--c);box-shadow:0 0 calc(var(--u)*5) color-mix(in srgb,var(--c) 35%,transparent)}.acc.acdone{opacity:.62}.acc.acex{border-color:#b58cff}
 .acm{flex:none;width:calc(var(--u)*13);height:calc(var(--u)*13)}.acm svg{width:100%;height:100%}.act{flex:1;min-width:0;display:flex;flex-direction:column;gap:calc(var(--u)*.9)}.acn{display:flex;align-items:baseline;gap:calc(var(--u)*2)}.acn b{font:800 calc(var(--u)*5.4) 'Barlow Condensed',sans-serif;letter-spacing:.04em;color:#fff}.acn i{font:800 calc(var(--u)*2.8) 'Barlow Condensed',sans-serif;font-style:normal;letter-spacing:.16em;color:var(--c)}.act>span{font:600 calc(var(--u)*3.8) 'Barlow',sans-serif;color:#b6c2b9;line-height:1.3}.acbar{height:calc(var(--u)*1.8);border-radius:99px;background:rgba(0,0,0,.4);overflow:hidden}.acbar u{display:block;height:100%;background:var(--c)}.act em{font:700 calc(var(--u)*3.2) 'Barlow',sans-serif;font-style:normal;color:#8fa093}.act em strong{color:#c9a7ff}
 .acr{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:calc(var(--u)*1.6)}.acr b{font:800 calc(var(--u)*5.4) 'Barlow Condensed',sans-serif;color:#f3dc9a}.acok{font:800 calc(var(--u)*3.4) 'Barlow Condensed',sans-serif;letter-spacing:.12em;color:#3ad07a}.acl{font:800 calc(var(--u)*3.4) 'Barlow Condensed',sans-serif;letter-spacing:.12em;color:#6c7a70}
@@ -19236,6 +19338,112 @@ SCR.ach = function () { const S = achState(), tab = SEL.achTab || 'ALL', done = 
     ${hdr('ACHIEVEMENTS')}<div class="acwrap"><div class="acsum"><div><b>${claimed}</b><i>CLAIMED</i></div><div><b>${done}</b><i>COMPLETE</i></div><div><b>${ACHV.length}</b><i>IN TOTAL</i></div><div class="acb"><u style="width:${Math.round(done / ACHV.length * 100)}%"></u></div>${cl.length ? `<button class="btn y" data-a="achClaimAll">CLAIM ALL (${cl.length}) · +${fmt(clGold)}</button>` : '<span class="u1 dimtxt">Nothing to claim right now</span>'}</div>
     <div class="actabs">${ACHV_CATS.map(c => `<button class="${tab === c ? 'on' : ''}" data-a="achTab" data-v="${c}">${c}${c === 'ALL' ? '' : (() => { const n = ACHV.filter(a => (c === 'EXCLUSIVE' ? !!a.item : a.cat === c) && achDone(a) && !S.claimed[a.id]).length; return n ? ' (' + n + ')' : ''; })()}</button>`).join('')}</div>
     <div class="acgrid">${list.map(card).join('') || '<div class="u1 dimtxt">Nothing here.</div>'}</div></div></div>`; };
+
+/* =====================================================================================================
+   v124: the exclusive achievement items get their own looks (they used to copy a shop item), plus a few
+   very expensive luxury pieces. Drawn with simple shapes; real names are plain text only, no logos.
+   ===================================================================================================== */
+const XG = { hi: '#fff4c2', mid: '#e3b53c', lo: '#9c7420', dk: '#5e430c' };
+const xTw = (sx, sy, rr, a) => { if (rr <= .2) return; DC.globalAlpha = a; DC.fillStyle = '#ffffff'; DC.beginPath(); DC.moveTo(sx, sy - rr); DC.lineTo(sx + rr * .22, sy - rr * .22); DC.lineTo(sx + rr, sy); DC.lineTo(sx + rr * .22, sy + rr * .22); DC.lineTo(sx, sy + rr); DC.lineTo(sx - rr * .22, sy + rr * .22); DC.lineTo(sx - rr, sy); DC.lineTo(sx - rr * .22, sy - rr * .22); DC.closePath(); DC.fill(); DC.globalAlpha = 1; }; /* a four-point twinkle */
+const xT = () => (typeof G !== 'undefined' && G.t) || 0;
+/* a gold laurel wreath round a point (screen px) */
+function xLaurel(cx, cy, R, col, col2) { for (const sd of [-1, 1]) for (let i = 0; i < 6; i++) { const a = Math.PI / 2 + sd * (.5 + i * .42), px = cx + Math.cos(a) * R, py = cy + Math.sin(a) * R * .95;
+  DC.save(); DC.translate(px, py); DC.rotate(a + sd * 1.2); DC.fillStyle = i % 2 ? col2 : col; DC.beginPath(); DC.ellipse(0, 0, R * .32, R * .13, 0, 0, 6.29); DC.fill(); DC.restore(); } }
+function xText(t, x, y, px, col, stroke) { if (px * PXR < 3) return; DC.save(); DC.font = `900 ${px}px "Barlow Condensed", sans-serif`; DC.textAlign = 'center'; DC.textBaseline = 'middle'; if (stroke) { DC.lineJoin = 'round'; DC.lineWidth = px * .16; DC.strokeStyle = stroke; DC.strokeText(t, x, y); } DC.fillStyle = col; DC.fillText(t, x, y); DC.restore(); }
+
+/* ---- tops ---- */
+function exclTop(lk, c, S, SP, k, bw, ln, shY) { const st = lk.xTop, P = (pts, col) => pPoly(SP(pts), col);
+  if (st === 'plus21') { /* ivory polo with a gold yoke over the shoulders, gold-tipped collar and placket, a big "+21" crest in a laurel */
+    P([[-8.2 * bw + ln * .9, 48.2], [-7.6 * bw + ln, shY - 1.4], [-3.4 + ln, shY + 2.2], [3.4 + ln, shY + 2.2], [7.6 * bw + ln, shY - 1.4], [8.2 * bw + ln * .9, 48.2], [7.4 * bw + ln * .9, 47.4], [3.2 + ln, shY - .6], [-3.2 + ln, shY - .6], [-7.4 * bw + ln * .9, 47.4]], XG.mid);
+    P([[-7.9 * bw + ln * .9, 47.8], [-3.3 + ln, shY - .2], [3.3 + ln, shY - .2], [7.9 * bw + ln * .9, 47.8], [7.6 * bw + ln * .9, 47.5], [3.2 + ln, shY - .55], [-3.2 + ln, shY - .55], [-7.6 * bw + ln * .9, 47.5]], XG.lo); /* the yoke's lower edge */
+    for (const sd of [-1, 1]) { P([[sd * 3.4 + ln, shY + 2.4], [sd * .1 + ln, shY - .6], [sd * .6 + ln, shY + 3.6]], shadeHex(c.S, 1.04)); P([[sd * 3.4 + ln, shY + 2.4], [sd * 2.9 + ln, shY + 2.0], [sd * .35 + ln, shY - .1], [sd * .1 + ln, shY - .6]], XG.mid); } /* collar with gold tipping */
+    P([[-.5 + ln, shY - .4], [.5 + ln, shY - .4], [.5 + ln, shY - 4.8], [-.5 + ln, shY - 4.8]], XG.mid); for (const yy of [shY - 1.6, shY - 3.6]) pDisc(...S([ln, yy]), Math.max(.3 / PXR, .32 * k), XG.hi);
+    const a = S([4.4 * bw + ln * .7, 44.6]); xLaurel(a[0], a[1], 2.1 * k, XG.mid, XG.lo); xText('+21', a[0], a[1] + .1 * k, 2.2 * k, XG.mid, XG.dk);
+    for (const sd of [-1, 1]) P([[sd * 6.1 * bw + ln * .3, 34.2], [sd * 6.5 * bw + ln * .3, 34.2], [sd * 7.5 * bw + ln * .6, 42], [sd * 7.1 * bw + ln * .6, 42]], XG.mid); /* gold side piping */
+    const t = xT(); xTw(a[0] - 1.2 * k, a[1] - 1.4 * k, .9 * k * Math.max(0, Math.sin(t * 2.2)), .9); return; }
+  if (st === 'centurion') { /* black quarter-zip: gold zip and collar edge, a laurel round a roman L (50), gold bands on the hem */
+    P([[-.2 + ln, shY - 5.3], [.2 + ln, shY - 5.3], [.2 + ln * .7, 37], [-.2 + ln * .7, 37]], XG.mid); P([[-.34 + ln, shY - 5.4], [.34 + ln, shY - 5.4], [.3 + ln, shY - 6.6], [-.3 + ln, shY - 6.6]], XG.hi); /* gold zip and pull */
+    for (const sd of [-1, 1]) P([[sd * 4.4 + ln, shY + 3.0], [sd * 5.3 + ln, shY + .4], [sd * 4.95 + ln, shY + .3], [sd * 4.1 + ln, shY + 2.7]], XG.mid); /* gold collar edge */
+    P([[-6.3 * bw + ln * .3, 35.2], [6.3 * bw + ln * .3, 35.2], [6.35 * bw + ln * .3, 35.8], [-6.35 * bw + ln * .3, 35.8]], XG.mid); /* gold band in the hem */
+    for (const sd of [-1, 1]) P([[sd * 6.4 * bw + ln * .3, 36.4], [sd * 6.9 * bw + ln * .3, 36.4], [sd * 8.3 * bw + ln * .9, 48], [sd * 7.8 * bw + ln * .9, 48]], shadeHex(XG.mid, .85)); /* side panels */
+    const a = S([4.3 * bw + ln * .7, 46.0]); xLaurel(a[0], a[1], 1.9 * k, XG.mid, XG.lo); xText('L', a[0], a[1] + .1 * k, 2.4 * k, XG.hi, XG.dk);
+    const t = xT(); xTw(S([ln, shY - 6])[0], S([ln, shY - 6])[1], .8 * k * Math.max(0, Math.sin(t * 1.7 + 1)), .85); return; }
+  if (st === 'sable') { /* luxury: the Sable overcoat, a long camel coat with a fur collar */
+    for (const sd of [-1, 1]) P([[sd * 1 + ln, shY - 1], [sd * 5 + ln, shY + 1.5], [sd * 6.8 * bw + ln, shY - 2.5], [sd * 4 + ln, 44], [sd * .6 + ln, 40]], shadeHex(c.S, .8));
+    for (const sd of [-1, 1]) for (let i = 0; i < 7; i++) pDisc(...S([sd * (1.2 + i * .75) + ln, shY + 1.2 - i * .55 + (i % 2) * .3]), Math.max(.4 / PXR, .85 * k), i % 2 ? '#3a2a1e' : '#4a3626'); /* fur collar */
+    for (const yy of [44, 40.5, 37]) pDisc(...S([1.6 + ln * .5, yy]), Math.max(.35 / PXR, .45 * k), '#2a1a0e'); return; }
+  if (st === 'gilded') { /* luxury: the gilded smoking jacket: velvet with a small gold brocade and gold piping round the lapels */
+    DC.globalAlpha = .7; for (let row = 0; row < 6; row++) for (let col = -3; col <= 3; col++) { const u = col * 2.4 + (row % 2) * 1.2, v = 36.4 + row * 2.6; if (Math.abs(u) < 2.4 && v > 39) continue; const a = S([u * bw + ln * .6, v]), q = .45 * k; DC.fillStyle = row % 2 ? XG.mid : XG.lo; DC.beginPath(); DC.moveTo(a[0], a[1] - q); DC.lineTo(a[0] + q * .7, a[1]); DC.lineTo(a[0], a[1] + q); DC.lineTo(a[0] - q * .7, a[1]); DC.closePath(); DC.fill(); } DC.globalAlpha = 1;
+    const w = Math.max(.4 / PXR, .32 * k); for (const sd of [-1, 1]) { const L = [[sd * 3.8 + ln, shY + 1.8], [sd * 1.2 + ln, 40], [sd * .2 + ln, 39], [sd * 2.6 + ln, shY - .5], [sd * 5.2 + ln, shY - 1.2], [sd * 5.6 + ln, shY + 1.5]]; for (let i = 0; i < L.length - 1; i++) { if (i === 2) continue; const A = S(L[i]), B = S(L[i + 1]); pLine(A[0], A[1], B[0], B[1], w, XG.mid); } }
+    pDisc(...S([ln, shY + .65]), Math.max(.4 / PXR, .5 * k), XG.mid); return; }
+}
+/* ---- Midas trousers: a few twinkles running down the gold, and a gold buckle ---- */
+function exclLegFx(S, L, R, k, c) { if (k * PXR < 1.6) return; const t = xT();
+  [[L, .35], [L, 1.4], [R, .8], [R, 1.65]].forEach(([[h, kn, ft], u], i) => { const p = u <= 1 ? lerpP(h, kn, u) : lerpP(kn, ft, u - 1), a = S([p[0] + (i % 2 ? 1 : -1), p[1]]), ph = (t * .9 + i * .27) % 1; xTw(a[0], a[1], 1.1 * k * Math.sin(ph * Math.PI), .9); }); }
+function exclBuckle(S, k, ln) { const a = S([-1.3 + ln * .3, 37.6]), b = S([1.3 + ln * .3, 35.4]); DC.fillStyle = XG.lo; DC.fillRect(a[0], a[1], b[0] - a[0], b[1] - a[1]); DC.fillStyle = XG.hi; DC.fillRect(a[0] + .25 * k, a[1] + .25 * k, b[0] - a[0] - .5 * k, b[1] - a[1] - .5 * k); DC.fillStyle = XG.mid; DC.fillRect(a[0] + .6 * k, a[1] + .6 * k, b[0] - a[0] - 1.2 * k, b[1] - a[1] - 1.2 * k); }
+/* ---- caps: a front badge instead of the crown ---- */
+function exclCapBadge(kind, x, y, r, k) { const t = xT();
+  if (kind === 'chip') { /* a casino chip: gold rim, red body, white edge spots, a gold diamond in the middle */
+    const R = r * .34; pDisc(x, y, R, XG.mid); pDisc(x, y, R * .86, '#b3122a');
+    for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283 + .2; pDisc(x + Math.cos(a) * R * .7, y + Math.sin(a) * R * .7, R * .15, '#f4f1e8'); }
+    pDisc(x, y, R * .5, '#0b0b0e'); DC.fillStyle = XG.mid; DC.beginPath(); DC.moveTo(x, y - R * .36); DC.lineTo(x + R * .24, y); DC.lineTo(x, y + R * .36); DC.lineTo(x - R * .24, y); DC.closePath(); DC.fill();
+    xTw(x - R * .5, y - R * .6, R * .55 * Math.max(0, Math.sin(t * 2.1)), .95); return; }
+  if (kind === 'ace') { /* a white ball on the lip of the cup with a gold flag and a "1" */
+    const R = r * .3; pDisc(x, y, R, XG.mid); pDisc(x, y, R * .84, '#fbfaf5');
+    pLine(x - R * .1, y + R * .55, x - R * .1, y - R * .62, Math.max(.4 / PXR, R * .09), '#2a2a2e');
+    DC.fillStyle = '#7a0f1f'; DC.beginPath(); DC.moveTo(x - R * .05, y - R * .62); DC.lineTo(x + R * .55, y - R * .4); DC.lineTo(x - R * .05, y - R * .16); DC.closePath(); DC.fill();
+    pDisc(x + R * .26, y + R * .4, R * .2, '#ffffff'); pDisc(x + R * .2, y + R * .36, R * .06, '#d8d8d2');
+    xText('1', x + R * .2, y - R * .39, R * .4, '#ffffff'); xTw(x + R * .6, y - R * .7, R * .5 * Math.max(0, Math.sin(t * 2.4 + 2)), .9); return; }
+  if (kind === 'onyx') { /* luxury: an onyx crest set in platinum */
+    const R = r * .3; pDisc(x, y, R, '#d9dde2'); pDisc(x, y, R * .8, '#0b0b0e'); for (let i = 0; i < 6; i++) { const a = i / 6 * 6.283; pDisc(x + Math.cos(a) * R * .9, y + Math.sin(a) * R * .9, R * .1, '#ffffff'); } xTw(x, y, R * .6 * Math.max(0, Math.sin(t * 2)), .9); }
+}
+/* ---- The Collector's Chain: a platinum rope chain with a big trophy medallion ---- */
+function exclChain(S, ln, shY, k) { const c0 = S([ln - 3.1, shY + 2.6]), c1 = S([ln + 3.1, shY + 2.6]), cm = S([ln, shY - 7]), sh0 = SH3; SH3 = 0;
+  const bz = u => [(1 - u) * (1 - u) * c0[0] + 2 * (1 - u) * u * cm[0] + u * u * c1[0], (1 - u) * (1 - u) * c0[1] + 2 * (1 - u) * u * (cm[1] + 1.4 * k) + u * u * c1[1]];
+  for (let i = 0; i <= 30; i++) { const [px, py] = bz(i / 30); DC.fillStyle = i % 2 ? '#9aa3ad' : '#eef2f6'; DC.beginPath(); DC.ellipse(px, py, .5 * k, .34 * k, i % 2 ? .7 : -.7, 0, 6.29); DC.fill(); }
+  const [mx, my0] = bz(.5), R = 2.3 * k, my = my0 + R * 1.05, t = xT();
+  DC.strokeStyle = '#c9ccd4'; DC.lineWidth = .3 * k; DC.beginPath(); DC.ellipse(mx, my0 + .5 * k, .3 * k, .55 * k, 0, 0, 6.29); DC.stroke();
+  let g = DC.createRadialGradient(mx - R * .3, my - R * .3, R * .1, mx, my, R); g.addColorStop(0, '#ffffff'); g.addColorStop(.6, '#cfd5dc'); g.addColorStop(1, '#7d8792'); DC.fillStyle = g; DC.beginPath(); DC.arc(mx, my, R, 0, 6.29); DC.fill();
+  g = DC.createLinearGradient(0, my - R, 0, my + R); g.addColorStop(0, XG.hi); g.addColorStop(.5, XG.mid); g.addColorStop(1, XG.lo); DC.fillStyle = g; DC.beginPath(); DC.arc(mx, my, R * .74, 0, 6.29); DC.fill();
+  DC.fillStyle = '#1b2a44'; DC.beginPath(); DC.arc(mx, my, R * .56, 0, 6.29); DC.fill();
+  DC.fillStyle = XG.hi; DC.beginPath(); /* a little trophy cup */ DC.moveTo(mx - R * .3, my - R * .3); DC.lineTo(mx + R * .3, my - R * .3); DC.lineTo(mx + R * .18, my + R * .02); DC.lineTo(mx + R * .06, my + R * .08); DC.lineTo(mx + R * .06, my + R * .22); DC.lineTo(mx + R * .2, my + R * .3); DC.lineTo(mx - R * .2, my + R * .3); DC.lineTo(mx - R * .06, my + R * .22); DC.lineTo(mx - R * .06, my + R * .08); DC.lineTo(mx - R * .18, my + R * .02); DC.closePath(); DC.fill();
+  for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283; DC.globalAlpha = .55 + .45 * Math.abs(Math.sin(t * 3 + i)); pDisc(mx + Math.cos(a) * R * .87, my + Math.sin(a) * R * .87, .17 * k, '#ffffff'); } DC.globalAlpha = 1;
+  xTw(mx + R * .5, my - R * .6, R * .45 * Math.max(0, Math.sin(t * 1.8)), .95); SH3 = sh0; }
+/* ---- The Diamond Shades: white-gold frames set with stones, icy lenses ---- */
+function exclShades(x, ey, r, k) { const t = xT();
+  for (const sd of [-1, 1]) { const cx = x + sd * r * .4;
+    pPoly([[cx - r * .4, ey - r * .26], [cx + r * .4, ey - r * .26], [cx + r * .36, ey + r * .14], [cx + r * .2, ey + r * .26], [cx - r * .2, ey + r * .26], [cx - r * .36, ey + r * .14]], '#eef3f8');
+    pPoly([[cx - r * .32, ey - r * .18], [cx + r * .32, ey - r * .18], [cx + r * .29, ey + r * .1], [cx + r * .16, ey + r * .19], [cx - r * .16, ey + r * .19], [cx - r * .29, ey + r * .1]], '#3a6fa8');
+    pPoly([[cx - r * .29, ey + r * .0], [cx + r * .29, ey + r * .0], [cx + r * .27, ey + r * .1], [cx + r * .15, ey + r * .17], [cx - r * .15, ey + r * .17], [cx - r * .27, ey + r * .1]], '#8ad0f5');
+    DC.globalAlpha = .55; pPoly([[cx - r * .26, ey - r * .15], [cx - r * .1, ey - r * .15], [cx - r * .22, ey + r * .05], [cx - r * .28, ey + r * .05]], '#ffffff'); DC.globalAlpha = 1;
+    for (let i = 0; i < 5; i++) { DC.globalAlpha = .6 + .4 * Math.abs(Math.sin(t * 3.2 + i * 1.3 + sd)); pDisc(cx - r * .32 + i * r * .16, ey - r * .26, Math.max(.35 / PXR, r * .045), '#ffffff'); } DC.globalAlpha = 1;
+    pLine(x + sd * r * .8, ey - r * .12, x + sd * r * .98, ey - r * .02, Math.max(.5 / PXR, r * .05), '#d6dde5'); }
+  pRect(x - r * .1, ey - r * .21, r * .2, Math.max(1 / PXR, r * .09), '#eef3f8');
+  xTw(x - r * .62, ey - r * .3, r * .3 * Math.max(0, Math.sin(t * 2.6)), .95); xTw(x + r * .55, ey + r * .15, r * .22 * Math.max(0, Math.sin(t * 2.1 + 2)), .9); }
+
+const XCOL_NAME = { '#fbfaf5': 'Ivory', '#0a0a0e': 'Jet', '#121216': 'Jet', '#7a0f1f': 'Claret', '#d9ad34': 'Gold', '#d9dde2': 'Platinum', '#e8b4a0': 'Rose gold', '#b88a58': 'Camel', '#3a2a1e': 'Sable', '#1a1840': 'Midnight velvet', '#3a0a12': 'Oxblood velvet', '#0d2a1a': 'Emerald velvet', '#a8865e': 'Natural vicuña', '#e6dcc6': 'Cream', '#2a3a1e': 'Bottle green', '#3a1e12': 'Cognac', '#0d0d0f': 'Black', '#101a33': 'Navy', '#2b2f33': 'Charcoal', '#18191c': 'Black', '#1b2a44': 'Navy', '#13233f': 'Crown navy', '#6e1f2b': 'Burgundy', '#fbfbf8': 'White' };
+/* ---- the item definitions ---- */
+(function () { const set = (id, o) => { const d = clothDef(id); if (!d) return; if (o.look) d.look = Object.assign({}, d.look, o.look); if (o.c) d.c = Object.assign({}, d.c, o.c); if (o.sub) d.sub = o.sub; };
+  set('ach_plus21', { look: { stripe: null, crown: false, xTop: 'plus21' }, c: { S: '#fbfaf5' }, sub: 'Only for a plus 21 handicap. Gold yoke and a +21 crest. +15% coins' });
+  set('ach_centurion', { look: { stripe: null, crown: false, xTop: 'centurion' }, c: { S: '#0a0a0e' }, sub: 'Only for 50 event wins. Gold zip and the laurel L (Roman 50). +12% coins' });
+  set('ach_ace', { look: { capCrown: false, capBadge: 'ace', capEdge: '#d4af37', capPipe: '#f4f1e8' }, c: { h: '#7a0f1f' }, sub: 'Only for 10 holes in one. The flag-and-ball crest. +5% coins' });
+  set('ach_highroller', { look: { capCrown: false, capBadge: 'chip', capEdge: '#d4af37', capPipe: '#d4af37', capPeak: '#0a0a0e' }, c: { h: '#121216' }, sub: 'Only for a 100 trillion casino win. The gold casino chip. +8% coins' });
+  set('ach_midas', { look: { pstyle: 'midas' }, c: { p: '#d9ad34' }, sub: 'Only for a 100 trillion net worth. Liquid gold. +8% coins' });
+  set('ach_diamond', { look: { shades: 'diamond' }, sub: 'Only for shooting 59. Set with stones. +8% coins' });
+  set('ach_founder', { look: { chainStyle: 'collector' }, sub: 'Only for finishing every achievement. Platinum, with a trophy medallion. +10% coins' });
+  /* exclusive pieces come in their own colour and two darker or lighter ones, not the whole shop range */
+  Object.assign(CLOTH_COL_PICK, { ach_plus21: ['#fbfaf5', '#18191c', '#1b2a44'], ach_centurion: ['#0a0a0e', '#13233f', '#6e1f2b'], ach_ace: ['#7a0f1f', '#18191c', '#fbfbf8'], ach_highroller: ['#121216', '#13233f', '#6e1f2b'], ach_midas: ['#d9ad34', '#d9dde2', '#e8b4a0'] });
+  /* ---- luxury pieces: very expensive, a little bonus each ---- */
+  CLOTHES.push(
+    { id: 'lux_sable', slot: 'top', name: 'Sable-collar cashmere overcoat', price: 1000000000, sub: 'Camel cashmere with a sable collar. +6% coins', fx: { coin: 1.06 }, look: { qzip: false, brand: null, stripe: null, sleeve: 'long', suit: true, shirt: '#f4f1e8', tie: '#3a2a1e', xTop: 'sable' }, c: { S: '#b88a58' }, lux: 1 },
+    { id: 'lux_smoking', slot: 'top', name: 'Gilded velvet smoking jacket', price: 10000000000, sub: 'Midnight velvet, gold brocade, satin lapels. +7% coins', fx: { coin: 1.07 }, look: { qzip: false, brand: null, stripe: null, sleeve: 'long', suit: true, bow: true, shirt: '#fbfbf8', tie: '#0d0d0f', xTop: 'gilded' }, c: { S: '#1a1840' }, lux: 1 },
+    { id: 'lux_vicuna', slot: 'top', name: 'Vicuña quarter-zip', price: 50000000, sub: 'The rarest wool there is. +5% coins', fx: { coin: 1.05 }, look: { qzip: true, brand: null, stripe: null, sleeve: 'long', suit: false, logo: null, crown: true }, c: { S: '#a8865e' }, lux: 1 },
+    { id: 'lux_croc', slot: 'shoes', name: 'Crocodile leather loafers', price: 75000000, sub: 'Hand-stitched, gold bits. +3% coins', fx: { coin: 1.03 }, look: { shoeStyle: 'loafer', shoeAcc: '#e3b53c' }, c: { k: '#2a3a1e' }, lux: 1 },
+    { id: 'lux_goldtrs', slot: 'pants', name: 'Gold-thread tailored trousers', price: 400000000, sub: 'Navy, with real gold thread in the pinstripe. +4% coins', fx: { coin: 1.04 }, look: { shorts: false, skirt: false, pstyle: 'pin', pat: '#b8923a' }, c: { p: '#101a33' }, lux: 1 },
+    { id: 'lux_onyxcap', slot: 'hat', name: 'Onyx and platinum cap', price: 150000000, sub: 'Black cashmere, a platinum crest set with stones. +3% coins', fx: { coin: 1.03 }, look: { hat: 'cap', capBrand: null, capBadge: 'onyx', capEdge: '#d9dde2', capPipe: '#d9dde2' }, c: { h: '#0b0b0e' }, lux: 1 },
+    { id: 'lux_dshades', slot: 'shades', name: 'Diamond-set aviators', price: 2500000000, sub: 'White-gold frames set with stones. +4% coins', fx: { coin: 1.04 }, look: { shades: 'diamond', shadesUp: false }, lux: 1 });
+  Object.assign(CLOTH_COL_PICK, { lux_sable: ['#b88a58', '#3a2a1e', '#2b2f33'], lux_smoking: ['#1a1840', '#3a0a12', '#0d2a1a'], lux_vicuna: ['#a8865e', '#e6dcc6', '#2b2f33'], lux_croc: ['#2a3a1e', '#3a1e12', '#0d0d0f'], lux_goldtrs: ['#101a33', '#0d0d0f'], lux_onyxcap: [] });
+})();
 
 /* =====================================================================================
    v97: COURT AND LAWYERS, AND META GLASSES.
@@ -19701,6 +19909,168 @@ for (const c of COURSES) { if (c.invite && c.id !== 'augusta') continue; const [
 
 const watchPrize = E => Math.round((E.winPrize + Math.max(0, save.coins || 0) * (E.bankShare || 0)) / 1e5) * 1e5; /* v103: the watch events' cheques grow with your bank (base + a share of it), so they still matter when you are rich */
 
+/* =====================================================================================
+   v125: TAIHEIYO CLUB, GOTEMBA. A course you can only play on a trip to Oma (it uses one of the trip's days):
+   Mount Fuji over the course, cherry trees in bloom, a clubhouse built the traditional Japanese way with Japanese
+   food, Japanese signs, and people who mostly speak Japanese. Two of the four in the lounge are local golfers
+   who speak some English; the rest are in kimono and hakama and answer in Japanese.
+   ===================================================================================== */
+const TC_ID = 'taiheiyo';
+const tcCourse = () => courseById(TC_ID);
+const tcOnTrip = () => !!(typeof tunaS === 'function' && tunaS().trip);
+
+/* ---------- the clubhouse room ---------- */
+CH_STYLE[TC_ID] = Object.assign({}, CH_STYLE.augusta || CH_STYLE.ngahinapouri, {
+  name: 'Taiheiyo Club 太平洋クラブ', bar: 'Lounge ラウンジ',
+  ext: { kind: 'japan', w: 40, h: 6, wall: '#f1ece0', trim: '#3a2a22', roof: '#3b4048', door: '#3a2a22' },
+  in: { lux: 1, wall: '#efe7d4', wall2: '#e2d5b8', wood: '#6e4428', woodD: '#3f2616', floor: 'boards', floorC: '#9a7148', ceil: '#d9c9a6', ceilK: 'beams', lamp: 'pendant', accent: '#7a2a22', fire: 'none', extras: [],
+    decor: { feat: 'tokonoma', ceil: 'lanterns', frieze: '#3f2616', photo: 'taiheiyo', plants: 'bonsai' },
+    view: { sky: ['#7fb2e2', '#eef3f8'], hill: '#4d7a50', fair: '#64b84f', tree: '#e8b2c4', peaks: false } },
+  menu: [['Draught beer, ice cold (生ビール)', 1400, 'beer'], ['Junmai daiginjo sake, chilled (日本酒)', 3200, 'spirit'], ['Matcha and wagashi (抹茶と和菓子)', 1600, 'coffee'],
+    ['Tempura soba (天ぷらそば)', 4200, 'food'], ['Unagi-don, grilled eel on rice (うな重)', 6800, 'food'], ['Nigiri from Suruga Bay (寿司)', 7800, 'food'], ['Ramune soda (ラムネ)', 600, 'soft']]
+});
+
+/* the room's details: a tokonoma alcove with a hanging scroll and a cherry-branch ikebana, shoji screens along the
+   wall, paper lanterns, a noren over the bar, a wooden name board, bonsai */
+function tcDecor(x, c, vg, I) { const t = c.t || 0;
+  /* shoji: white paper in a dark timber lattice, warm light behind */
+  const shoji = (sx, sw, sy, sh) => { x.fillStyle = vg(sy, sy + sh, '#fbf6e8', '#efe4c8'); x.fillRect(sx, sy, sw, sh); x.strokeStyle = '#4a2e1c'; x.lineWidth = 1.2; x.strokeRect(sx, sy, sw, sh);
+    x.lineWidth = .7; x.beginPath(); for (let xx = sx + sw / 4; xx < sx + sw - 1; xx += sw / 4) { x.moveTo(xx, sy); x.lineTo(xx, sy + sh); } for (let yy = sy + sh / 6; yy < sy + sh - 1; yy += sh / 6) { x.moveTo(sx, yy); x.lineTo(sx + sw, yy); } x.stroke(); };
+  for (let sx = 318; sx < 1100; sx += 48) shoji(sx, 44, 58, 88);
+  x.fillStyle = I.woodD; x.fillRect(0, 46, 1100, 8); x.fillStyle = 'rgba(255,255,255,.08)'; x.fillRect(0, 46, 1100, 2); /* the nageshi beam */
+  for (let px = 314; px < 1100; px += 48) { x.fillStyle = I.woodD; x.fillRect(px, 54, 4, 98); } /* posts */
+  /* the tokonoma: a raised alcove with a scroll and an ikebana */
+  const fx = 22, fw = 84; x.fillStyle = '#e9dfc8'; x.fillRect(fx, 58, fw, 150); x.fillStyle = 'rgba(0,0,0,.08)'; x.fillRect(fx, 58, fw, 6);
+  x.fillStyle = '#5a3a22'; x.fillRect(fx - 4, 54, 5, 160); x.fillStyle = '#7a5434'; x.fillRect(fx + fw - 1, 54, 6, 160); /* the toko-bashira, a natural post */
+  x.fillStyle = '#4a2e1c'; x.fillRect(fx - 4, 196, fw + 9, 6); x.fillStyle = '#b8a26a'; x.fillRect(fx, 202, fw, 10); x.fillStyle = '#2a2a2a'; x.fillRect(fx, 202, fw, 1.5); /* raised floor */
+  x.fillStyle = '#c9b48a'; x.fillRect(fx + 30, 66, 24, 2); x.fillStyle = '#f6f0e2'; x.fillRect(fx + 31, 68, 22, 100); x.fillStyle = '#8a7a5a'; x.fillRect(fx + 31, 68, 22, 5); x.fillRect(fx + 31, 163, 22, 5); x.fillStyle = '#5a3a22'; x.fillRect(fx + 29, 168, 26, 3);
+  x.fillStyle = '#1a1a1a'; x.font = '700 12px "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif'; x.textAlign = 'center'; ['一', '期', '一', '会'].forEach((ch, i) => x.fillText(ch, fx + 42, 88 + i * 19)); /* ichi-go ichi-e: one time, one meeting */
+  x.fillStyle = '#c8102e'; x.fillRect(fx + 44, 152, 4, 4); x.textAlign = 'left';
+  x.fillStyle = '#2a2a2a'; x.beginPath(); x.ellipse(fx + 66, 194, 7, 3, 0, 0, 6.29); x.fill(); x.fillRect(fx + 61, 180, 10, 14); /* the vase */
+  x.strokeStyle = '#4a2e1c'; x.lineWidth = 1.2; x.beginPath(); x.moveTo(fx + 66, 182); x.quadraticCurveTo(fx + 60, 160, fx + 48, 146); x.moveTo(fx + 66, 182); x.quadraticCurveTo(fx + 72, 166, fx + 78, 158); x.stroke();
+  for (let i = 0; i < 16; i++) { const u = i / 15, bx = i < 9 ? fx + 66 - (18 * u * 1.6) : fx + 66 + 12 * (u - .5) * 2, by = i < 9 ? 182 - 36 * u * 1.6 : 182 - 24 * (u - .5) * 2; x.fillStyle = i % 3 ? '#f6c2d2' : '#fde8ef'; x.beginPath(); x.arc(bx + Math.sin(i * 3.1) * 2, by + Math.cos(i * 2.3) * 2, 2.1, 0, 6.29); x.fill(); }
+  /* the name board over the window */
+  x.fillStyle = '#5a3a22'; x.fillRect(168, 26, 104, 22); x.fillStyle = '#7a5434'; x.fillRect(170, 28, 100, 18); x.fillStyle = '#f4e6c4'; x.font = '700 12px "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif'; x.textAlign = 'center'; x.fillText('太平洋クラブ', 220, 41); x.textAlign = 'left';
+  /* a noren over the bar: indigo, split into panels, the club's name in white */
+  x.fillStyle = '#5a3a22'; x.fillRect(588, 55, 124, 3);
+  for (let i = 0; i < 4; i++) { const sw = Math.sin(t * 1.3 + i) * .8; x.fillStyle = '#1f2f55'; x.beginPath(); x.moveTo(590 + i * 30, 58); x.lineTo(618 + i * 30, 58); x.lineTo(618 + i * 30 + sw, 92); x.lineTo(590 + i * 30 + sw, 92); x.closePath(); x.fill(); }
+  x.fillStyle = '#f4f1ea'; x.font = '700 11px "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif'; x.textAlign = 'center'; ['御', '殿', '場', '庵'].forEach((ch, i) => x.fillText(ch, 604 + i * 30, 80)); x.textAlign = 'left';
+  /* a menu board in Japanese, with the English underneath */
+  x.fillStyle = '#3a2a1e'; x.fillRect(322, 64, 44, 74); x.fillStyle = '#efe4c8'; x.fillRect(324, 66, 40, 70); x.fillStyle = '#1a1a1a'; x.font = '700 6.5px "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif'; x.textAlign = 'center';
+  [['お品書き', 74], ['天ぷらそば', 86], ['うな重', 96], ['寿司', 106], ['抹茶', 116], ['日本酒', 126]].forEach(([s2, yy]) => x.fillText(s2, 344, yy)); x.textAlign = 'left';
+  /* paper lanterns */
+  for (const lx of [340, 520, 960]) { const sw = Math.sin(t * 1.1 + lx) * 1.2; x.strokeStyle = '#2a2a2a'; x.lineWidth = .8; x.beginPath(); x.moveTo(lx, 0); x.lineTo(lx + sw, 16); x.stroke();
+    const g = x.createRadialGradient(lx + sw, 28, 2, lx + sw, 28, 40); g.addColorStop(0, 'rgba(255,230,180,.35)'); g.addColorStop(1, 'rgba(255,230,180,0)'); x.fillStyle = g; x.fillRect(lx - 40, -12, 80, 80);
+    x.fillStyle = '#2a2a2a'; x.fillRect(lx + sw - 5, 15, 10, 3); x.fillRect(lx + sw - 5, 40, 10, 3); x.fillStyle = vg(18, 40, '#fff4dc', '#f2d6a0'); x.beginPath(); x.ellipse(lx + sw, 29, 9, 11.5, 0, 0, 6.29); x.fill();
+    x.strokeStyle = 'rgba(120,80,40,.35)'; x.lineWidth = .5; x.beginPath(); for (let k = 21; k < 39; k += 3) { const w2 = 9 * Math.sqrt(Math.max(0, 1 - ((k - 29) / 11.5) ** 2)); x.moveTo(lx + sw - w2, k); x.lineTo(lx + sw + w2, k); } x.stroke();
+    x.fillStyle = '#b3121e'; x.font = '700 9px "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif'; x.textAlign = 'center'; x.fillText('和', lx + sw, 33); x.textAlign = 'left'; }
+  /* bonsai pines in low glazed pots */
+  for (const px of [372, 1060]) { x.fillStyle = '#3a4a5a'; x.fillRect(px - 13, 200, 26, 7); x.fillStyle = '#2a3644'; x.fillRect(px - 10, 207, 20, 4);
+    x.strokeStyle = '#4a3020'; x.lineWidth = 2.4; x.beginPath(); x.moveTo(px - 2, 200); x.quadraticCurveTo(px + 8, 190, px - 4, 182); x.quadraticCurveTo(px - 12, 176, px + 2, 170); x.stroke();
+    for (const [ox, oy, r] of [[-10, 182, 7], [8, 176, 6], [0, 166, 6], [-4, 172, 4]]) { x.fillStyle = '#2f5a2f'; x.beginPath(); x.ellipse(px + ox, oy, r * 1.4, r * .6, 0, 0, 6.29); x.fill(); x.fillStyle = '#467a3e'; x.beginPath(); x.ellipse(px + ox - 1, oy - 1.4, r * 1.1, r * .35, 0, 0, 6.29); x.fill(); } }
+}
+{ const _cd = chDecor; chDecor = function (x, c, vg, I) { if (I.decor && I.decor.feat === 'tokonoma') return tcDecor(x, c, vg, I); return _cd.apply(this, arguments); }; }
+
+/* ---------- the building from outside: a traditional Japanese clubhouse ---------- */
+{ const _cs = clubSprite; clubSprite = function (cid) { if (cid !== TC_ID) return _cs.apply(this, arguments); if (clubExtCache[cid]) return clubExtCache[cid];
+  const st = chStyle(cid).ext, S = 10, W = st.w, H = st.h, roofH = 6;
+  const pad = 9, cw = Math.ceil((W + pad * 2) * S), chh = Math.ceil((H + roofH + 9) * S), cv = mkCanvas(cw, chh), x = cv.getContext('2d');
+  const gy = chh - 2, X0 = pad * S, X1 = X0 + W * S, top = gy - H * S, R = mulberry32(hashStr(cid + 'club'));
+  const vg = (y0, y1, a, b) => { const g = x.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, a); g.addColorStop(1, b); return g; };
+  x.fillStyle = 'rgba(0,0,0,.22)'; x.beginPath(); x.ellipse((X0 + X1) / 2, gy, W * S * .58, 9, 0, 0, 6.29); x.fill();
+  /* stone base, white plaster walls framed in dark timber, shoji windows lit warm */
+  x.fillStyle = '#8f8a80'; x.fillRect(X0 - 4, gy - 10, W * S + 8, 10); x.fillStyle = 'rgba(0,0,0,.15)'; for (let xx = X0; xx < X1; xx += 16) x.fillRect(xx, gy - 10, 1, 10);
+  x.fillStyle = vg(top, gy, st.wall, shadeHex(st.wall, .9)); x.fillRect(X0, top, W * S, H * S - 10);
+  x.fillStyle = st.trim; for (let xx = X0; xx <= X1 + 1; xx += W * S / 10) x.fillRect(xx - 2, top, 4, H * S - 10); x.fillRect(X0, top + 10, W * S, 3);
+  for (let i = 0; i < 10; i++) { const wx = X0 + i * W * S / 10 + 6, ww = W * S / 10 - 12; if (i === 4 || i === 5) continue; x.fillStyle = vg(top + 18, gy - 14, '#fff3d6', '#f0d9a4'); x.fillRect(wx, top + 18, ww, H * S - 34);
+    x.strokeStyle = '#4a2e1c'; x.lineWidth = .8; x.beginPath(); for (let k = 1; k < 4; k++) { x.moveTo(wx + ww * k / 4, top + 18); x.lineTo(wx + ww * k / 4, gy - 16); } for (let k = 1; k < 5; k++) { x.moveTo(wx, top + 18 + (H * S - 34) * k / 5); x.lineTo(wx + ww, top + 18 + (H * S - 34) * k / 5); } x.stroke(); }
+  /* the entrance: a deep porch with an indigo noren */
+  const ex = X0 + W * S * .4, ew = W * S * .2; x.fillStyle = '#2a1c14'; x.fillRect(ex, top + 14, ew, H * S - 24); x.fillStyle = '#1f2f55'; for (let k = 0; k < 3; k++) x.fillRect(ex + 4 + k * (ew - 8) / 3, top + 16, (ew - 8) / 3 - 2, 18);
+  x.fillStyle = '#f4f1ea'; x.font = '700 10px "Noto Sans JP", "Hiragino Sans", sans-serif'; x.textAlign = 'center'; x.fillText('太平洋', ex + ew / 2, top + 29); x.textAlign = 'left';
+  /* the roof: an irimoya roof of dark grey tiles, broad eaves curving up at the corners, a smaller gable on top */
+  const ov = 26, ry = top + 2;
+  const roof = (y0, y1, l0, r0, l1, r1, lift, col) => { x.fillStyle = col; x.beginPath(); x.moveTo(l0, y0 - lift); x.quadraticCurveTo((l0 + l1) / 2, y0 - 2, l1, y1); x.lineTo(r1, y1); x.quadraticCurveTo((r0 + r1) / 2, y0 - 2, r0, y0 - lift); x.quadraticCurveTo((l0 + r0) / 2, y0 + 6, l0, y0 - lift); x.closePath(); x.fill(); };
+  roof(ry, ry - 34, X0 - ov, X1 + ov, X0 + 30, X1 - 30, 8, st.roof);
+  x.strokeStyle = 'rgba(255,255,255,.12)'; x.lineWidth = .8; x.beginPath(); for (let xx = X0 + 10; xx < X1; xx += 5) { x.moveTo(xx, ry - 2); x.lineTo(xx + (xx - (X0 + X1) / 2) * -.06, ry - 33); } x.stroke(); /* tile rows */
+  x.fillStyle = '#2a2e34'; x.fillRect(X0 - ov + 6, ry - 2, W * S + ov * 2 - 12, 3);
+  /* the upper gable (the irimoya's triangular end) and its ridge */
+  const cx = (X0 + X1) / 2; x.fillStyle = '#e8e0cc'; x.beginPath(); x.moveTo(cx - 70, ry - 34); x.lineTo(cx, ry - 62); x.lineTo(cx + 70, ry - 34); x.closePath(); x.fill(); x.strokeStyle = st.trim; x.lineWidth = 2; x.stroke();
+  x.fillStyle = st.roof; x.beginPath(); x.moveTo(X0 + 20, ry - 30); x.quadraticCurveTo(cx - 70, ry - 40, cx - 40, ry - 62); x.lineTo(cx + 40, ry - 62); x.quadraticCurveTo(cx + 70, ry - 40, X1 - 20, ry - 30); x.lineTo(cx + 80, ry - 34); x.lineTo(cx, ry - 58); x.lineTo(cx - 80, ry - 34); x.closePath(); x.fill();
+  x.fillStyle = '#23272c'; x.fillRect(cx - 44, ry - 66, 88, 5); for (const sd of [-1, 1]) { x.beginPath(); x.moveTo(cx + sd * 44, ry - 66); x.lineTo(cx + sd * 52, ry - 72); x.lineTo(cx + sd * 50, ry - 61); x.closePath(); x.fill(); } /* ridge and its end tiles */
+  /* a black pine and a cherry tree in bloom either side */
+  const pine = (px) => { x.strokeStyle = '#3a2a1e'; x.lineWidth = 5; x.beginPath(); x.moveTo(px, gy); x.quadraticCurveTo(px + 14, gy - 40, px - 6, gy - 70); x.stroke(); for (const [ox, oy, r] of [[-20, 60, 16], [12, 46, 14], [-4, 80, 13], [18, 72, 10]]) { x.fillStyle = '#1f3f26'; x.beginPath(); x.ellipse(px + ox, gy - oy, r * 1.6, r * .55, 0, 0, 6.29); x.fill(); x.fillStyle = '#2f5a34'; x.beginPath(); x.ellipse(px + ox - 2, gy - oy - 3, r * 1.2, r * .3, 0, 0, 6.29); x.fill(); } };
+  const sakura = (px) => { x.strokeStyle = '#3b2a26'; x.lineWidth = 5; x.beginPath(); x.moveTo(px, gy); x.lineTo(px + 4, gy - 40); x.stroke(); x.lineWidth = 3; x.beginPath(); x.moveTo(px + 3, gy - 34); x.lineTo(px - 28, gy - 56); x.moveTo(px + 4, gy - 38); x.lineTo(px + 32, gy - 60); x.stroke();
+    for (let i = 0; i < 30; i++) { const a = R() * 6.28, d = Math.sqrt(R()); x.fillStyle = ['#f2b3c6', '#f8cad8', '#fde6ee', '#e99db5'][i % 4]; x.beginPath(); x.arc(px + Math.cos(a) * d * 46, gy - 64 + Math.sin(a) * d * 18, 8 + R() * 6, 0, 6.29); x.fill(); } };
+  pine(X0 - 2); sakura(X1 + 6); sakura(X0 + W * S * .78);
+  /* a stone lantern by the entrance */ const lx = ex - 22; x.fillStyle = '#9a958a'; x.fillRect(lx - 3, gy - 22, 6, 22); x.fillRect(lx - 8, gy - 30, 16, 8); x.fillStyle = '#fff0c4'; x.fillRect(lx - 4, gy - 28, 8, 4); x.fillStyle = '#8a857a'; x.beginPath(); x.moveTo(lx - 12, gy - 30); x.lineTo(lx, gy - 38); x.lineTo(lx + 12, gy - 30); x.closePath(); x.fill();
+  x.fillStyle = vg(top, top + 14, 'rgba(0,0,0,.32)', 'rgba(0,0,0,0)'); x.fillRect(X0, top, W * S, 14);
+  const sil = mkCanvas(cw, chh), sx = sil.getContext('2d'); sx.drawImage(cv, 0, 0); sx.globalCompositeOperation = 'source-in'; sx.fillStyle = '#fff'; sx.fillRect(0, 0, cw, chh);
+  return (clubExtCache[cid] = { cv, sil, ax: cw / 2, ay: gy, S, w: cw, h: chh }); }; }
+
+/* ---------- kimono, hakama and happi coats over the front view ---------- */
+function tcRobe(g, X, Y, k) { const L = g.look, x = DC, P = (a, b) => [X + a * k, Y - b * k];
+  const poly = (pts, col) => { x.fillStyle = col; x.beginPath(); pts.forEach((p, i) => { const q = P(p[0], p[1]); i ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1]); }); x.closePath(); x.fill(); };
+  if (L.kimono) { const kc = g.c.S, dk = shadeHex(kc, .82);
+    poly([[-7.6, 40], [7.6, 40], [6.9, 1.4], [-6.9, 1.4]], kc); poly([[1.2, 40], [7.6, 40], [6.9, 1.4], [3.2, 1.4]], 'rgba(0,0,0,.07)'); /* the robe to the ankles, the right panel crossing over */
+    x.strokeStyle = dk; x.lineWidth = .5 * k; x.beginPath(); x.moveTo(...P(1.2, 37)); x.lineTo(...P(3.2, 1.6)); x.stroke();
+    poly([[-6.9, 2.6], [6.9, 2.6], [6.9, 1.4], [-6.9, 1.4]], shadeHex(kc, .7)); /* the hem */
+    const R = mulberry32(hashStr(kc + (g.name || ''))); for (let i = 0; i < 9; i++) { const px = -6 + R() * 12, py = 4 + R() * 30; for (let p = 0; p < 5; p++) { const a = p * 1.2566, q = P(px + Math.cos(a) * .7, py + Math.sin(a) * .7); x.fillStyle = L.kimono; x.beginPath(); x.arc(q[0], q[1], .55 * k, 0, 6.29); x.fill(); } x.fillStyle = '#f6d36a'; const q = P(px, py); x.beginPath(); x.arc(q[0], q[1], .35 * k, 0, 6.29); x.fill(); } /* sakura on the robe */
+    poly([[-7.9, 44.5], [7.9, 44.5], [7.7, 37.5], [-7.7, 37.5]], L.obi || '#d9b24a'); x.fillStyle = 'rgba(0,0,0,.12)'; x.fillRect(...P(-7.7, 38.6), 15.4 * k, .7 * k); x.fillStyle = L.obiK || '#b3121e'; x.fillRect(...P(-7.8, 41.4), 15.6 * k, .8 * k); /* the obi and its cord */
+    for (const sd of [-1, 1]) { x.strokeStyle = '#fbf8f0'; x.lineWidth = .9 * k; x.beginPath(); x.moveTo(...P(sd * 2.4, 57.5)); x.lineTo(...P(sd * -1.2, 44.6)); x.stroke(); } /* the white under-collar, left over right */
+    x.strokeStyle = dk; x.lineWidth = .9 * k; x.beginPath(); x.moveTo(...P(2.4 + .9, 57.2)); x.lineTo(...P(-1.2 + .9, 44.6)); x.stroke(); }
+  else if (L.hakama) { const hc = L.hakama;
+    poly([[-8.4, 40], [8.4, 40], [9.6, 1.4], [-9.6, 1.4]], hc); x.strokeStyle = 'rgba(0,0,0,.28)'; x.lineWidth = .45 * k; x.beginPath(); for (const px of [-5.6, -2.6, 2.6, 5.6]) { x.moveTo(...P(px, 39)); x.lineTo(...P(px * 1.14, 1.6)); } x.stroke();
+    x.strokeStyle = 'rgba(255,255,255,.12)'; x.lineWidth = .3 * k; x.beginPath(); for (let px = -8; px < 9; px += 1.3) { x.moveTo(...P(px, 39)); x.lineTo(...P(px * 1.14, 1.6)); } x.stroke(); /* the fine stripes of sendaihira silk */
+    poly([[-8.6, 42.5], [8.6, 42.5], [8.4, 39.4], [-8.4, 39.4]], shadeHex(hc, .7));
+    for (const sd of [-1, 1]) { x.strokeStyle = '#fbf8f0'; x.lineWidth = .8 * k; x.beginPath(); x.moveTo(...P(sd * 2.2, 57.5)); x.lineTo(...P(sd * -.4, 47)); x.stroke(); }
+    x.fillStyle = '#fbf8f0'; for (const sd of [-1, 1]) { const q = P(sd * 1.1, 49); x.beginPath(); x.arc(q[0], q[1], .9 * k, 0, 6.29); x.fill(); } x.strokeStyle = '#fbf8f0'; x.lineWidth = .5 * k; x.beginPath(); x.moveTo(...P(-1.1, 49)); x.lineTo(...P(1.1, 49)); x.stroke(); /* the haori's white himo */ }
+  else if (L.happi) { for (const sd of [-1, 1]) { x.strokeStyle = L.happi; x.lineWidth = 1.6 * k; x.beginPath(); x.moveTo(...P(sd * 3, 57.5)); x.lineTo(...P(sd * 3.6, 36)); x.stroke(); }
+    x.fillStyle = L.happi; x.fillRect(...P(-7.4, 39), 14.8 * k, 1.4 * k); }
+}
+{ const _df = drawGolferFront; drawGolferFront = function (g, X, Y, k, P) { const r = _df.apply(this, arguments); if (g && g.look && (g.look.kimono || g.look.hakama || g.look.happi)) { try { DC.save(); tcRobe(g, X, Y, k); DC.restore(); } catch (e) {} } return r; }; }
+
+/* ---------- the people ---------- */
+const TC_PPL = [
+  { name: 'Haruko', jp: true, look: { hat: 'none', hair: 'bun', fem: true, slim: true, skirt: true, sleeve: 'long', nobib: true, kimono: '#fbe3ea', obi: '#d9b24a', obiK: '#b3121e', lashes: true, build: .92 }, c: { S: '#c84a6e', p: '#c84a6e', k: '#f6f3ea', H: '#151210', s: '#f3d9c1' } },
+  { name: 'Takeshi', jp: true, look: { hat: 'none', hair: 'short', old: true, sleeve: 'long', nobib: true, hakama: '#4a4e58', build: 1 }, c: { S: '#1c1c20', p: '#4a4e58', k: '#f6f3ea', H: '#b9b9b9', s: '#e9c7a4' } },
+  { name: 'Kenji', jp: false, look: { hat: 'visor', hair: 'short', sleeve: 'short', nobib: true, stripe: '#1f2f55', build: .96 }, c: { h: '#f6f6f2', S: '#f6f6f2', p: '#1f2f55', k: '#f5f5f5', H: '#141210', s: '#ecc9a6' } },
+  { name: 'Yumi', jp: false, look: { hat: 'cap', hair: 'pony', fem: true, slim: true, skirt: true, sleeve: 'short', nobib: true, build: .9 }, c: { h: '#f2a7bd', S: '#f2a7bd', p: '#f6f6f2', k: '#f5f5f5', H: '#1a1410', s: '#f1d3b5' } }];
+{ const _oc = openClubhouse; openClubhouse = function (cid, opt) { const r = _oc.apply(this, arguments); try { if (cid === TC_ID && G.ch && G.ch.patrons) {
+  G.ch.patrons.forEach((p, i) => { const d = TC_PPL[i % TC_PPL.length]; p.name = d.name; p.jp = d.jp; p.look = Object.assign({ beard: false, stripe: null, brand: null, pattern: null, qzip: false, puffer: false, suit: false, shorts: false, ghutra: false }, d.look); p.c = Object.assign({}, p.c, d.c); });
+  G.ch.barman = { id: 'barman', name: 'Watanabe', look: { hat: 'none', hair: 'short', build: 1.02, sleeve: 'long', nobib: true }, c: { h: '#111', H: '#141210', s: '#ecc9a6', S: '#1f2f55', p: '#1f2f55', k: '#111' } }; } } catch (e) {} return r; }; }
+
+/* what they say. Haruko and Takeshi speak Japanese only (the English is not shown: you do not get a translation);
+   Kenji and Yumi are local golfers with some English, and they sometimes translate for the others */
+const TC_JP = ['いらっしゃいませ。ようこそ太平洋クラブへ。', '今日は富士山がきれいに見えますね。', '桜が満開です。一番いい季節ですよ。', '十八番ホールの池に気をつけてください。', 'お疲れさまでした。お茶はいかがですか？', 'すみません、英語はちょっと…', 'ナイスショット！', 'うな重がおすすめです。'];
+const TC_EN = ['Welcome! Fuji-san is very clear today. You are lucky.', 'Haruko-san says the cherry blossom is best this week. Next week, all gone.', 'Takeshi-san has been a member forty years. He knows every putt.', 'On 18, do not go right. The pond is hungry.', 'Try the unagi-don. Grilled eel. Very good after golf.', 'The Masters is here every November. The best players in Japan.', 'Fuji-san is shy. Most days it hides in cloud. Today, no.', 'Sorry, my English is a little. But your swing is very good!'];
+{ const _cl = chLine; chLine = function (who) { const c = G.ch; if (!c || c.cid !== TC_ID) return _cl.apply(this, arguments);
+  if (who === 'barman') { c.seen[who] = (c.seen[who] || 0) + 1; return c.seen[who] === 1 ? 'いらっしゃいませ！ Welcome. Menu in English, yes.' : pickLine(['ご注文は？ Order, please?', 'お飲み物は？ Something to drink?', 'ありがとうございます。', 'Sake? Very good. 日本酒です。']); }
+  const p = (c.patrons || []).find(q => q.id === who); c.seen[who] = (c.seen[who] || 0) + 1;
+  if (p && p.jp) return TC_JP[(hashStr(who) + c.seen[who]) % TC_JP.length];
+  const LR = save.lastRound && save.lastRound.cid === TC_ID && save.lastRound.day === (save.day || 1) ? save.lastRound : null;
+  if (LR && c.seen[who] === 1) return LR.toPar <= 0 ? `${LR.total}? すごい! Very good score here.` : `${LR.total} today. Fuji-san makes everyone look up too early, ne?`;
+  return TC_EN[(hashStr(who) + c.seen[who]) % TC_EN.length]; }; }
+
+/* ---------- getting there: a day out from Oma ---------- */
+const tcFee = () => tcCourse().fee;
+function tcGolfDay() { if (!tcOnTrip()) return; spend(tcFee(), () => { G.oma = null; SFX.play('good');
+  startRound({ courseId: TC_ID, n: 18, start: 0, tee: 'champ', diff: save.settings.diff, oma: true }); }); }
+{ const _sr = startRound; startRound = function (cfg) { const r = _sr.apply(this, arguments); try { if (cfg && cfg.oma && save.round) { save.round.oma = true; if (G.r) G.r.oma = true; persist(); } } catch (e) {} return r; }; }
+Object.assign(ACT, { tcGolf: () => tcGolfDay(),
+  tcBackOma: () => { if (typeof exitGame === 'function' && G.scr === 'game') exitGame(); if (tcOnTrip()) omaNextDay('A day of golf at the foot of Fuji, then the last train north.'); else showScreen('title'); } });
+/* the summary after a Taiheiyo round: the clubhouse, your player card, or back to Oma (no "play again": it is a day out) */
+{ const _ss = SCR.summary; SCR.summary = function () { let h = _ss.apply(this, arguments); try { const S = G.summary; if (S && S.r && S.r.oma && S.c && S.c.id === TC_ID) {
+  h = h.replace('<button class="btn" data-a="again">PLAY AGAIN</button>', '').replace('<button class="btn g" data-a="go" data-v="title">MAIN MENU</button>', '<button class="btn y" data-a="tcBackOma">BACK TO OMA</button>'); } } catch (e) {} return h; }; }
+/* the honours board: Japanese members (your own titles still go on it) */
+const TC_HON = ['T. Yamamoto', 'K. Suzuki', 'H. Tanaka', 'S. Watanabe', 'M. Ito', 'Y. Nakamura', 'R. Kobayashi', 'A. Kato', 'D. Matsumoto'];
+{ const _hr = honourRows; honourRows = function (cid) { const out = _hr.apply(this, arguments); if (cid !== TC_ID) return out; let k = 0; return out.map(r => r.me || !r.n ? r : Object.assign({}, r, { n: TC_HON[(k++ + 3) % TC_HON.length] })); }; }
+/* a private members' club: you come as a guest (ビジター), there is no joining */
+{ const _sc = SCR.clubhouse; SCR.clubhouse = function () { let h = _sc.apply(this, arguments); try { if (G.ch && G.ch.cid === TC_ID && !G.ch.venue) h = h.replace(/<button class="btn y sm chjoin"[^]*?<\/button>/, '<span class="chmem">GUEST · ビジター</span>'); } catch (e) {} return h; }; }
+/* the card on the Oma day screen */
+function tcOmaCard() { const c = tcCourse(); return `<button class="omacard tccard" data-a="tcGolf" ${save.coins >= c.fee ? '' : 'disabled'}><b>GOLF AT TAIHEIYO CLUB</b><em>${fmt(c.fee)} green fee</em><i>太平洋クラブ 御殿場コース. The bullet train south to Gotemba: 18 holes under Mount Fuji with the cherry blossom out. Uses today.</i></button>`; }
+/* the normal course picker never offers Taiheiyo, even if it was the last course played */
+{ const _st = SCR.setup; SCR.setup = function () { if (typeof SEL !== 'undefined' && courseById(SEL.course).oma) SEL.course = 'ngahinapouri'; return _st.apply(this, arguments); }; }
+
 /* ---------- online leaderboards (Supabase) ----------
    No sign-in: the game posts each finished round under your player name, and the ONLINE screen shows the boards.
    The Supabase project URL and publishable key are built into index.html (build.py), so nobody types anything.
@@ -19770,7 +20140,7 @@ const ONLINE_CSS = `<style>
 .mpcode{font:800 calc(var(--u)*12) var(--dsp)!important;letter-spacing:.5em;text-align:center;text-transform:uppercase;padding:calc(var(--u)*2) calc(var(--u)*2) calc(var(--u)*2) calc(var(--u)*5);border-radius:calc(var(--u)*2.4);border:2px dashed rgba(61,220,132,.6);background:rgba(0,0,0,.35);color:#fff;width:100%;box-sizing:border-box}
 .mpsteps{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*3)}.mpsteps div{display:flex;gap:calc(var(--u)*2.4);align-items:center;padding:calc(var(--u)*3);border-radius:calc(var(--u)*2.4);background:rgba(255,255,255,.04);font-size:calc(var(--u)*3.8);color:#c9d8e6}.mpsteps b{flex:none;width:calc(var(--u)*8);height:calc(var(--u)*8);border-radius:50%;display:flex;align-items:center;justify-content:center;background:#2a6fd6;color:#fff;font:800 calc(var(--u)*4.4) var(--dsp)}
 </style>`;
-const lbCourses = () => COURSES.filter(c => (!c.l3 || (typeof l3Unlocked === 'function' && l3Unlocked()) || visCourses().some(x => x.id === c.id)) && (!c.l2 || l2Unlocked())); /* v118: every Grand Season course has its own record board once the Grand Season is open */
+const lbCourses = () => COURSES.filter(c => (c.oma ? !!(save.played && save.played[c.id]) : true) && (!c.l3 || (typeof l3Unlocked === 'function' && l3Unlocked()) || visCourses().some(x => x.id === c.id)) && (!c.l2 || l2Unlocked())); /* v118: every Grand Season course has its own record board once the Grand Season is open */
 SCR.online = () => {
   const head = hdr('ONLINE LEADERBOARDS');
   if (!onReady()) return `<div class="scr solid">${head}<div class="grow scroll"><div class="onwrap"><div class="panel col" style="gap:calc(var(--u)*3)">
