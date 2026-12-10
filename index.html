@@ -1741,7 +1741,7 @@ const CADDIES = [
     prog: s => [EVENTS.some(e => e.tier === 'BLUEWATER' && s.wins && s.wins[e.id]) ? 1 : 0, 1], look: { hat: 'none', hair: 'waves', build: .7, slim: .82, eyeBig: 1.1, bust: 1.3, singlet: true, skirt: true, stripe: '#c9a24a', lashes: true, fem: true, browThin: true, eyeCol: '#6a8a4a', lips: '#c98078', earrings: '#e8c66a', watch: true }, c: { h: '#f4f1e8', H: '#5e3622', s: '#efc8a2', S: '#0d2744', p: '#f4f1ea', k: '#f5f5f5', b: '#0d2744' },
     lines: ['Breathe. Then hit it exactly like that.', 'Trust me on this line. I have never been wrong here.', 'Hold the finish. Beautiful.'] },
   { id: 'baddie', name: 'Baddie Caddie', lvl: 6, adminOnly: true, role: 'Nobody knows where she came from. Everybody knows who she is. The best caddie the game has ever seen', req: 'Admin only: it cannot be bought or earned', perk: 'Everything Isla does, plus a 10% bigger strike zone and +35% coins.',
-    prog: s => [0, 1], look: { hat: 'none', hair: 'waves', build: .68, slim: .8, eyeBig: 1.15, bust: 1.3, singlet: true, skirt: true, stripe: '#e8c15a', lashes: true, fem: true, browThin: true, eyeCol: '#6a4428', lips: '#c45a6e', earrings: '#ffd76a', watch: true }, c: { h: '#0b0b0e', H: '#3a2418', s: '#f3d6bd', S: '#121216', p: '#121216', k: '#f5f5f5', b: '#0b0b0e' }, /* v125: softer, glossier look: dark brown waves, open eyes, black and gold */
+    prog: s => [0, 1], look: { hat: 'none', hair: 'waves', build: .68, slim: .8, eyeBig: 1.15, bust: 1.3, singlet: true, skirt: true, stripe: null, lashes: true, fem: true, browThin: true, browW: .72, eyeCol: '#6a4428', lips: '#c45a6e', earrings: '#ffd76a', watch: true }, c: { h: '#0b0b0e', H: '#3a2418', s: '#f3d6bd', S: '#121216', p: '#f6f3ec', k: '#f5f5f5', b: '#0b0b0e' }, /* v125: softer, glossier look: dark brown waves, open eyes, black and gold */
     lines: ['Chin up. You look incredible and so does that line.', 'Hit it like we are being filmed.', 'Obviously it is going in. Obviously.'] }];
 
 /* ---------- carts ---------- */
@@ -4847,7 +4847,7 @@ function drawHeadFront(g, x, y, r, k, P, lk) {
     else { pLine(ex - ew, ey + eh * .1, ex, ey - eh * .35, lw, lid); pLine(ex, ey - eh * .35, ex + ew, ey + eh * .1, lw, lid); }
     const lift2 = (P && P.mouth ? eh * .9 : 0) - (P && P.frown ? eh * .6 : 0), byO = ey - (se ? r * .27 : eh * 3.1) - lift2, byI = byO + (P && P.frown ? eh * 1.1 : 0), ix = ex - sd * ew * 1.05, ox = ex + sd * ew * 1.2, bc = shadeHex(hair === '#ffffff' ? '#8a7a6a' : hair, .78);
     if (lk.browFlat) { const bt = r * .062; pPoly([[ix, byI + bt * .9], [ix, byI - bt], [ex, byO - bt * 1.35], [ox, byO - bt * .55], [ox, byO + bt * .2], [ex, byO + bt * .35]], shadeHex(hair, .9)); }
-    else if (lk.browThin) pPoly([[ix, byI + eh * .04], [ix + sd * ew * .1, byI - eh * .12], [ex, byO - eh * .42], [ox, byO + eh * .1], [ex, byO - eh * .24]], shadeHex(bc, 1.25)); /* fine, arched */
+    else if (lk.browThin) { const tw = lk.browW || 1; pPoly([[ix, byI + eh * .04 * tw], [ix + sd * ew * .1, byI - eh * .12 * tw], [ex, byO - eh * (.33 + .09 * tw)], [ox, byO + eh * .1], [ex, byO - eh * (.33 - .09 * tw)]], shadeHex(bc, 1.25)); } /* fine, arched */
     else pPoly([[ix, byI + eh * .35], [ix, byI - eh * .3], [ex, byO - eh * .65], [ox, byO + eh * .05], [ex, byO - eh * .05]], bc);
     SH3 = sh0; }
   else for (const sd of [-1, 1]) {
@@ -4855,7 +4855,7 @@ function drawHeadFront(g, x, y, r, k, P, lk) {
     if (big && !sq) { pRect(ex - px * 1.05, ey - px * .55, px * 2.1, px * 1.35, '#ece6dc'); pRect(ex - px * .5 + lx, ey - px * .55, px * 1, px * 1.35, lk.eyeCol || '#3b2a1e'); if (lk.eyeCol) pRect(ex - px * .5 + lx, ey + px * .35, px, Math.max(1 / PXR, px * .45), shadeHex(lk.eyeCol, 1.25)); pRect(ex - px * .22 + lx, ey - px * .3, Math.max(1, px * .5), px * .9, '#120c08'); pRect(ex - px * .45 + lx, ey - px * .5, Math.max(1, px * .35), Math.max(1, px * .35), '#f4f4f4'); pRect(ex - px * 1.1, ey - px * .75, px * 2.2, Math.max(1, px * .4), shadeHex(sk, .68)); pRect(ex - px * 1.0, ey + px * .8, px * 2, Math.max(1, px * .25), shadeHex(sk, .86)); if (lk.lashes) { pRect(ex - px * 1.15, ey - px * .8, px * 2.3, Math.max(1 / PXR, px * .35), '#2a1d14'); pRect(ex + sd * px * 1.1 - px * .3, ey - px * 1.1, Math.max(1 / PXR, px * .6), Math.max(1 / PXR, px * .5), '#2a1d14'); } }
     else pRect(ex - px * .6, ey - (sq ? -px * .2 : px * .5), px * 1.2, sq ? Math.max(1, px * .5) : px * 1.5, '#2a1d14');
     const by = ey - r * .34 - (P && P.mouth ? px * .4 : 0) + (P && P.frown ? px * .3 : 0);
-    pRect(ex - r * .22, by + (P && P.frown ? (sd < 0 ? -px * .3 : 0) : 0), r * .44, Math.max(1, k * .55), shadeHex(hair, .7));
+    pRect(ex - r * .22, by + (P && P.frown ? (sd < 0 ? -px * .3 : 0) : 0), r * .44, Math.max(1, k * .55 * (lk.browW || 1)), shadeHex(hair, .7));
   }
   if (det) { pPoly([[x - r * .12, y + r * .5], [x + r * .12, y + r * .5], [x + r * .06, y + r * .56], [x - r * .06, y + r * .56]], shadeHex(sk, .8)); pPoly([[x + r * .02, y + r * .12], [x + r * .1, y + r * .46], [x + r * .02, y + r * .5]], shadeHex(sk, .9)); }
   else { pRect(x - px * .5, y + r * .38, Math.max(1, px), Math.max(1, px * 1.2), shadeHex(sk, .8)); pRect(x + px * .5, y + r * .46, Math.max(1, px * .6), Math.max(1, px * .6), shadeHex(sk, .7)); }
@@ -8252,6 +8252,7 @@ MODAL.addEventListener('click', e => {
   else if (m === 'mus') { save.settings.music = !save.settings.music; if (save.settings.music) SFX.startMusic(); persist(); closeModal(); pauseMenu(); }
   else if (m === 'hemiLeave') showModal(`<div class="abandon"><div class="abico">${sprTag('uiIco', 'flag', 16)}</div><div class="u2">LEAVE YOUR ROUND WITH HEMI?</div><div class="ablist"><div>✗ The invitation is one time only. If you leave now it is gone for good.</div><div>✗ Augusta stays closed to you.</div></div><div class="row" style="gap:calc(var(--u)*4)"><button class="btn y grow" data-m="close">KEEP PLAYING</button><button class="btn r grow" data-m="hemiLeaveYes">LEAVE</button></div></div>`);
   else if (m === 'hemiLeaveYes') { hemiForfeit(); closeModal(); exitGame(); showScreen('title'); toast('You left Augusta. Hayden\'s invitation has gone.'); }
+  else if (m === 'mpQuit' && typeof mpQuitModal === 'function' && mpQuitModal()) { /* v126: they already quit or lost connection */ }
   else if (m === 'mpQuit') { const on = MP.opp ? esc(MP.opp.name) : 'Your friend'; showModal(`<div class="abandon"><div class="abico">${sprTag('uiIco', 'quit', 16)}</div><div class="u2">QUIT THE LIVE ROUND?</div><div class="ablist"><div>✗ <b>${on}</b> wins the match</div><div>✗ Live rounds can't be saved, so you can't come back to this one</div></div><div class="row" style="gap:calc(var(--u)*4)"><button class="btn y grow" data-m="close">KEEP PLAYING</button><button class="btn r grow" data-m="mpQuitYes">QUIT</button></div></div>`); }
   else if (m === 'mpQuitYes') { if (typeof mpForfeit === 'function') mpForfeit(); }
   else if (m === 'savequit') { if (G.r && (G.r.event || G.r.mp)) return; closeModal(); persist(); exitGame(); showScreen('title'); }
@@ -8592,7 +8593,7 @@ SCR.title = () => {
           <div class="statchips"><div class="chip"><i>HANDICAP</i><b class="g">${fmtIdx(idx)}</b></div>${idx === null ? `<div class="chip"><i>TO GET ONE</i><b>${save.hcp.rounds.length}/3</b></div>` : ''}<div class="chip"><i>CLUBS</i><b>${save.members.length}</b></div>${tourPayNow() > 1 ? `<div class="chip" title="Golf earnings and prize money are multiplied by this. It grows with your bank and your career level."><i>TOUR STATUS</i><b class="gold">×${tourPayNow()}</b></div>` : ''}<div class="chip"><i>TROPHIES</i><b>${nA}</b></div></div>
           <div class="row" style="gap:calc(var(--u)*1.6)"><button class="btn sm b" data-a="go" data-v="hcpapp">GOLF NZ APP${save.inbox.some(m => !m.read) ? ' <span class="dotn"></span>' : ''}</button><button class="btn sm g" data-a="go" data-v="garage">GARAGE</button>${(save.jets || []).length ? '<button class="btn sm g" data-a="go" data-v="hangar">HANGAR</button>' : ''}${(save.yachts || []).length ? '<button class="btn sm g" data-a="go" data-v="marina">MARINA</button>' : ''}${(save.watches || []).length ? '<button class="btn sm g" data-a="go" data-v="vault">THE VAULT</button>' : ''}</div></div>
       </div>
-      <div class="onlinep"><div class="onl-h"><i class="${typeof onReady === 'function' && onReady() ? 'on' : ''}"></i><b>ONLINE</b><span>${typeof onReady === 'function' && onReady() ? 'Leaderboards and live rounds with friends' : 'Offline in this copy'}</span></div><div class="row" style="gap:calc(var(--u)*2.4)"><button class="btn onb y" data-a="openOnline"><b>LEADERBOARDS</b><span>Every course, every player</span></button><button class="btn onb g" data-a="openMP"><b>PLAY A FRIEND LIVE</b><span>Same course, same time</span></button><button class="btn onb g" data-a="go" data-v="weekly"><b>WEEKLY${typeof weeklyReady === 'function' && weeklyReady() ? ' <span class="dotn"></span>' : ''}</b><span>Challenges for gold</span></button><button class="btn onb b" data-a="openChat"><b>CHAT${typeof chUnread === 'function' && chUnread() ? ` <span class="dotn" style="background:#ff3b5c"></span>` : ''}</b><span>Everyone or private</span></button></div></div>
+      <div class="onlinep"><div class="onl-h"><i class="${typeof onReady === 'function' && onReady() ? 'on' : ''}"></i><b>ONLINE</b><span>${typeof onReady === 'function' && onReady() ? 'Leaderboards and live rounds with friends' : 'Offline in this copy'}</span></div><div class="row" style="gap:calc(var(--u)*2.4)"><button class="btn onb y" data-a="openOnline"><b>LEADERBOARDS</b><span>Every course, every player</span></button><button class="btn onb g" data-a="openMP"><b>1V1 LIVE</b><span>Friends or public rooms</span></button><button class="btn onb g" data-a="go" data-v="weekly"><b>WEEKLY${typeof weeklyReady === 'function' && weeklyReady() ? ' <span class="dotn"></span>' : ''}</b><span>Challenges for gold</span></button><button class="btn onb b" data-a="openChat"><b>CHAT${typeof chBadge === 'function' ? chBadge() : ''}</b><span>Everyone or private</span></button></div></div>
     </div>
     <div class="col tright">
       <div class="menu">
@@ -20071,6 +20072,51 @@ function tcOmaCard() { const c = tcCourse(); return `<button class="omacard tcca
 /* the normal course picker never offers Taiheiyo, even if it was the last course played */
 { const _st = SCR.setup; SCR.setup = function () { if (typeof SEL !== 'undefined' && courseById(SEL.course).oma) SEL.course = 'ngahinapouri'; return _st.apply(this, arguments); }; }
 
+/* ---------- the clubhouse TV: Japanese adverts. Loud colours, sunbursts, big Japanese headlines (English small underneath) ---------- */
+const TC_FONT_JP = '"Noto Sans JP", "Hiragino Sans", "Yu Gothic", "WenQuanYi Zen Hei", sans-serif';
+function tcBurst(x, X, Y, W, H, cx, cy, c1, c2, t, n) { x.fillStyle = c1; x.fillRect(X, Y, W, H); x.save(); x.translate(cx, cy); x.rotate(t * .25); x.fillStyle = c2; const N = n || 14; for (let i = 0; i < N; i++) { x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, W * 1.2, i / N * 6.2832, (i + .5) / N * 6.2832); x.closePath(); x.fill(); } x.restore(); }
+function tcJp(x, txt, X, Y, maxW, px, col, stroke, rot) { x.save(); x.translate(X, Y); if (rot) x.rotate(rot); x.font = `900 ${px}px ${TC_FONT_JP}`; let w = x.measureText(txt).width; if (w > maxW) { x.scale(maxW / w, maxW / w); } x.textAlign = 'center'; x.lineJoin = 'round'; if (stroke) { x.strokeStyle = stroke; x.lineWidth = px * .22; x.strokeText(txt, 0, 0); } x.fillStyle = col; x.fillText(txt, 0, 0); x.restore(); }
+function tcStamp(x, txt, X, Y, r, col, t) { const s = 1 + Math.max(0, .5 - t) * 1.6; x.save(); x.translate(X, Y); x.scale(s, s); x.rotate(-.18); x.fillStyle = col; x.beginPath(); for (let i = 0; i < 24; i++) { const a = i / 24 * 6.2832, rr = i % 2 ? r * .82 : r; x.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } x.closePath(); x.fill(); x.fillStyle = '#fff'; x.font = `900 ${r * .62}px ${TC_FONT_JP}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, 0, r * .04); x.restore(); x.textBaseline = 'alphabetic'; }
+function tcEn(x, txt, X, Y, maxW, al) { x.save(); x.font = '700 5px "Barlow", sans-serif'; x.textAlign = al; const w = x.measureText(txt).width; x.translate(X, Y); if (w > maxW) x.scale(maxW / w, 1); x.fillText(txt, 0, 0); x.restore(); }
+const TC_ADS = [
+  (x, X, Y, W, H, t) => { /* ramune soda: shwoosh */ tcBurst(x, X, Y, W, H, X + W * .3, Y + H * .55, '#1fa3e8', '#5cc8ff', t);
+    for (let i = 0; i < 18; i++) { const bx = X + ((i * 37) % W), by = Y + H - ((t * 30 + i * 19) % (H + 10)); x.strokeStyle = 'rgba(255,255,255,.8)'; x.lineWidth = .7; x.beginPath(); x.arc(bx, by, 1.5 + (i % 3), 0, 6.29); x.stroke(); }
+    const bx = X + W * .27, by = Y + H * .5, sw = Math.sin(t * 4) * .06; x.save(); x.translate(bx, by); x.rotate(sw); x.fillStyle = 'rgba(200,240,255,.85)'; x.beginPath(); x.moveTo(-8, 26); x.lineTo(-8, 2); x.quadraticCurveTo(-8, -6, -4, -10); x.lineTo(-4, -22); x.lineTo(4, -22); x.lineTo(4, -10); x.quadraticCurveTo(8, -6, 8, 2); x.lineTo(8, 26); x.closePath(); x.fill(); x.fillStyle = '#1f78c8'; x.fillRect(-8, 4, 16, 12); x.fillStyle = '#fff'; x.font = `900 6px ${TC_FONT_JP}`; x.textAlign = 'center'; x.fillText('ラムネ', 0, 12.5); x.fillStyle = '#d8f2ff'; x.beginPath(); x.arc(0, -12, 3, 0, 6.29); x.fill(); x.restore();
+    tcJp(x, 'シュワッと爽快！', X + W * .66, Y + H * .38, W * .6, 15, '#fff', '#0a4a8a', -.06); tcJp(x, 'ラムネ', X + W * .66, Y + H * .64, W * .5, 20, '#ffe14a', '#0a4a8a');
+    x.globalAlpha = clamp((t - 1.2) * 2, 0, 1); x.fillStyle = '#eaf8ff'; tcEn(x, 'Ramune soda. Pop the marble. Fizz.', X + W * .66, Y + H * .78, W * .6, 'center'); x.globalAlpha = 1; tcStamp(x, '¥150', X + W * .12, Y + H * .2, 10, '#e8303a', t - 2); },
+  (x, X, Y, W, H, t) => { /* instant ramen: three minutes to happiness */ tcBurst(x, X, Y, W, H, X + W * .5, Y + H * .62, '#e8202a', '#ffcf1a', t, 18);
+    const cx = X + W * .5, cy = Y + H * .7; x.fillStyle = '#fff'; x.beginPath(); x.ellipse(cx, cy, 26, 8, 0, 0, 6.29); x.fill(); x.fillStyle = '#c8102e'; x.beginPath(); x.moveTo(cx - 26, cy); x.quadraticCurveTo(cx - 24, cy + 24, cx, cy + 25); x.quadraticCurveTo(cx + 24, cy + 24, cx + 26, cy); x.closePath(); x.fill(); x.fillStyle = '#f4d58a'; x.beginPath(); x.ellipse(cx, cy, 23, 6, 0, 0, 6.29); x.fill();
+    x.strokeStyle = '#e8b84a'; x.lineWidth = 1; for (let i = 0; i < 7; i++) { x.beginPath(); x.moveTo(cx - 18 + i * 6, cy - 2); x.quadraticCurveTo(cx - 15 + i * 6, cy + 3, cx - 12 + i * 6, cy - 1); x.stroke(); } x.fillStyle = '#f2f2f2'; x.beginPath(); x.arc(cx + 10, cy - 2, 4.5, 0, 6.29); x.fill(); x.fillStyle = '#f0a020'; x.beginPath(); x.arc(cx + 10, cy - 2, 2.2, 0, 6.29); x.fill(); x.fillStyle = '#3a7a2a'; x.fillRect(cx - 12, cy - 4, 6, 2);
+    x.strokeStyle = 'rgba(255,255,255,.7)'; x.lineWidth = 1.4; for (let i = 0; i < 3; i++) { x.beginPath(); const sx = cx - 10 + i * 10; x.moveTo(sx, cy - 8); x.bezierCurveTo(sx - 5, cy - 16 - Math.sin(t * 3 + i) * 3, sx + 5, cy - 22, sx, cy - 30 - Math.sin(t * 2 + i) * 2); x.stroke(); }
+    tcJp(x, '極旨ラーメン', X + W * .5, Y + H * .27, W * .78, 17, '#fff', '#7a0010'); tcJp(x, '３分でしあわせ！', X + W * .5, Y + H * .44, W * .7, 10, '#ffe14a', '#7a0010', .04);
+    tcStamp(x, '新!', X + W * .14, Y + H * .72, 10, '#1a1a1a', t - .8); x.globalAlpha = clamp((t - 1.5) * 2, 0, 1); x.fillStyle = '#fff'; tcEn(x, 'Super-rich instant ramen. Three minutes.', X + W - 5, Y + H - 5, W * .62, 'right'); x.globalAlpha = 1; },
+  (x, X, Y, W, H, t) => { /* the bullet train to Gotemba, Fuji behind */ let g = x.createLinearGradient(0, Y, 0, Y + H); g.addColorStop(0, '#2f8fe0'); g.addColorStop(1, '#bfe6ff'); x.fillStyle = g; x.fillRect(X, Y, W, H);
+    x.fillStyle = '#5d6f9e'; x.beginPath(); x.moveTo(X + W * .3, Y + H * .72); x.lineTo(X + W * .55, Y + H * .2); x.lineTo(X + W * .62, Y + H * .2); x.lineTo(X + W * .9, Y + H * .72); x.closePath(); x.fill(); x.fillStyle = '#fff'; x.beginPath(); x.moveTo(X + W * .5, Y + H * .32); x.lineTo(X + W * .55, Y + H * .2); x.lineTo(X + W * .62, Y + H * .2); x.lineTo(X + W * .68, Y + H * .34); x.lineTo(X + W * .62, Y + H * .3); x.lineTo(X + W * .58, Y + H * .36); x.lineTo(X + W * .54, Y + H * .3); x.closePath(); x.fill();
+    for (let i = 0; i < 9; i++) { x.fillStyle = i % 2 ? '#f6bcd0' : '#f9d3e0'; x.beginPath(); x.arc(X + i * W / 8, Y + H * .74, 9, 0, 6.29); x.fill(); }
+    const tx = X + W - ((t * 70) % (W + 140)); x.fillStyle = '#f6f6f2'; x.beginPath(); x.moveTo(tx, Y + H * .86); x.quadraticCurveTo(tx + 6, Y + H * .7, tx + 34, Y + H * .7); x.lineTo(tx + 140, Y + H * .7); x.lineTo(tx + 140, Y + H * .9); x.lineTo(tx + 4, Y + H * .9); x.closePath(); x.fill(); x.fillStyle = '#1f4fa0'; x.fillRect(tx + 10, Y + H * .82, 130, 2.2); x.fillStyle = '#2a3a4a'; for (let i = 0; i < 12; i++) x.fillRect(tx + 38 + i * 8.5, Y + H * .735, 5, 4);
+    x.fillStyle = '#5a5a5a'; x.fillRect(X, Y + H * .9, W, 2); tcJp(x, 'のぞみで富士山へ', X + W * .36, Y + H * .2, W * .66, 13, '#fff', '#12306a', -.03);
+    x.globalAlpha = clamp((t - 1) * 2, 0, 1); tcJp(x, '東京から最速！', X + W * .3, Y + H * .38, W * .5, 9, '#ffe14a', '#12306a'); x.fillStyle = '#12306a'; tcEn(x, 'Bullet train: Tokyo to the foot of Fuji, fastest.', X + 5, Y + H * .5, W * .72, 'left'); x.globalAlpha = 1; },
+  (x, X, Y, W, H, t) => { /* matcha ice cream */ tcBurst(x, X, Y, W, H, X + W * .7, Y + H * .5, '#2f8a3a', '#6cc04a', t, 16);
+    const cx = X + W * .72, cy = Y + H * .45 + Math.sin(t * 2) * 2; x.fillStyle = '#d9a45a'; x.beginPath(); x.moveTo(cx - 12, cy + 4); x.lineTo(cx, cy + 36); x.lineTo(cx + 12, cy + 4); x.closePath(); x.fill(); x.strokeStyle = 'rgba(120,70,20,.5)'; x.lineWidth = .6; for (let i = -2; i <= 2; i++) { x.beginPath(); x.moveTo(cx - 12 + (i + 2) * 6, cy + 4); x.lineTo(cx + i * 3, cy + 30); x.stroke(); }
+    x.fillStyle = '#9fd36a'; for (const [ox, oy, r] of [[0, -2, 13], [-7, 2, 8], [7, 2, 8], [0, -12, 9]]) { x.beginPath(); x.arc(cx + ox, cy + oy, r, 0, 6.29); x.fill(); } x.fillStyle = 'rgba(255,255,255,.35)'; x.beginPath(); x.arc(cx - 4, cy - 10, 4, 0, 6.29); x.fill();
+    tcJp(x, '濃い抹茶', X + W * .32, Y + H * .36, W * .58, 20, '#fff', '#0d3a12'); tcJp(x, 'アイス 新発売！', X + W * .32, Y + H * .58, W * .58, 11, '#ffe14a', '#0d3a12', -.04);
+    x.globalAlpha = clamp((t - 1.3) * 2, 0, 1); x.fillStyle = '#f2ffe8'; tcEn(x, 'Deep matcha ice cream. New!', X + W * .32, Y + H * .74, W * .56, 'center'); x.globalAlpha = 1; tcStamp(x, '¥200', X + W * .9, Y + H * .2, 10, '#e8303a', t - 2.2); },
+  (x, X, Y, W, H, t) => { /* canned coffee: the morning can */ let g = x.createLinearGradient(X, Y, X + W, Y + H); g.addColorStop(0, '#2a1608'); g.addColorStop(1, '#7a4418'); x.fillStyle = g; x.fillRect(X, Y, W, H);
+    x.save(); x.translate(X + W * .28, Y + H * .52); x.rotate(Math.sin(t * 1.5) * .05); x.fillStyle = '#c9a24a'; x.fillRect(-11, -26, 22, 52); x.fillStyle = '#1a1a1a'; x.fillRect(-11, -12, 22, 26); x.fillStyle = '#f3c84a'; x.font = `900 7px ${TC_FONT_JP}`; x.textAlign = 'center'; x.fillText('珈琲', 0, 3); x.fillStyle = '#e8e0cc'; x.beginPath(); x.ellipse(0, -26, 11, 3, 0, 0, 6.29); x.fill(); x.fillStyle = 'rgba(255,255,255,.25)'; x.fillRect(-9, -24, 3, 48); x.restore();
+    for (let i = 0; i < 5; i++) { const a = t * 1.2 + i * 1.3; x.fillStyle = `rgba(243,200,74,${.25 + .2 * Math.sin(a)})`; x.beginPath(); x.arc(X + W * .28 + Math.cos(a) * 30, Y + H * .52 + Math.sin(a) * 22, 2, 0, 6.29); x.fill(); }
+    tcJp(x, '朝の一本。', X + W * .66, Y + H * .38, W * .58, 17, '#f3c84a', '#000'); tcJp(x, '缶コーヒー 微糖', X + W * .66, Y + H * .6, W * .58, 10, '#fff', '#000');
+    x.globalAlpha = clamp((t - 1.3) * 2, 0, 1); x.fillStyle = '#e8d5b0'; tcEn(x, 'Canned coffee, a little sweet. Before the first tee.', X + W * .66, Y + H * .76, W * .6, 'center'); x.globalAlpha = 1; tcStamp(x, '¥130', X + W * .9, Y + H * .18, 10, '#c8102e', t - 2); },
+  (x, X, Y, W, H, t) => { /* the golf ball that flies */ tcBurst(x, X, Y, W, H, X + W * .3, Y + H * .5, '#14141a', '#2a2a3a', t, 20);
+    const bx = X + W * .3 + Math.sin(t * 2) * 3, by = Y + H * .5; let g = x.createRadialGradient(bx - 5, by - 6, 2, bx, by, 18); g.addColorStop(0, '#fff'); g.addColorStop(1, '#b9c2cc'); x.fillStyle = g; x.beginPath(); x.arc(bx, by, 17, 0, 6.29); x.fill(); x.fillStyle = 'rgba(0,0,0,.08)'; for (let i = 0; i < 26; i++) { const a = i * 2.4, d = (i % 5) * 3.2; x.beginPath(); x.arc(bx + Math.cos(a) * d, by + Math.sin(a) * d, 1.1, 0, 6.29); x.fill(); }
+    x.strokeStyle = '#ff3a6a'; x.lineWidth = 2; x.beginPath(); x.moveTo(bx + 20, by + 2); x.quadraticCurveTo(X + W * .7, Y - 10 + ((t * 20) % 10), X + W + 10, Y + H * .3); x.stroke();
+    tcJp(x, '飛ぶ！', X + W * .68, Y + H * .4, W * .5, 24, '#ff3a6a', '#fff', -.08); tcJp(x, '新ボール、＋２０ヤード', X + W * .66, Y + H * .62, W * .6, 9, '#fff', '#000');
+    x.globalAlpha = clamp((t - 1.3) * 2, 0, 1); x.fillStyle = '#cfd6dd'; tcEn(x, 'The new ball. Twenty more yards. In the pro shop.', X + W * .66, Y + H * .78, W * .6, 'center'); x.globalAlpha = 1; }];
+function tcTvAd(x, X, Y, W, H, n, t) { x.save(); x.beginPath(); x.rect(X, Y, W, H); x.clip(); x.textBaseline = 'alphabetic'; x.imageSmoothingEnabled = true;
+  try { TC_ADS[((n % TC_ADS.length) + TC_ADS.length) % TC_ADS.length](x, X, Y, W, H, t); } catch (e) {}
+  const fade = Math.min(1, t / .35, (7 - t) / .35); if (fade < 1) { x.fillStyle = `rgba(0,0,0,${1 - Math.max(0, fade)})`; x.fillRect(X, Y, W, H); }
+  x.fillStyle = 'rgba(255,255,255,.7)'; x.font = `600 4.5px ${TC_FONT_JP}`; x.textAlign = 'right'; x.fillText('広告', X + W - 4, Y + 7); x.textAlign = 'left'; x.restore(); }
+{ const _ta = chTvAd; chTvAd = function (x, X, Y, W, H, n, t) { if (G.ch && G.ch.cid === TC_ID) return tcTvAd(x, X, Y, W, H, n, t); return _ta.apply(this, arguments); }; }
+
 /* ---------- online leaderboards (Supabase) ----------
    No sign-in: the game posts each finished round under your player name, and the ONLINE screen shows the boards.
    The Supabase project URL and publishable key are built into index.html (build.py), so nobody types anything.
@@ -20192,26 +20238,26 @@ const mpReady = () => !!mpUrl();
 const mpTopic = () => 'realtime:plg-' + MP.room;
 const mpSend = o => { if (MP.ws && MP.ws.readyState === 1) MP.ws.send(JSON.stringify(o)); };
 const mpBcast = (event, payload) => mpSend({ topic: mpTopic(), event: 'broadcast', payload: { type: 'broadcast', event, payload }, ref: String(MP.ref++), join_ref: '1' });
-const mpMe = () => { const g = golferById(save.golfer); return { id: MP.myId, name: save.name || 'Player', golfer: save.golfer, gl: g ? { look: g.look, c: g.c } : null }; };
+const mpMe = () => { const g = golferById(save.golfer); return { id: MP.myId, dev: devId(), name: save.name || 'Player', golfer: save.golfer, gl: g ? { look: g.look, c: g.c } : null, rec: typeof mpRecOut === 'function' ? mpRecOut() : null, pic: typeof mpPicSafe === 'function' ? mpPicSafe(save.pic) : null }; };
 function mprr() { if (G.scr === 'mp') rerender(); }
-function mpConnect(room, role) {
-  mpClose(); MP.room = room.toUpperCase(); MP.role = role; MP.opp = null; MP.status = 'Connecting…'; MP.started = false;
+function mpConnect(room, role, keep) { /* v126: keep = reconnecting to the same room mid-match: the match state stays */
+  mpClose(keep); MP.room = room.toUpperCase(); MP.role = role; if (!keep) { MP.opp = null; MP.status = 'Connecting…'; MP.started = false; MP.everJoined = false; MP.hcfg = null; }
   let ws; try { ws = MP.ws = new WebSocket(mpUrl()); } catch (e) { MP.status = 'Could not open a connection'; mprr(); return; }
   ws.onopen = () => { mpSend({ topic: mpTopic(), event: 'phx_join', payload: { config: { broadcast: { self: false, ack: false }, presence: { key: '' }, postgres_changes: [], private: false }, access_token: onKey() || undefined }, ref: String(MP.ref++), join_ref: '1' });
     MP.hb = setInterval(() => mpSend({ topic: 'phoenix', event: 'heartbeat', payload: {}, ref: String(MP.ref++) }), 25000); };
   ws.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch (x) { return; }
     if (m.event === 'phx_reply' && m.topic === mpTopic() && m.payload) {
-      if (m.payload.status === 'ok' && !MP.joined) { MP.joined = true; MP.status = role === 'host' ? 'Waiting for your friend to join with this code…' : 'Looking for the host…'; mpBcast('hello', mpMe()); mprr(); }
+      if (m.payload.status === 'ok' && !MP.joined) { MP.joined = true; MP.everJoined = true; MP.rcN = 0; if (!keep) MP.status = role === 'host' ? 'Waiting for your friend to join with this code…' : 'Looking for the host…'; mpBcast('hello', mpMe()); mprr(); }
       else if (m.payload.status === 'error') { MP.status = 'The live server said no: ' + esc(JSON.stringify(m.payload.response || '')); mprr(); } }
     else if (m.event === 'broadcast' && m.payload) mpOn(m.payload.event, m.payload.payload || {});
     else if (m.event === 'phx_error' || m.event === 'phx_close') { MP.status = 'The room closed'; mprr(); } };
-  ws.onclose = () => { clearInterval(MP.hb); if (MP.ws === ws) { MP.joined = false; MP.status = 'Disconnected'; mprr(); } };
+  ws.onclose = () => { clearInterval(MP.hb); if (MP.ws === ws) { MP.joined = false; MP.ws = null; MP.status = 'Disconnected'; if (typeof mpLost === 'function') mpLost(); mprr(); } };
   ws.onerror = () => { MP.status = 'Could not reach the live server (offline, or this page blocks connections)'; mprr(); };
 }
-function mpClose() { if (MP.joined) mpBcast('bye', { id: MP.myId }); if (MP.ws) { const w = MP.ws; MP.ws = null; try { w.onclose = null; w.close(); } catch (e) {} } clearInterval(MP.hb); MP.joined = false; }
+function mpClose(keep) { clearTimeout(MP.rcT); if (MP.joined && !keep) mpBcast('bye', { id: MP.myId }); if (MP.ws) { const w = MP.ws; MP.ws = null; try { w.onclose = null; w.onmessage = null; w.onerror = null; setTimeout(() => { try { w.close(); } catch (e) {} }, MP.joined ? 600 : 0); } catch (e) {} } clearInterval(MP.hb); MP.joined = false; } /* v126: close a moment later, so a forfeit or bye is sent first */
 function mpOn(ev, p) {
   if (p.id === MP.myId) return;
-  if (ev === 'hello' || ev === 'welcome') { const fresh = !MP.opp || MP.opp.id !== p.id; MP.opp = Object.assign(MP.opp && !fresh ? MP.opp : {}, { id: p.id, name: p.name, golfer: p.golfer, gl: p.gl || null, seen: Date.now() }); MP.oDef = null;
+  if (ev === 'hello' || ev === 'welcome') { const fresh = !MP.opp || MP.opp.id !== p.id; MP.opp = Object.assign(MP.opp && !fresh ? MP.opp : {}, { id: p.id, dev: p.dev || null, name: p.name, golfer: p.golfer, gl: p.gl || null, rec: p.rec || null, pic: p.pic || null, seen: Date.now() }); MP.oDef = null;
     if (ev === 'hello') mpBcast('welcome', mpMe()); MP.status = MP.role === 'host' ? `${esc(p.name)} is here. Pick the course and start.` : `In the room with ${esc(p.name)}. Waiting for them to start…`; SFX.play('chat'); mprr(); }
   else if (ev === 'start' && MP.role === 'guest' && !(MP.started && MP.myR && MP.myR.cur < MP.myR.n && G.r === MP.myR)) { if (G.mode === 'spec') mpSpecLeave(true); mpBegin(p.cfg); }
   else if (ev === 'ping' && MP.opp) { MP.opp.seen = Date.now(); }
@@ -20250,8 +20296,8 @@ function mpWinScene(o) { if (!MP.opp || MP.winShown === MP.matchNo) return; MP.w
 .mpw .av{width:calc(var(--u)*17);height:calc(var(--u)*17);border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 calc(var(--u)*8.5) 'Barlow Condensed',sans-serif;color:#fff;border:calc(var(--u)*.7) solid rgba(255,255,255,.8)}.mpw .pl.w .av{border-color:#f3c84a;box-shadow:0 0 calc(var(--u)*8) rgba(243,200,74,.7)}.mpw .pl.w b{color:#f3dc9a}.mpw .x{font:800 calc(var(--u)*5) 'Barlow Condensed',sans-serif;letter-spacing:.2em;color:#5aa9ff}
 .mpw .meta{font:600 calc(var(--u)*4.6) 'Barlow',sans-serif;color:#b9c9dc}@media(prefers-reduced-motion:reduce){.mpw>*,.mpw .trw:before{animation:none}}</style>
   <div class="u2">VICTORY</div><div class="trw"><div class="trc">${typeof ADM_ICONS !== 'undefined' ? ADM_ICONS.trophy : ''}</div></div>
-  <div><div class="big">You win!</div><div class="sub">${quit ? `${on} quit the match` : tot !== null && ot !== null ? `${tot} to ${ot}` : 'What a round'}</div></div>
-  <div class="vs"><div class="pl w"><div class="av" style="background:${invCol(save.name)}">${ini(save.name)}</div><b>${esc(save.name)}</b><i>WINNER${tot !== null ? ' · ' + tot : ''}</i></div><div class="x">VS</div><div class="pl"><div class="av" style="background:${invCol(MP.opp.name)}">${ini(MP.opp.name)}</div><b>${on}</b><i>${quit ? 'QUIT' : ot !== null ? 'RUNNER-UP · ' + ot : 'RUNNER-UP'}</i></div></div>
+  <div><div class="big">You win!</div><div class="sub">${quit ? `${on} ${MP.winWhy === 'dc' ? 'lost connection' : 'quit the match'}` : tot !== null && ot !== null ? `${tot} to ${ot}` : 'What a round'}</div></div>
+  <div class="vs"><div class="pl w">${mpAvHTML(save.name, save.pic, 'av')}<b>${esc(save.name)}</b>${mpRecHTML(mpRecOut(true), 1)}<i>WINNER${tot !== null ? ' · ' + tot : ''}</i></div><div class="x">VS</div><div class="pl">${mpAvHTML(MP.opp.name, MP.opp.pic, 'av')}<b>${on}</b>${mpRecHTML(MP.opp.rec, 1)}<i>${quit ? (MP.winWhy === 'dc' ? 'DISCONNECTED' : 'QUIT') : ot !== null ? 'RUNNER-UP · ' + ot : 'RUNNER-UP'}</i></div></div>
   <div class="meta">${course ? esc(course.name) + (MP.cfg0 ? ' · ' + MP.cfg0.n + ' holes' : '') : ''}${h ? '<br>' + h : ''}</div>
   <div class="row" style="gap:calc(var(--u)*3);flex-wrap:wrap;justify-content:center">${alive ? '<button class="btn y" data-a="mpRematch">REMATCH</button>' : ''}<button class="btn ${alive ? 'g' : 'y'}" data-m="close">${quit ? 'CONTINUE' : 'SEE THE SCORECARD'}</button></div></div>`);
   SFX.play('trophy'); if (typeof admFxRun === 'function') { admFxRun('fireworks', { keep: true }); setTimeout(() => admFxRun('pop', { keep: true }), 500); setTimeout(() => admFxRun('pop', { keep: true }), 1800); } }
@@ -20263,8 +20309,8 @@ function mpLoseScene() { if (!MP.opp || MP.loseShown === MP.matchNo) return; MP.
 .mpw .av{width:calc(var(--u)*17);height:calc(var(--u)*17);border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 calc(var(--u)*8.5) 'Barlow Condensed',sans-serif;color:#fff;border:calc(var(--u)*.7) solid rgba(255,255,255,.6)}.mpw .pl.w .av{border-color:#f3c84a;box-shadow:0 0 calc(var(--u)*8) rgba(243,200,74,.7)}.mpw .pl.w b{color:#f3dc9a}.mpw .x{font:800 calc(var(--u)*5) 'Barlow Condensed',sans-serif;letter-spacing:.2em;color:#5aa9ff}
 .mpw .meta{font:600 calc(var(--u)*4.6) 'Barlow',sans-serif;color:#b9c9dc}@media(prefers-reduced-motion:reduce){.mpw>*{animation:none}}</style>
   <div class="u2">FULL TIME</div><div class="trc">2</div>
-  <div><div class="big">You lost</div><div class="sub">${on} wins${tot !== null && ot !== null ? ` · ${ot} to ${tot}` : ''}</div></div>
-  <div class="vs"><div class="pl w"><div class="av" style="background:${invCol(MP.opp.name)}">${ini(MP.opp.name)}</div><b>${on}</b><i>WINNER${ot !== null ? ' · ' + ot : ''}</i></div><div class="x">VS</div><div class="pl"><div class="av" style="background:${invCol(save.name)}">${ini(save.name)}</div><b>${esc(save.name)}</b><i>RUNNER-UP${tot !== null ? ' · ' + tot : ''}</i></div></div>
+  <div><div class="big">You lost</div><div class="sub">${on} wins${MP.loseWhy === 'dc' ? ' · you lost connection' : tot !== null && ot !== null ? ` · ${ot} to ${tot}` : ''}</div></div>
+  <div class="vs"><div class="pl w">${mpAvHTML(MP.opp.name, MP.opp.pic, 'av')}<b>${on}</b>${mpRecHTML(MP.opp.rec, 1)}<i>WINNER${ot !== null && MP.loseWhy !== 'dc' ? ' · ' + ot : ''}</i></div><div class="x">VS</div><div class="pl">${mpAvHTML(save.name, save.pic, 'av')}<b>${esc(save.name)}</b>${mpRecHTML(mpRecOut(true), 1)}<i>RUNNER-UP${tot !== null ? ' · ' + tot : ''}</i></div></div>
   <div class="meta">${course ? esc(course.name) + (MP.cfg0 ? ' · ' + MP.cfg0.n + ' holes' : '') : ''}${h ? '<br>' + h : ''}<br><i>Good game. Get them next time.</i></div>
   <div class="row" style="gap:calc(var(--u)*3);flex-wrap:wrap;justify-content:center">${alive ? '<button class="btn y" data-a="mpRematch">REMATCH</button>' : ''}<button class="btn ${alive ? 'g' : 'y'}" data-m="close">SEE THE SCORECARD</button></div></div>`);
   SFX.play('err'); if (typeof admFxRun === 'function') admFxRun('drizzle', { keep: true }); }
@@ -20319,7 +20365,7 @@ const mpHappy = t => /good\s*job|good\s*game|well\s*done|🎉/i.test(String(t ||
 function mpPop() { const st = $('stage'); if (!st || typeof admFxRun !== 'function') return; const sr = st.getBoundingClientRect(); admFxRun('pop', { keep: true, origin: { x: st.clientWidth / 2, y: (window.innerHeight * .14 + 30 - sr.top) * (st.clientHeight / sr.height) } }); }
 function mpSay(txt, k) { if (Date.now() - (MP.emoT || 0) < 1000) return false; txt = String(txt || '').replace(/[<>]/g, '').trim().slice(0, 60); if (!txt) return false; MP.emoT = Date.now(); mpBcast('emo', k ? { id: MP.myId, k } : { id: MP.myId, t: txt }); mpBubble('You', txt); if (mpHappy(txt)) mpPop(); return true; }
 { const css = document.createElement('style'); css.textContent = `#mpemo{position:fixed;left:12px;top:calc(50% + 64px);z-index:70;display:block}
-#mpemo .mpemob{width:50px;height:50px;border-radius:50%;border:2px solid #4f8fe8;background:#0a2a66;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.5)}#mpemo .mpemob svg{width:27px;height:27px;display:block}#mpemo .mpemob:active{background:#12409a}
+#mpemo .mpemob{width:50px;height:50px;border-radius:50%;border:2px solid #3a4a66;background:#1c2638;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.5)}#mpemo .mpemob svg{width:27px;height:27px;display:block}#mpemo .mpemob:active{background:#26324a}
 #mpemo .mpemol{display:none}
 #mpemo.open .mpemol{display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;position:fixed;left:50%;top:6vh;transform:translateX(-50%);width:min(560px,94vw);max-height:72vh;max-width:none;padding:0;border-radius:18px;background:rgba(6,16,36,.97);border:2px solid #2f7de1;box-shadow:0 16px 46px rgba(0,0,0,.65);overflow:hidden;z-index:90}
 #mpemo .mpemh{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid rgba(124,199,255,.25);flex:none}#mpemo .mpemh b{font:800 18px 'Barlow Condensed',sans-serif;letter-spacing:.18em;color:#7cc7ff}
@@ -20333,7 +20379,7 @@ function mpSay(txt, k) { if (Date.now() - (MP.emoT || 0) < 1000) return false; t
 #mpcel .cw{min-width:300px;max-width:86vw;padding:18px 30px 20px;border-radius:20px;background:rgba(6,16,36,.94);border:2px solid #7cc7ff;text-align:center;box-shadow:0 14px 44px rgba(0,0,0,.65);display:flex;flex-direction:column;gap:4px}#mpcel .cw.g{border-color:#f3c84a;box-shadow:0 0 40px rgba(243,200,74,.45),0 14px 44px rgba(0,0,0,.65)}#mpcel .cw.b{border-color:#8a96a6}
 #mpcel i{font:800 14px 'Barlow Condensed',sans-serif;letter-spacing:.24em;font-style:normal;color:#7cc7ff}#mpcel .g i{color:#f3c84a}#mpcel b{font:800 46px 'Barlow Condensed',sans-serif;letter-spacing:.04em;color:#fff;line-height:1}#mpcel .g b{color:#f3dc9a}#mpcel span{font:700 18px 'Barlow Condensed',sans-serif;letter-spacing:.1em;color:#cfe1ff;text-transform:uppercase}#mpcel em{font:italic 500 16px 'Playfair Display',Georgia,serif;color:#b9c9dc}
 #mpturn{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:65;pointer-events:none;display:none;align-items:center;gap:10px;padding:6px 16px 7px;border-radius:99px;background:rgba(6,16,36,.9);border:2px solid #7cc7ff;color:#fff;white-space:nowrap}#mpturn.y{border-color:#f3c84a}#mpturn i{font:800 12px 'Barlow Condensed',sans-serif;letter-spacing:.22em;font-style:normal;color:#7cc7ff}#mpturn.y i{color:#f3c84a}#mpturn b{font:800 17px 'Barlow Condensed',sans-serif;letter-spacing:.06em}`; document.head.appendChild(css); }
-const MP_CHAT_ICON = '<svg viewBox="0 0 24 24"><path d="M4 3.5h16a2.5 2.5 0 0 1 2.5 2.5v9A2.5 2.5 0 0 1 20 17.5h-9.3L6 21.2v-3.7H4A2.5 2.5 0 0 1 1.5 15V6A2.5 2.5 0 0 1 4 3.5z" fill="#fff"/><circle cx="7.6" cy="10.6" r="1.35" fill="#0a2a66"/><circle cx="12" cy="10.6" r="1.35" fill="#0a2a66"/><circle cx="16.4" cy="10.6" r="1.35" fill="#0a2a66"/></svg>';
+const MP_CHAT_ICON = '<svg viewBox="0 0 24 24"><path d="M4 3.5h16a2.5 2.5 0 0 1 2.5 2.5v9A2.5 2.5 0 0 1 20 17.5h-9.3L6 21.2v-3.7H4A2.5 2.5 0 0 1 1.5 15V6A2.5 2.5 0 0 1 4 3.5z" fill="#d8e0ec"/></svg>';
 function mpEmoBar() { let el = document.getElementById('mpemo'); const show = MP.joined && MP.opp && !MP.opp.gone && ((G.r && G.r.mp && G.scr === 'game') || G.mode === 'spec' && G.scr === 'game' || (G.scr === 'summary' && MP.myR));
   if (!show) { if (el) el.remove(); return; }
   if (!el) { el = document.createElement('div'); el.id = 'mpemo'; el.innerHTML = `<button class="mpemob" data-e="open" aria-label="Chat">${MP_CHAT_ICON}</button><div class="mpemol"><div class="mpemh"><b>CHAT</b><button data-e="close" aria-label="Close">&times;</button></div><div class="mpemin"><input id="mpemt" maxlength="60" placeholder="Type your own message…" autocomplete="off"><button data-e="send">SEND</button></div><div class="mpemb">${MP_EMO_GROUPS.map(([gn, ks]) => `<div class="mpemog${gn === 'Quick' ? ' q' : ''}"><i>${gn}</i>${ks.map(k => `<button data-e="${k}">${esc(MP_EMO[k])}</button>`).join('')}</div>`).join('')}</div></div>`; document.body.appendChild(el);
@@ -20378,7 +20424,7 @@ function mpSpecTick() { if (G.mode !== 'spec' || G.phase !== 'spec') return; con
   if (o.fin && !pending) { mpSpecLeave(); toast(`<b>${esc(MP.opp.name)}</b> has finished.`); return; }
   if (o.hole > G.spec.hole && !pending) mpSpecHole(Math.min(o.hole, MP.cfg0.n - 1)); }
 setInterval(() => { if (MP.joined && MP.myR && !(G.r && G.r.mp && G.scr === 'game') && Date.now() - (MP.pingT || 0) > 8000) { MP.pingT = Date.now(); mpBcast('ping', { id: MP.myId }); } }, 2000);
-const mpAlive = () => MP.opp && !MP.opp.gone && Date.now() - (MP.opp.seen || 0) < 45000;
+const mpAlive = () => MP.opp && !MP.opp.gone && (Date.now() - (MP.opp.seen || 0) < 45000 || !!(MP.started && MP.myR && MP.recNo !== MP.matchNo)); /* v126: in a live match they count as here until the disconnect clock runs out */
 /* called by nextStep: wait at the end of a hole until your friend has finished it too */
 function mpHold(r) {
   if (!r.mp || !mpAlive() || !MP.opp.st) return false;
@@ -20555,13 +20601,13 @@ const invHTML = v => `<div class="ivc"><style>.ivc{display:flex;flex-direction:c
 .ivt{font:700 calc(var(--u)*9.5) 'Barlow Condensed',sans-serif;color:#fff;text-transform:uppercase;line-height:1.1}.ivs{font:600 calc(var(--u)*5) 'Barlow',sans-serif;color:#b9c9dc;margin-top:calc(var(--u)*2)}
 .ivroom{display:inline-flex;align-items:center;gap:calc(var(--u)*3);margin-top:calc(var(--u)*5);padding:calc(var(--u)*1.6) calc(var(--u)*4);border-radius:99px;background:rgba(90,169,255,.12);border:1px dashed rgba(90,169,255,.6)}.ivroom i{font:700 calc(var(--u)*3.2) 'Barlow Condensed',sans-serif;font-style:normal;letter-spacing:.2em;color:#8fbfff}.ivroom b{font:800 calc(var(--u)*6) 'Barlow Condensed',sans-serif;letter-spacing:.18em;color:#fff}
 @media(prefers-reduced-motion:reduce){.ivc>*{animation:none}}</style><div class="u2">1V1 CHALLENGE</div>
-  <div class="ivcard"><div class="ivrib">PIXEL LINKS LIVE</div><div class="ivvs"><div class="ivp"><div class="ivav" style="background:${invCol(v.from_name)}">${esc(String(v.from_name || '?').trim().slice(0, 1).toUpperCase())}</div><b>${esc(v.from_name)}</b></div>
+  <div class="ivcard"><div class="ivrib">PIXEL LINKS LIVE</div><div class="ivvs"><div class="ivp">${mpAvHTML(v.from_name, v.pic, 'ivav')}<b>${esc(v.from_name)}</b>${mpRecHTML(v.rec, 1)}</div>
     <div class="ivx"><svg viewBox="0 0 64 64"><path d="M12 10l30 34M52 10L22 44" stroke="#f3dc9a" stroke-width="5" stroke-linecap="round"/><circle cx="46" cy="50" r="5" fill="#fff"/><circle cx="18" cy="50" r="5" fill="#fff"/></svg><span>VS</span></div>
-    <div class="ivp me"><div class="ivav" style="background:${invCol(save.name)}">${esc(String(save.name || '?').trim().slice(0, 1).toUpperCase())}</div><b>${esc(save.name)}</b></div></div>
+    <div class="ivp me">${mpAvHTML(save.name, save.pic, 'ivav')}<b>${esc(save.name)}</b>${mpRecHTML(mpRecOut(true), 1)}</div></div>
     <div class="ivt">${esc(v.from_name)} challenged you</div><div class="ivs">A head-to-head round. They pick the course and start once you are in.</div><div class="ivroom"><i>ROOM</i><b>${esc(v.room)}</b></div></div>
   <div class="row" style="gap:calc(var(--u)*3)"><button class="btn y" data-a="invJoin" data-v="${v.id}|${esc(v.room)}">ACCEPT & JOIN</button><button class="btn g" data-a="invNo" data-v="${v.id}">DECLINE</button></div></div>`;
 async function invPoll() { if (!onReady() || document.hidden || MP.joined || G.scr === 'game') return; try { const since = new Date(Date.now() - 180000).toISOString();
-  const rows = await onApi(`invites?to_id=eq.${encodeURIComponent(devId())}&seen=eq.false&created_at=gt.${encodeURIComponent(since)}&order=created_at.desc&limit=1`); const v = rows && rows[0]; if (!v || INV.seen[v.id]) return; INV.seen[v.id] = 1;
+  const rows = await onApi(`invites?to_id=eq.${encodeURIComponent(devId())}&seen=eq.false&created_at=gt.${encodeURIComponent(since)}&order=created_at.desc&limit=1`); const v = rows && rows[0]; if (!v || INV.seen[v.id] || INV.seen['r' + v.room]) return; INV.seen[v.id] = 1; INV.seen['r' + v.room] = 1;
   SFX.play('chat'); showModal(invHTML(v)); } catch (e) {} }
 setInterval(invPoll, 15000); setTimeout(invPoll, 8000);
 
@@ -20642,6 +20688,354 @@ setInterval(() => { try { if (save.ghost) { if (ON.rows) ON.rows = ON.rows.filte
 (() => { const st = document.createElement('style'); st.textContent = `.cbox.neg .coinsVal{color:#ff5a5a!important}.cbox.neg{box-shadow:0 0 0 1px rgba(255,90,90,.5) inset}.admchk{flex-direction:row!important;align-items:center;gap:calc(var(--u)*1.5)}.admchk input{width:auto}`; document.head.appendChild(st); })();
 /* hidden players are not offered in the chat's private-message search */
 { const _cp = chPlayers; chPlayers = async function () { const r = await _cp.apply(this, arguments); try { await onHiddenNames(); if (Array.isArray(CH.players) && ADMX_GH.set && ADMX_GH.set.size) CH.players = CH.players.filter(p => !ADMX_GH.set.has(admKey(p.name || ''))); } catch (e) {} return r; }; }
+
+/* ---------- v126: 1v1 upgrades. Profile pictures, 1v1 records and an estimated win rate, a 30 s disconnect clock,
+   reconnecting, public rooms, a lobby channel so invites arrive at once, a 1V1 leaderboard, and a new look ---------- */
+
+/* ---- profile pictures: a photo (shrunk to 72 px), an icon on a colour, or your initial on a colour ---- */
+const MP_ICONS = {
+  ball: '<circle cx="12" cy="12" r="8" fill="#fff"/><g fill="rgba(0,0,0,.16)"><circle cx="9" cy="9" r="1"/><circle cx="12.5" cy="8" r="1"/><circle cx="15.5" cy="10" r="1"/><circle cx="8" cy="12.5" r="1"/><circle cx="11.5" cy="11.5" r="1"/><circle cx="15" cy="13.5" r="1"/><circle cx="10" cy="15.5" r="1"/><circle cx="13" cy="15.5" r="1"/></g>',
+  flag: '<path d="M8 3.5v17" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M8.9 4h9l-2.6 3.4 2.6 3.4h-9z" fill="#fff"/><ellipse cx="9" cy="20.5" rx="5" ry="1.4" fill="rgba(255,255,255,.55)"/>',
+  club: '<path d="M15.5 3 9.2 17.4" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/><path d="M9.6 16.2 5 18.6c-.7.4-.6 1.4.2 1.6l4.2.9c.9.2 1.7-.3 1.9-1.2l.4-2.4z" fill="#fff"/>',
+  trophy: '<path d="M7 4h10v4.5a5 5 0 0 1-10 0z" fill="#fff"/><path d="M7 5.5H4.5v1.2A3.3 3.3 0 0 0 7.6 10M17 5.5h2.5v1.2a3.3 3.3 0 0 1-3.1 3.3" stroke="#fff" stroke-width="1.4" fill="none"/><path d="M11 13h2v3.2h-2z" fill="#fff"/><rect x="7.5" y="16.5" width="9" height="3" rx="1" fill="#fff"/>',
+  star: '<path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z" fill="#fff"/>',
+  crown: '<path d="M4 8.5 8 12l4-6 4 6 4-3.5-1.6 9H5.6z" fill="#fff"/><rect x="5.6" y="18.4" width="12.8" height="2" rx=".8" fill="#fff"/>',
+  bolt: '<path d="M13.5 2.5 5.5 13.6h5.4L9.8 21.5l8.7-11.6H13z" fill="#fff"/>',
+  heart: '<path d="M12 20.3 4.7 13.4a4.6 4.6 0 0 1 6.5-6.5l.8.8.8-.8a4.6 4.6 0 0 1 6.5 6.5z" fill="#fff"/>',
+  flame: '<path d="M12.5 2.8c.6 3.2 4.6 5 4.6 9.6a5.1 5.1 0 0 1-10.2 0c0-2.3 1.2-3.8 2.4-4.8.1 1.6.8 2.8 2 3.2-.6-3.1-.1-5.9 1.2-8z" fill="#fff"/>',
+  wave: '<path d="M3 14c2.2 0 2.2-2 4.5-2s2.3 2 4.5 2 2.3-2 4.5-2 2.3 2 4.5 2" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M3 18.5c2.2 0 2.2-2 4.5-2s2.3 2 4.5 2 2.3-2 4.5-2 2.3 2 4.5 2" stroke="rgba(255,255,255,.6)" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="15.5" cy="6.5" r="2.6" fill="#fff"/>',
+  cap: '<path d="M4 14.2a8 8 0 0 1 16 0z" fill="#fff"/><path d="M12 14.2h9.4c.6 0 .8.8.2 1.1-1.6.8-4 1.2-9.6 1.2z" fill="rgba(255,255,255,.75)"/><circle cx="12" cy="6.4" r="1" fill="#fff"/>',
+  tee: '<circle cx="12" cy="6.5" r="3.6" fill="#fff"/><path d="M8.4 10.6h7.2L13 13.4v6.4c0 .8-2 .8-2 0v-6.4z" fill="#fff"/>' };
+const MP_COLS = ['#2f7de1', '#1c2638', '#e5533d', '#2f9e5a', '#8a4fd8', '#f0a020', '#1aa6a6', '#d84a8a', '#a0702a', '#5a6b7e'];
+function mpPicSafe(p) { if (!p || typeof p !== 'object') return null; const c = typeof p.c === 'string' && /^#[0-9a-f]{6}$/i.test(p.c) ? p.c : null;
+  if (p.t === 'img' && typeof p.d === 'string' && p.d.length < 14000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p.d)) return { t: 'img', d: p.d };
+  if (p.t === 'ico' && typeof p.k === 'string' && Object.prototype.hasOwnProperty.call(MP_ICONS, p.k)) return { t: 'ico', k: p.k, c: c || '#2f7de1' };
+  if (p.t === 'ini' && c) return { t: 'ini', c }; return null; }
+function mpAvHTML(name, pic, cls, xs) { const P = mpPicSafe(pic), ini = esc(String(name || '?').trim().slice(0, 1).toUpperCase() || '?'), st = xs || '';
+  if (P && P.t === 'img') return `<div class="${cls} mpavi" style="background:#1a2230 url('${P.d}') center/cover no-repeat;${st}"></div>`;
+  if (P && P.t === 'ico') return `<div class="${cls} mpavc" style="background:${P.c};${st}"><svg viewBox="0 0 24 24">${MP_ICONS[P.k]}</svg></div>`;
+  return `<div class="${cls}" style="background:${P ? P.c : invCol(name)};${st}">${ini}</div>`; }
+
+/* ---- 1v1 records: summed from your head-to-heads. The estimated win rate adds one win and one loss before it
+   divides, so a 1-0 start reads 67%, not 100%, and it settles on your real rate as you play more ---- */
+function mpTot() { let w = 0, l = 0, d = 0; const H = save.h2h || {}; for (const k in H) { const R = H[k] || {}; w += +R.w || 0; l += +R.l || 0; d += +R.t || 0; } return { w, l, d }; }
+const mpShowStats = () => !(save.settings && save.settings.mpStats === false);
+function mpRecOut(force) { return force || mpShowStats() ? mpTot() : null; }
+function mpRecSafe(r) { if (!r || typeof r !== 'object') return null; const f = v => Math.max(0, Math.min(1e6, Math.floor(+v || 0))); return { w: f(r.w), l: f(r.l), d: f(r.d) }; }
+const mpEst = R => (R.w + .5 * R.d + 1) / (R.w + R.l + R.d + 2);
+const mpPct = R => Math.round(mpEst(R) * 100) + '%';
+function mpRecHTML(r, big, always) { if (!always && !mpShowStats()) return ''; const R = mpRecSafe(r); if (!R) return '';
+  const n = R.w + R.l + R.d, c = 'mprec' + (big ? ' mprb' : ''); if (!n) return `<span class="${c}"><span class="z">NO 1V1S YET</span></span>`;
+  return `<span class="${c}" title="Wins, losses and draws in 1v1s. The % is the estimated win rate."><span class="g"><span class="n">${R.w}</span>W</span><span class="g"><span class="n">${R.l}</span>L</span><span class="g"><span class="n">${R.d}</span>D</span><span class="p">${mpPct(R)}</span></span>`; }
+
+/* ---- the disconnect clock: when it is their turn and nothing has come from them for 8 s, they have 30 s to come back ---- */
+const MP_DC = 30;
+const mpLive = () => !!(MP.started && MP.myR && MP.opp && !MP.opp.gone && MP.recNo !== MP.matchNo);
+const mpStale = () => !!(MP.opp && !MP.opp.gone && Date.now() - (MP.opp.seen || 0) > 8000);
+function mpTheirTurn() { const r = MP.myR; if (!r) return false; return G.mode === 'spec' || r.cur >= r.n || (G.r === r && (G.phase === 'mpturn' || G.phase === 'guest' || G.mpWait !== undefined)); }
+function mpEndLocal() { MP.myR = null; MP.started = false; MP.oq = []; clearInterval(MP.tick); save.round = null; persist(); G.mpWait = undefined; G.mpTurn = undefined; closeModal(); try { if (G.mode === 'spec') mpSpecLeave(true); } catch (e) {} try { exitGame(); } catch (e) {} G.mode = 'round'; hideBanner(); showScreen('title'); mpBox(); }
+function mpDcWin() { const o = MP.opp; if (!o || !mpLive()) return; MP.dcT = 0; o.dc = MP.matchNo; o.gone = true; o.forfeit = true; MP.winWhy = 'dc'; MP.oq = []; mpDcBar(null);
+  mpRecord('w'); toast(`<b>${esc(o.name)}</b> lost connection. <b>You win!</b>`); mpWinByQuit(); }
+function mpDcBar(o) { let el = document.getElementById('mpdc'); if (!o) { if (el) el.style.display = 'none'; return; }
+  if (!el) { el = document.createElement('div'); el.id = 'mpdc'; document.body.appendChild(el); }
+  const h = o.me ? `<span class="dci">${MP_WIFI_OFF}</span><div><b>YOU LOST CONNECTION</b><i>Reconnecting… stay on this screen</i></div>`
+    : `${mpAvHTML(MP.opp.name, MP.opp.pic, 'dcav')}<div><b>${esc(MP.opp.name).toUpperCase()} · DISCONNECTED</b><i>You win if they are not back in time</i></div><div class="dct${o.left <= 10 ? ' hot' : ''}">${mpClock(o.left)}</div><div class="dcbar"><i style="width:${Math.max(0, o.left / MP_DC * 100).toFixed(1)}%"></i></div>`;
+  if (el._h !== h) { el._h = h; el.innerHTML = h; } el.className = o.me ? 'me' : ''; el.style.display = 'flex'; }
+const mpClock = t => { const s = Math.max(0, Math.ceil(t)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+const MP_WIFI_OFF = '<svg viewBox="0 0 24 24"><path d="M2.5 9a14 14 0 0 1 19 0M5.8 12.4a9.3 9.3 0 0 1 12.4 0M9.2 15.8a4.6 4.6 0 0 1 5.6 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="12" cy="19" r="1.6" fill="#fff"/><path d="M4 4l16 16" stroke="#ff6b6b" stroke-width="2.2" stroke-linecap="round"/></svg>';
+setInterval(() => { if (!mpLive()) { if (MP.dcT) MP.dcT = 0; mpDcBar(null); return; }
+  if (!MP.joined) { MP.dcT = 0; mpDcBar({ me: true }); return; }
+  if (Date.now() - (MP.rjT || 0) < 5000) { mpDcBar(null); return; } /* just reconnected ourselves: give their next message a moment */
+  if (mpStale() && mpTheirTurn()) { if (!MP.dcT) { MP.dcT = Date.now(); SFX.play('err'); } const left = MP_DC - (Date.now() - MP.dcT) / 1000; if (left <= 0) { mpDcWin(); return; } mpDcBar({ left }); }
+  else { if (MP.dcT && !mpStale()) toast(`<b>${esc(MP.opp.name)}</b> is back`); MP.dcT = 0; mpDcBar(null); } }, 250);
+
+/* ---- reconnecting: a dropped connection (tunnel, phone asleep, wifi swap) rejoins the same room with the match intact ---- */
+function mpLost() { if (!MP.room || !MP.everJoined) return; MP.rcN = (MP.rcN || 0) + 1; if (MP.rcN > 80) { MP.status = 'Connection lost. Leave the room and try again.'; return; }
+  MP.status = 'Connection lost. Reconnecting…'; clearTimeout(MP.rcT); MP.rcT = setTimeout(() => { if (!MP.joined && MP.room) mpConnect(MP.room, MP.role, true); }, Math.min(4000, 600 * MP.rcN)); }
+{ const _mc = mpConnect; mpConnect = function (room, role, keep) { const r = _mc.apply(this, arguments); const ws = MP.ws; if (ws) { const om = ws.onmessage; ws.onmessage = e => { MP.lastRx = Date.now(); if (keep && /"phx_reply"/.test(e.data)) MP.rjT = Date.now(); om(e); }; } MP.lastRx = Date.now(); if (keep) MP.rjT = Date.now(); return r; }; }
+function mpKick() { /* a socket that looks open but has gone quiet: drop it and rejoin */ const w = MP.ws; if (!w) return; MP.ws = null; MP.joined = false; try { w.onclose = null; w.onmessage = null; w.close(); } catch (e) {} clearInterval(MP.hb); mpLost(); }
+document.addEventListener('visibilitychange', () => { if (document.hidden || !MP.room || !MP.everJoined) return;
+  if (!MP.ws && !MP.joined) { clearTimeout(MP.rcT); mpConnect(MP.room, MP.role, true); return; }
+  if (MP.joined && Date.now() - (MP.lastRx || 0) > 15000) { mpSend({ topic: 'phoenix', event: 'heartbeat', payload: {}, ref: String(MP.ref++) }); const t0 = Date.now(); setTimeout(() => { if (MP.joined && (MP.lastRx || 0) < t0) mpKick(); }, 3500); } });
+/* closing or reloading the page mid-match is a forfeit: tell them straight away rather than make them wait out the clock */
+addEventListener('beforeunload', () => { if (mpLive() && MP.joined) { try { mpBcast('forfeit', { id: MP.myId }); MP.forfeitSelf = true; mpRecord('l'); MP.forfeitSelf = false; } catch (e) {} } });
+/* a heartbeat in the room before the match, so the host's START stays live and a vanished friend shows as gone */
+setInterval(() => { if (MP.joined && !MP.myR && Date.now() - (MP.pingT || 0) > 5000) { MP.pingT = Date.now(); mpBcast('ping', { id: MP.myId }); } }, 1000);
+{ const _mb = mpBegin; mpBegin = function () { MP.winWhy = MP.loseWhy = null; MP.dcT = 0; if (typeof lbRoomGone === 'function') lbRoomGone(); return _mb.apply(this, arguments); }; }
+/* after a result, push the new record to the 1V1 leaderboard */
+{ const _mr = mpRecord; mpRecord = function () { const n = MP.recNo; const r = _mr.apply(this, arguments); if (MP.recNo !== n) setTimeout(() => { try { admBeat(true); } catch (e) {} }, 1500); return r; }; }
+
+/* quitting while they are disconnected: you can wait for the win, or leave with no result. If they already quit, you win */
+function mpQuitModal() { const o = MP.opp; if (!o || !MP.myR) return false;
+  if (o.gone || o.forfeit) { if (MP.recNo !== MP.matchNo) mpRecord('w'); mpWinByQuit(); return true; }
+  if (!mpStale()) return false; const on = esc(o.name), left = MP.dcT ? Math.max(0, Math.ceil(MP_DC - (Date.now() - MP.dcT) / 1000)) : null;
+  showModal(`<div class="abandon"><div class="abico">${sprTag('uiIco', 'quit', 16)}</div><div class="u2">${on.toUpperCase()} HAS LOST CONNECTION</div><div class="ablist"><div>${left !== null ? `If they are not back in <b>${left}s</b>, you win the match.` : `When it is their turn, they get ${MP_DC} seconds to come back. If they don't, you win.`}</div><div>Leaving now ends the match with <b>no result</b> for either of you.</div></div><div class="row" style="gap:calc(var(--u)*4)"><button class="btn y grow" data-m="close">KEEP PLAYING</button><button class="btn r grow" data-a="mpLeaveVoid">LEAVE, NO RESULT</button></div></div>`); return true; }
+ACT.mpLeaveVoid = () => { MP.recNo = MP.matchNo; mpBcast('bye', { id: MP.myId }); mpEndLocal(); toast('You left the match. No result was recorded.'); };
+
+/* ---- what we do with messages: one opponent per room, the room-full reply, the clock-ran-out reply, the host's picks ---- */
+{ const _on = mpOn; mpOn = function (ev, p) { if (!p || p.id === MP.myId) return;
+  if (ev === 'full') { if (p.to === MP.myId && (!MP.opp || MP.opp.gone)) { mpClose(); MP.room = null; MP.status = ''; toast('That room just filled up. Try another.'); SFX.play('err'); mprr(); } return; }
+  if (ev === 'dcout') { if (p.to !== MP.myId) return; if (MP.started && MP.myR && MP.recNo !== MP.matchNo) { MP.loseWhy = 'dc'; MP.forfeitSelf = true; mpRecord('l'); MP.forfeitSelf = false; mpEndLocal(); setTimeout(mpLoseScene, 350); } mpBcast('hello', mpMe()); return; }
+  if (ev === 'cfg') { if (MP.role === 'guest' && MP.opp && p.id === MP.opp.id && p.cfg) { MP.hcfg = p.cfg; mprr(); } return; }
+  const o = MP.opp;
+  if (o && p.id && p.id !== o.id && !o.gone && (MP.started || Date.now() - (o.seen || 0) < 45000)) { if (ev === 'hello' && MP.role === 'host') mpBcast('full', { id: MP.myId, to: p.id }); return; }
+  if (o && o.dc && p.id === o.id && (ev === 'hello' || ev === 'st' || ev === 'ping' || ev === 'welcome')) { if (Date.now() - (MP.dcSentT || 0) > 3000) { MP.dcSentT = Date.now(); mpBcast('dcout', { id: MP.myId, to: p.id }); } if (ev !== 'hello') return; o.dc = null; o.gone = false; o.forfeit = false; o.st = null; }
+  if ((ev === 'st' || ev === 'emo' || ev === 'shot') && o && p.id === o.id) o.seen = Date.now();
+  const r = _on.apply(this, arguments);
+  if (ev === 'hello' && MP.role === 'host' && MP.opp && MP.opp.id === p.id) { mpBcast('cfg', { id: MP.myId, cfg: MP.cfg }); if (typeof lbRoomGone === 'function') lbRoomGone(); }
+  if ((ev === 'bye' || ev === 'forfeit') && G.scr === 'mp') mprr();
+  return r; }; }
+{ const _cf = ACT.mpCfg; ACT.mpCfg = function () { const r = _cf.apply(this, arguments); if (MP.joined && MP.role === 'host') mpBcast('cfg', { id: MP.myId, cfg: MP.cfg }); return r; }; }
+
+/* ---- the lobby: one shared live channel. Invites arrive the moment they are sent (the old check ran every 15 s), and
+   public rooms announce themselves here every few seconds. Closed while the game is in the background ---- */
+const LB = { ws: null, joined: false, ref: 1, hb: null, rooms: {}, t: 0, fails: 0, hidAt: 0, held: null };
+const LB_T = 'realtime:plg-lobby';
+const lbRaw = o => { if (LB.ws && LB.ws.readyState === 1) LB.ws.send(JSON.stringify(o)); };
+const lbSend = (event, payload) => { if (!LB.joined) return false; lbRaw({ topic: LB_T, event: 'broadcast', payload: { type: 'broadcast', event, payload }, ref: String(LB.ref++), join_ref: '1' }); return true; };
+function lbConnect() { if (LB.ws || !mpReady()) return; let ws; try { ws = LB.ws = new WebSocket(mpUrl()); } catch (e) { LB.ws = null; LB.fails++; return; }
+  ws.onopen = () => { lbRaw({ topic: LB_T, event: 'phx_join', payload: { config: { broadcast: { self: false, ack: false }, presence: { key: '' }, postgres_changes: [], private: false }, access_token: onKey() || undefined }, ref: String(LB.ref++), join_ref: '1' });
+    LB.hb = setInterval(() => lbRaw({ topic: 'phoenix', event: 'heartbeat', payload: {}, ref: String(LB.ref++) }), 25000); };
+  ws.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch (x) { return; }
+    if (m.event === 'phx_reply' && m.topic === LB_T && m.payload && m.payload.status === 'ok' && !LB.joined) { LB.joined = true; LB.fails = 0; lbSend('rooms?', { id: devId() }); lbRoomOut(true); }
+    else if (m.event === 'broadcast' && m.payload) { try { lbMsg(m.payload.event, m.payload.payload || {}); } catch (x) {} } };
+  ws.onclose = () => { clearInterval(LB.hb); if (LB.ws === ws) { LB.ws = null; LB.joined = false; LB.fails++; LB.t = Date.now(); } };
+  ws.onerror = () => {}; }
+function lbDrop() { const w = LB.ws; LB.ws = null; LB.joined = false; clearInterval(LB.hb); if (w) { try { w.onclose = null; w.close(); } catch (e) {} } }
+setInterval(() => { if (document.hidden) { if (!LB.hidAt) LB.hidAt = Date.now(); if (LB.ws && Date.now() - LB.hidAt > 45000 && !(MP.pub && MP.joined)) lbDrop(); return; } LB.hidAt = 0;
+  if (!LB.ws && mpReady() && Date.now() - LB.t > Math.min(60000, 1500 * Math.pow(2, Math.min(6, LB.fails)))) { LB.t = Date.now(); lbConnect(); } }, 1000);
+const lbRoomCode = v => String(v || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
+function lbMsg(ev, p) { const me = devId();
+  if (ev === 'inv') { if (p.to === me) lbInvite(p); }
+  else if (ev === 'room') { const room = lbRoomCode(p.room), c = courseById(p.course); if (room.length !== 4 || p.id === me || !c) return; LB.rooms[room] = { room, id: String(p.id || '').slice(0, 40), name: String(p.name || 'Player').slice(0, 40), pic: mpPicSafe(p.pic), rec: mpRecSafe(p.rec), course: c.id, n: +p.n === 18 ? 18 : 9, tee: TEES[p.tee] ? p.tee : 'member', t: Date.now() }; lbRoomsPaint(); }
+  else if (ev === 'roomx') { const room = lbRoomCode(p.room); if (LB.rooms[room]) { delete LB.rooms[room]; lbRoomsPaint(); } }
+  else if (ev === 'rooms?') lbRoomOut(true); }
+function lbInvite(p) { const room = lbRoomCode(p.room); if (room.length !== 4 || INV.seen['r' + room]) return; INV.seen['r' + room] = 1;
+  const v = { id: 0, from_name: String(p.name || 'Player').slice(0, 40), room, pic: mpPicSafe(p.pic), rec: mpRecSafe(p.rec), at: Date.now() };
+  if (MP.joined || G.scr === 'game' || document.hidden || !MODAL.classList.contains('hidden')) { LB.held = v; if (G.scr === 'game') toast(`<b>${esc(v.from_name)}</b> challenged you to a 1v1. It's waiting for you when this round ends.`); return; }
+  SFX.play('chat'); showModal(invHTML(v)); }
+setInterval(() => { const v = LB.held; if (!v) return; if (Date.now() - v.at > 180000) { LB.held = null; return; } if (!MP.joined && G.scr !== 'game' && !document.hidden && MODAL.classList.contains('hidden')) { LB.held = null; SFX.play('chat'); showModal(invHTML(v)); } }, 1500);
+{ const _is = ACT.invSend; ACT.invSend = function (v) { const r = (INV.rows || []).find(q => q.id === v), pr = _is.apply(this, arguments); if (r && MP.room) { MP.pub = false; lbRoomGone(); } if (r && MP.room) lbSend('inv', { to: r.id, id: devId(), name: (save.name || 'Player').slice(0, 40), room: MP.room, pic: mpPicSafe(save.pic), rec: mpRecOut() }); return pr; }; }
+{ const _ij = ACT.invJoin; ACT.invJoin = function (v) { const room = String(v).split('|')[1]; try { if (room && onReady()) onApi(`invites?to_id=eq.${encodeURIComponent(devId())}&room=eq.${encodeURIComponent(room)}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: { seen: true } }).catch(() => {}); } catch (e) {} return _ij.apply(this, arguments); }; }
+/* who is online: their picture and 1v1 record too, once the players table has the new columns */
+{ const _il = invLoad; invLoad = async function () { await _il.apply(this, arguments); const rows = INV.rows; if (!Array.isArray(rows) || !rows.length || !MPX_COL) return;
+  try { const ids = rows.map(r => encodeURIComponent(r.id)).join(','), x = await onApi(`players?select=id,mp_w,mp_l,mp_d,pic&id=in.(${ids})`), m = new Map((x || []).map(q => [q.id, q]));
+    for (const r of rows) { const q = m.get(r.id); if (q) { r.rec = q.mp_w == null ? null : { w: q.mp_w, l: q.mp_l, d: q.mp_d }; try { r.pic = q.pic ? JSON.parse(q.pic) : null; } catch (e) { r.pic = null; } } } if (G.scr === 'mp' && !MP.joined && !MP.ws) mpPaintOnline(); } catch (e) {} }; }
+
+/* ---- public rooms: the host says so in the lobby every 3 s until someone joins; a lobby you open asks who is hosting ---- */
+function lbRoomOut(now) { if (!(MP.pub && MP.role === 'host' && MP.joined && !MP.started && !(MP.opp && !MP.opp.gone && Date.now() - (MP.opp.seen || 0) < 20000))) return; if (!now && Date.now() - (LB.rt || 0) < 3000) return; LB.rt = Date.now();
+  lbSend('room', { room: MP.room, id: devId(), name: (save.name || 'Player').slice(0, 40), pic: mpPicSafe(save.pic), rec: mpRecOut(), course: MP.cfg.course, n: MP.cfg.n, tee: MP.cfg.tee }); }
+setInterval(() => lbRoomOut(false), 1000);
+function lbRoomGone() { if (MP.pub && MP.room) lbSend('roomx', { room: MP.room, id: devId() }); }
+const lbRoomList = () => Object.values(LB.rooms).filter(r => Date.now() - r.t < 9000 && r.room !== MP.room).sort((a, b) => a.t - b.t);
+function lbRoomsHTML() { const L = lbRoomList();
+  if (!LB.joined && !L.length) return `<div class="vxempty">${mpReady() ? 'Connecting to the lobby…' : 'Not connected.'}</div>`;
+  if (!L.length) return '<div class="vxempty">No public rooms right now. Host one and anyone on 1v1 Live can join.</div>';
+  return L.map(r => { const c = courseById(r.course); return `<div class="vxrow">${mpAvHTML(r.name, r.pic, 'vxav sm')}<div class="vxrn"><b>${esc(r.name)}</b>${mpRecHTML(r.rec)}</div><div class="vxrc"><b>${esc(c ? c.short : '')}</b><span>${r.n} HOLES · ${esc((TEES[r.tee] || {}).name || '').toUpperCase()}</span></div><button class="btn sm y" data-a="mpJoinRoom" data-v="${r.room}">JOIN</button></div>`; }).join(''); }
+function lbRoomsPaint() { const el = document.getElementById('vxRooms'); if (!el) return; const h = lbRoomsHTML(); if (el._h !== h) { el._h = h; el.innerHTML = h; } }
+setInterval(() => { if (G.scr === 'mp') lbRoomsPaint(); }, 2000);
+addEventListener('beforeunload', () => { try { lbRoomGone(); } catch (e) {} });
+
+/* ---- the look ---- */
+const VX_CSS = `<style>
+.vx{background:radial-gradient(120% 90% at 50% -10%,#1b3358 0%,#0c1628 50%,#050912 100%)!important}
+.vx:before{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(115deg,rgba(255,255,255,.018) 0 calc(var(--u)*2),transparent calc(var(--u)*2) calc(var(--u)*7))}
+.vxw{position:relative;width:min(100%,calc(var(--u)*352));margin:0 auto;padding:calc(var(--u)*2) calc(var(--u)*3) calc(var(--u)*10);box-sizing:border-box;display:flex;flex-direction:column;gap:calc(var(--u)*4)}
+.vxcard{background:linear-gradient(160deg,rgba(26,42,70,.94),rgba(9,16,29,.96));border:1px solid rgba(130,170,230,.22);border-radius:calc(var(--u)*3.4);box-shadow:0 calc(var(--u)*2) calc(var(--u)*8) rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05)}
+.vxk{font:800 calc(var(--u)*3.4) 'Barlow Condensed',sans-serif;letter-spacing:.3em;color:#5aa9ff}
+.vxav{width:calc(var(--u)*13);height:calc(var(--u)*13);flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 calc(var(--u)*6.4) 'Barlow Condensed',sans-serif;color:#fff;border:calc(var(--u)*.6) solid rgba(255,255,255,.85);box-shadow:0 0 0 calc(var(--u)*.6) rgba(0,0,0,.35);box-sizing:border-box}
+.vxav.sm{width:calc(var(--u)*10);height:calc(var(--u)*10);font-size:calc(var(--u)*5)}.vxav.xl{width:calc(var(--u)*30);height:calc(var(--u)*30);font-size:calc(var(--u)*15);border-width:calc(var(--u)*1)}
+.mpavc svg{width:64%;height:64%;display:block}
+.vx .mprec{font-size:calc(var(--u)*3.7)}.vx .mprec.mprb{font-size:calc(var(--u)*4.8)}
+.vxme{display:flex;align-items:center;gap:calc(var(--u)*5);padding:calc(var(--u)*5) calc(var(--u)*6)}.vxmi{flex:1;min-width:0;display:flex;flex-direction:column;gap:calc(var(--u)*1)}.vxmi>b{font:800 italic calc(var(--u)*11) 'Barlow Condensed',sans-serif;color:#fff;text-transform:uppercase;line-height:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vxmi small{font:600 calc(var(--u)*3.3) 'Barlow',sans-serif;color:#7d8fa6}
+.vxma{display:flex;flex-direction:column;gap:calc(var(--u)*2)}
+.vxgrid{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*4)}
+.vxc{position:relative;overflow:hidden;padding:calc(var(--u)*5) calc(var(--u)*6);display:flex;flex-direction:column;gap:calc(var(--u)*2.4)}.vxc h3{margin:0;font:800 italic calc(var(--u)*9) 'Barlow Condensed',sans-serif;color:#fff;text-transform:uppercase;line-height:1}.vxc p{margin:0;font:500 calc(var(--u)*3.9) 'Barlow',sans-serif;color:#b6c4d6;line-height:1.35}
+.vxc.host{border-color:rgba(243,200,74,.4);background:linear-gradient(160deg,rgba(52,46,24,.9),rgba(12,16,26,.96) 55%)}.vxc.host .vxk{color:#f3c84a}
+.vxc .btn{margin-top:auto}.vxseg{display:flex;padding:calc(var(--u)*.8);gap:calc(var(--u)*.8);border-radius:calc(var(--u)*2);background:rgba(0,0,0,.35);align-self:flex-start}.vxseg button{border:0;background:transparent;color:#9fb3cc;font:800 calc(var(--u)*3.8) 'Barlow Condensed',sans-serif;letter-spacing:.14em;padding:calc(var(--u)*1.3) calc(var(--u)*4);border-radius:calc(var(--u)*1.5);cursor:pointer}.vxseg button.on{background:#f3c84a;color:#1a1406}
+.vxcode{width:100%;box-sizing:border-box;text-align:center;font:800 calc(var(--u)*12) 'Barlow Condensed',sans-serif;letter-spacing:.5em;padding:calc(var(--u)*1.6) 0 calc(var(--u)*1.6) .5em;border-radius:calc(var(--u)*2.4);border:calc(var(--u)*.6) dashed rgba(90,169,255,.55);background:rgba(0,0,0,.35);color:#fff;text-transform:uppercase;outline:none}.vxcode:focus{border-color:#5aa9ff;border-style:solid}
+.vxp{padding:calc(var(--u)*4) calc(var(--u)*5);display:flex;flex-direction:column;gap:calc(var(--u)*2.2)}.vxph{display:flex;align-items:center;gap:calc(var(--u)*2.4)}.vxph b{font:800 calc(var(--u)*5.6) 'Barlow Condensed',sans-serif;letter-spacing:.12em;color:#fff}.vxph .sp{flex:1}.vxlive{width:calc(var(--u)*2.2);height:calc(var(--u)*2.2);border-radius:50%;background:#5bd16a;box-shadow:0 0 calc(var(--u)*2) #5bd16a;animation:vxPulse 1.6s ease-in-out infinite}@keyframes vxPulse{50%{opacity:.35}}
+.vxrow{display:flex;align-items:center;gap:calc(var(--u)*3);padding:calc(var(--u)*1.8) calc(var(--u)*2.4);border-radius:calc(var(--u)*2.2);background:rgba(0,0,0,.26);border:1px solid rgba(130,170,230,.1)}.vxrn{flex:1;min-width:0;display:flex;flex-direction:column;gap:calc(var(--u)*.4)}.vxrn b{font:800 calc(var(--u)*5.2) 'Barlow Condensed',sans-serif;color:#fff;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vxrc{display:flex;flex-direction:column;align-items:flex-end;gap:calc(var(--u)*.3)}.vxrc b{font:800 calc(var(--u)*4.4) 'Barlow Condensed',sans-serif;color:#f3dc9a;text-transform:uppercase}.vxrc span{font:700 calc(var(--u)*3) 'Barlow Condensed',sans-serif;letter-spacing:.14em;color:#7d8fa6}
+.vxempty{font:500 calc(var(--u)*3.9) 'Barlow',sans-serif;color:#7d8fa6;padding:calc(var(--u)*1.4) calc(var(--u)*.6)}
+.vxsteps{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*3)}.vxsteps div{display:flex;gap:calc(var(--u)*2.4);align-items:flex-start;font:500 calc(var(--u)*3.5) 'Barlow',sans-serif;color:#9fb3cc;line-height:1.35}.vxsteps b{flex:none;width:calc(var(--u)*6.4);height:calc(var(--u)*6.4);border-radius:50%;background:#f3c84a;color:#1a1406;display:flex;align-items:center;justify-content:center;font:800 calc(var(--u)*3.8) 'Barlow Condensed',sans-serif}
+.vxroom{padding:calc(var(--u)*6);display:flex;flex-direction:column;gap:calc(var(--u)*4.4);align-items:stretch}
+.vxcode2{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*4)}.vxcode2 i{font:800 calc(var(--u)*3.6) 'Barlow Condensed',sans-serif;font-style:normal;letter-spacing:.3em;color:#7d8fa6}.vxcode2 b{font:800 calc(var(--u)*15) 'Barlow Condensed',sans-serif;letter-spacing:.32em;color:#f3c84a;line-height:1;text-shadow:0 0 calc(var(--u)*6) rgba(243,200,74,.35)}.vxcode2 span{font:800 calc(var(--u)*3.2) 'Barlow Condensed',sans-serif;letter-spacing:.18em;padding:calc(var(--u)*1) calc(var(--u)*2.6);border-radius:99px;background:rgba(90,169,255,.16);color:#8fc2ff}.vxcode2 span.pub{background:rgba(91,209,106,.16);color:#7fe08c}
+.vxvs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:calc(var(--u)*5);padding:calc(var(--u)*5) 0;border-top:1px solid rgba(130,170,230,.14);border-bottom:1px solid rgba(130,170,230,.14);background:linear-gradient(90deg,rgba(243,200,74,.07),transparent 35%,transparent 65%,rgba(90,169,255,.08))}
+.vxpl{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*1.8);min-width:0;text-align:center}.vxpl>b{font:800 italic calc(var(--u)*8.4) 'Barlow Condensed',sans-serif;color:#fff;text-transform:uppercase;line-height:1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vxpl>i{font:800 calc(var(--u)*3) 'Barlow Condensed',sans-serif;font-style:normal;letter-spacing:.28em;color:#7d8fa6}
+.vxpl.me .vxav{border-color:#f3c84a;box-shadow:0 0 calc(var(--u)*8) rgba(243,200,74,.4)}.vxpl.op .vxav{border-color:#5aa9ff;box-shadow:0 0 calc(var(--u)*8) rgba(90,169,255,.4)}
+.vxwait{background:rgba(0,0,0,.35)!important;border-style:dashed!important;border-color:rgba(130,170,230,.45)!important;box-shadow:none!important;position:relative}.vxwait:after{content:'';position:absolute;inset:calc(var(--u)*-2);border-radius:50%;border:calc(var(--u)*.6) solid rgba(90,169,255,.5);animation:vxRing 1.8s ease-out infinite}@keyframes vxRing{from{transform:scale(.85);opacity:1}to{transform:scale(1.25);opacity:0}}.vxwait span{font:800 calc(var(--u)*10) 'Barlow Condensed',sans-serif;color:rgba(255,255,255,.35)}
+.vxx{font:900 italic calc(var(--u)*16) 'Barlow Condensed',sans-serif;line-height:1;background:linear-gradient(180deg,#fff,#ff5a6a 55%,#b0202e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 calc(var(--u)*1) calc(var(--u)*2) rgba(0,0,0,.6))}
+.vxst{text-align:center;font:600 calc(var(--u)*4.2) 'Barlow',sans-serif;color:#cfdcec}
+.vxset{display:flex;flex-direction:column;gap:calc(var(--u)*2.6)}.vxlab{font:800 calc(var(--u)*3.2) 'Barlow Condensed',sans-serif;letter-spacing:.26em;color:#7d8fa6}
+.vxopts{display:flex;flex-wrap:wrap;gap:calc(var(--u)*1.6)}.vxo{border:1px solid rgba(130,170,230,.25);background:rgba(0,0,0,.3);color:#d6e2f0;font:800 calc(var(--u)*3.9) 'Barlow Condensed',sans-serif;letter-spacing:.1em;padding:calc(var(--u)*1.6) calc(var(--u)*3.4);border-radius:calc(var(--u)*1.8);cursor:pointer;text-transform:uppercase}.vxo.on{background:#f3c84a;border-color:#f3c84a;color:#1a1406;box-shadow:0 0 calc(var(--u)*4) rgba(243,200,74,.35)}
+.vxsplit{display:flex;gap:calc(var(--u)*8);flex-wrap:wrap}
+.vxpick{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*3);padding:calc(var(--u)*3);border-radius:calc(var(--u)*2.4);background:rgba(0,0,0,.28);font:700 calc(var(--u)*4.4) 'Barlow Condensed',sans-serif;letter-spacing:.1em;color:#cfdcec;text-transform:uppercase}.vxpick b{color:#f3dc9a}
+.vxbtns{display:flex;gap:calc(var(--u)*3);align-items:center}.vxbtns .btn.y{flex:1}
+.vxpic{display:grid;grid-template-columns:auto 1fr;gap:calc(var(--u)*6);padding:calc(var(--u)*6)}.vxprev{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*2.4);text-align:center;width:calc(var(--u)*80)}.vxprev .vxav{width:calc(var(--u)*44);height:calc(var(--u)*44);font-size:calc(var(--u)*22);border-width:calc(var(--u)*1.2)}.vxprev b{font:800 italic calc(var(--u)*9) 'Barlow Condensed',sans-serif;color:#fff;text-transform:uppercase}.vxprev small{font:500 calc(var(--u)*3.4) 'Barlow',sans-serif;color:#7d8fa6}
+.vxsec{display:flex;flex-direction:column;gap:calc(var(--u)*2)}.vxsec h4{margin:0;font:800 calc(var(--u)*3.4) 'Barlow Condensed',sans-serif;letter-spacing:.26em;color:#7d8fa6}.vxsec small{font:500 calc(var(--u)*3.3) 'Barlow',sans-serif;color:#7d8fa6}
+.vxicons{display:flex;flex-wrap:wrap;gap:calc(var(--u)*2)}.vxicons button,.vxcols button{width:calc(var(--u)*12);height:calc(var(--u)*12);border-radius:50%;border:calc(var(--u)*.6) solid transparent;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}.vxicons button svg{width:62%;height:62%}.vxicons button.on,.vxcols button.on{border-color:#f3c84a;box-shadow:0 0 calc(var(--u)*4) rgba(243,200,74,.6)}
+.vxcols{display:flex;flex-wrap:wrap;gap:calc(var(--u)*2)}
+.vxfile{display:inline-flex;align-items:center;cursor:pointer}.vxfile input{display:none}
+.vxlb{width:100%;border-collapse:collapse;font:600 calc(var(--u)*4) 'Barlow',sans-serif;color:#d6e2f0}.vxlb th{font:800 calc(var(--u)*3.1) 'Barlow Condensed',sans-serif;letter-spacing:.2em;color:#7d8fa6;text-align:left;padding:calc(var(--u)*1.6) calc(var(--u)*2)}.vxlb td{padding:calc(var(--u)*1.6) calc(var(--u)*2);border-top:1px solid rgba(130,170,230,.1);vertical-align:middle}.vxlb tr.me td{background:rgba(243,200,74,.09)}.vxlb .pn{display:flex;align-items:center;gap:calc(var(--u)*2.4)}.vxlb .pn b{font:800 calc(var(--u)*4.8) 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#fff}
+.vxbar{display:flex;align-items:center;gap:calc(var(--u)*2)}.vxbar i{display:block;height:calc(var(--u)*1.8);border-radius:99px;background:linear-gradient(90deg,#5aa9ff,#f3c84a)}.vxbar b{font:800 calc(var(--u)*4.8) 'Barlow Condensed',sans-serif;color:#f3c84a;min-width:3em}
+.vxpod{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:calc(var(--u)*4)}.vxpod>div{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*1.6);padding:calc(var(--u)*4) calc(var(--u)*2) calc(var(--u)*3.4);border-radius:calc(var(--u)*3) calc(var(--u)*3) calc(var(--u)*1.4) calc(var(--u)*1.4);background:linear-gradient(180deg,rgba(26,42,70,.95),rgba(9,16,29,.95));border:1px solid rgba(130,170,230,.22);text-align:center;min-width:0}.vxpod .p1{border-color:#f3c84a;padding-top:calc(var(--u)*7);box-shadow:0 0 calc(var(--u)*10) rgba(243,200,74,.2)}.vxpod .m{font:900 italic calc(var(--u)*7) 'Barlow Condensed',sans-serif;color:#f3c84a}.vxpod .p2 .m{color:#cfd8e2}.vxpod .p3 .m{color:#d29a5c}.vxpod b{font:800 calc(var(--u)*5) 'Barlow Condensed',sans-serif;color:#fff;text-transform:uppercase;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vxpod em{font:900 calc(var(--u)*7.5) 'Barlow Condensed',sans-serif;font-style:normal;color:#f3c84a;line-height:1}
+.vxbig{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*3)}.vxbig div{display:flex;flex-direction:column;align-items:center;padding:calc(var(--u)*3.4);border-radius:calc(var(--u)*2.4);background:rgba(0,0,0,.28)}.vxbig b{font:900 calc(var(--u)*13) 'Barlow Condensed',sans-serif;color:#fff;line-height:1}.vxbig i{font:800 calc(var(--u)*3.2) 'Barlow Condensed',sans-serif;font-style:normal;letter-spacing:.24em;color:#7d8fa6}.vxbig .w b{color:#7fe08c}.vxbig .l b{color:#ff8a8a}.vxbig .r b{color:#f3c84a}
+@media (max-aspect-ratio:3/2){.vxgrid,.vxsteps{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.vxlive,.vxwait:after{animation:none}}
+</style>`;
+(() => { const css = document.createElement('style'); css.textContent = `
+.mprec{display:inline-flex;align-items:baseline;gap:.55em;font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:.04em;color:#8fa3bc;white-space:nowrap;line-height:1.2;text-transform:none}.mprec .g{display:inline-flex;align-items:baseline;gap:.08em}.mprec .n{color:#fff;font-weight:800}.mprec .p{font-weight:800;padding:0 .5em;border-radius:99px;background:rgba(243,200,74,.16);color:#f3c84a}.mprec .z{color:#7d8fa6;letter-spacing:.12em}
+.mpw .mprec,.ivc .mprec{font-size:calc(var(--u)*4)}.mpavc svg{width:64%;height:64%;display:block}
+#mpbox{position:fixed;left:12px;top:50%;transform:translateY(-50%);z-index:60;width:196px;pointer-events:none;border-radius:12px;overflow:hidden;background:linear-gradient(165deg,rgba(22,36,60,.94),rgba(7,12,22,.94));border:1px solid rgba(130,170,230,.28);box-shadow:0 6px 18px rgba(0,0,0,.5);color:#e8f0f8;font:600 12px Barlow,sans-serif}
+#mpbox .mbh{display:flex;align-items:center;gap:6px;padding:6px 10px;background:rgba(0,0,0,.3);font:800 10px 'Barlow Condensed',sans-serif;letter-spacing:.2em;color:#8fc2ff}#mpbox .mbh i{width:6px;height:6px;border-radius:50%;background:#ff4b5c;box-shadow:0 0 6px #ff4b5c}#mpbox .mbh span{margin-left:auto;color:#7d8fa6}
+#mpbox .mbm{padding:5px 10px 2px;font:900 italic 19px 'Barlow Condensed',sans-serif;letter-spacing:.02em}#mpbox .mbm.up{color:#ffd54f}#mpbox .mbm.dn{color:#ff9b8a}#mpbox .mbm.sq{color:#e8f0f8}
+#mpbox .mbp{display:flex;align-items:center;gap:8px;padding:5px 10px}#mpbox .mbp.op{border-top:1px solid rgba(130,170,230,.12)}#mpbox .mbp.off{opacity:.55}
+#mpbox .mba{width:26px;height:26px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 13px 'Barlow Condensed',sans-serif;color:#fff;border:2px solid #f3c84a;box-sizing:border-box}#mpbox .op .mba{border-color:#5aa9ff}
+#mpbox .mbn{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.1}#mpbox .mbn b{font:800 14px 'Barlow Condensed',sans-serif;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mpbox .mbn .mprec{font-size:10.5px}
+#mpbox .mbs{text-align:right;font:900 17px 'Barlow Condensed',sans-serif;line-height:1}#mpbox .mbs small{display:block;font:700 9.5px 'Barlow Condensed',sans-serif;letter-spacing:.1em;color:#7d8fa6}
+#mpbox .mbf{padding:4px 10px 7px;font-size:11px;color:#b6c4d6}#mpbox .mbf.w{color:#ffd54f;font-weight:800}#mpbox .mbf.x{color:#ff9b8a}
+#mpemo{top:calc(50% + 92px)!important}
+#mpdc{position:fixed;left:50%;top:54px;transform:translateX(-50%);z-index:66;display:none;align-items:center;gap:12px;padding:9px 16px 13px 10px;border-radius:14px;background:linear-gradient(165deg,rgba(60,14,22,.96),rgba(24,6,10,.96));border:1px solid rgba(255,107,107,.6);box-shadow:0 6px 22px rgba(0,0,0,.55);color:#fff;pointer-events:none;overflow:hidden;min-width:300px;max-width:92vw;box-sizing:border-box}
+#mpdc .dcav{width:38px;height:38px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 19px 'Barlow Condensed',sans-serif;color:#fff;border:2px solid #ff6b6b;filter:grayscale(.6);box-sizing:border-box}
+#mpdc b{display:block;font:800 16px 'Barlow Condensed',sans-serif;letter-spacing:.06em}#mpdc i{display:block;font:500 12px Barlow,sans-serif;font-style:normal;color:#ffc9c9}
+#mpdc .dct{margin-left:auto;padding-left:10px;font:900 30px 'Barlow Condensed',sans-serif;font-variant-numeric:tabular-nums;color:#fff}#mpdc .dct.hot{color:#ff6b6b;animation:vxPulse .8s ease-in-out infinite}
+#mpdc .dcbar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.1)}#mpdc .dcbar i{display:block;height:100%;background:#ff6b6b;transition:width .25s linear}
+#mpdc.me{background:linear-gradient(165deg,rgba(40,40,52,.96),rgba(14,14,20,.96));border-color:rgba(255,255,255,.35);padding-bottom:9px}#mpdc .dci{width:34px;height:34px;display:flex}#mpdc .dci svg{width:100%;height:100%}
+.chbadge{display:inline-flex;align-items:center;justify-content:center;min-width:1.75em;height:1.75em;padding:0 .45em;margin-left:.4em;border-radius:99px;background:#ff2d4b;color:#fff!important;font:900 .9em 'Barlow Condensed',sans-serif!important;letter-spacing:0!important;line-height:1;vertical-align:.05em;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4);box-sizing:border-box;animation:chbIn .35s ease-out}@keyframes chbIn{from{transform:scale(.4)}to{transform:none}}
+@keyframes vxPulse{50%{opacity:.35}}`; document.head.appendChild(css); })();
+
+/* ---- the live scorecard during a 1v1: both players with pictures and records, the match status, scores ---- */
+mpBox = function () {
+  let el = document.getElementById('mpbox'); const r = G.r, live = r && r.mp && G.scr === 'game';
+  if (!live) { if (el) el.remove(); return; }
+  if (!el) { el = document.createElement('div'); el.id = 'mpbox'; document.body.appendChild(el); }
+  const tp = n => n === 0 ? 'E' : n > 0 ? '+' + n : String(n), c = courseById(r.courseId), me = { tot: r.scores.reduce((a, v) => a + (v || 0), 0), par: r.scores.reduce((a, v, i) => a + (v ? c.holes[r.start + i].p : 0), 0), done: r.scores.filter(v => v).length };
+  MP.lastRound = Object.assign({}, me, { n: r.n });
+  const O = MP.opp, o = O && O.st, on = O ? O.name : 'Friend', alive = mpAlive(), stale = mpStale(), mp = mpMatch();
+  const row = (cls, name, pic, rec, sc, thru) => `<div class="mbp ${cls}">${mpAvHTML(name, pic, 'mba')}<div class="mbn"><b>${esc(name)}</b>${mpRecHTML(rec)}</div><div class="mbs">${sc}<small>${thru}</small></div></div>`;
+  const foot = O && O.forfeit ? `<div class="mbf w">${esc(on)} ${MP.winWhy === 'dc' ? 'lost connection' : 'quit'} · You win!</div>` : !MP.joined ? '<div class="mbf x">You are offline · reconnecting…</div>' : O && (stale || !alive) ? `<div class="mbf x">${esc(on)}: connection lost</div>` : o && o.hole === r.cur && o.done <= r.cur ? `<div class="mbf">On this hole: ${o.strokes} shot${o.strokes === 1 ? '' : 's'}</div>` : '';
+  const html = `<div class="mbh"><i></i>LIVE 1V1<span>ROOM ${esc(MP.room || '')}</span></div>${mp ? `<div class="mbm ${mp.d > 0 ? 'up' : mp.d < 0 ? 'dn' : 'sq'}">${mp.txt}</div>` : ''}
+    ${row('me', save.name || 'You', save.pic, mpRecOut(), tp(me.tot - me.par), 'THRU ' + me.done)}${row('op' + (alive && !stale ? '' : ' off'), on, O && O.pic, O && O.rec, o ? tp(o.tot - o.par) : '–', o ? 'THRU ' + o.done : '')}${foot}`;
+  if (el._h !== html) { el._h = html; el.innerHTML = html; } };
+
+/* ---- the 1v1 page ---- */
+G.mpPub = G.mpPub === undefined ? true : G.mpPub;
+function mpOnlineHTML() { if (!onReady()) return ''; setTimeout(() => invLoad(false), 0); const rows = INV.rows;
+  const list = INV.err ? `<div class="vxempty">${esc(INV.err)}</div>` : !rows ? '<div class="vxempty">Looking for players…</div>' : !rows.length ? '<div class="vxempty">Nobody else is online right now. Anyone with the game open shows up here.</div>'
+    : rows.map(r => `<div class="vxrow">${mpAvHTML(r.name, r.pic, 'vxav sm')}<div class="vxrn"><b>${esc(r.name)}</b>${mpRecHTML(r.rec)}</div><button class="btn sm y" data-a="invSend" data-v="${esc(r.id)}">INVITE</button></div>`).join('');
+  return `<div class="vxcard vxp"><div class="vxph"><span class="vxlive"></span><b>ONLINE NOW</b><span class="sp"></span><button class="btn sm g" data-a="invRefresh">REFRESH</button></div><div id="vxOnline" class="col" style="gap:calc(var(--u)*1.8)">${list}</div></div>`; }
+function mpPaintOnline() { const el = document.getElementById('vxOnline'); if (!el) return; const t = document.createElement('div'); t.innerHTML = mpOnlineHTML(); const n = t.querySelector('#vxOnline'); if (n && el.innerHTML !== n.innerHTML) el.innerHTML = n.innerHTML; }
+{ const _il2 = invLoad; invLoad = async function () { const r = await _il2.apply(this, arguments); if (G.scr === 'mp' && !MP.joined && !MP.ws) mpPaintOnline(); return r; }; }
+SCR.mp = () => {
+  const head = VX_CSS + hdr('1V1 LIVE');
+  if (!mpReady()) return `<div class="scr solid vx">${head}<div class="grow scroll"><div class="vxw"><div class="vxcard vxp"><b class="u2">NOT CONNECTED</b><div class="vxempty">Live rounds use the same server as the online leaderboards. Use the index.html with your Supabase details built in.</div></div></div></div></div>`;
+  let body;
+  if (!MP.joined && !MP.ws && !MP.room) {
+    const T = mpTot(), n = T.w + T.l + T.d;
+    body = `<div class="vxcard vxme">${mpAvHTML(save.name, save.pic, 'vxav xl')}<div class="vxmi"><span class="vxk">YOUR 1V1 RECORD</span><b>${esc(save.name)}</b>${mpRecHTML(T, 1, true)}<small>${n ? `${n} match${n === 1 ? '' : 'es'} played. The % is your estimated win rate.` : 'Play your first 1v1 to start your record.'}</small></div><div class="vxma"><button class="btn sm b" data-a="go" data-v="mppic">CHANGE PICTURE</button><button class="btn sm g" data-a="mpBoard">1V1 LEADERBOARD</button></div></div>
+    <div class="vxgrid"><div class="vxcard vxc host"><span class="vxk">HOST</span><h3>Create a room</h3><div class="vxseg"><button class="${G.mpPub ? 'on' : ''}" data-a="mpPub" data-v="1">PUBLIC</button><button class="${G.mpPub ? '' : 'on'}" data-a="mpPub" data-v="0">PRIVATE</button></div><p>${G.mpPub ? 'Listed below for anyone on 1v1 Live to join. You can still send the code to a friend.' : 'Only someone with the 4-letter code can join.'}</p><button class="btn y" data-a="mpHost">CREATE A ${G.mpPub ? 'PUBLIC' : 'PRIVATE'} ROOM</button></div>
+      <div class="vxcard vxc"><span class="vxk">JOIN</span><h3>Got a code?</h3><p>Type the 4 letters your friend sent you.</p><input id="mpCode" class="vxcode" maxlength="4" placeholder="ABCD" autocomplete="off" spellcheck="false"><button class="btn b" data-a="mpJoin">JOIN</button></div></div>
+    <div class="vxcard vxp"><div class="vxph"><span class="vxlive"></span><b>PUBLIC ROOMS</b><span class="sp"></span><span class="vxk" style="color:#7d8fa6">TAP JOIN TO PLAY</span></div><div id="vxRooms" class="col" style="gap:calc(var(--u)*1.8)">${lbRoomsHTML()}</div></div>
+    ${mpOnlineHTML()}
+    <div class="vxsteps"><div><b>1</b>Host a room, public or private, or join one.</div><div><b>2</b>The host picks the course and starts.</div><div><b>3</b>Match play: win holes, go UP, close it out. You take turns, and the faster player waits.</div></div>
+    <div class="vxempty">Live rounds are free and don't count for your handicap. Your 1v1 record counts.</div>`;
+  } else {
+    const O = MP.opp && !MP.opp.gone ? MP.opp : null, host = MP.role === 'host', c = MP.cfg, opt = (k, v, l) => `<button class="vxo ${c[k] === v ? 'on' : ''}" data-a="mpCfg" data-v="${k}|${v}">${l}</button>`, hc = MP.hcfg && courseById(MP.hcfg.course);
+    const opp = O ? `<div class="vxpl op">${mpAvHTML(O.name, O.pic, 'vxav xl')}<b>${esc(O.name)}</b>${mpRecHTML(O.rec, 1)}<i>${host ? 'GUEST' : 'HOST'}</i></div>`
+      : `<div class="vxpl op"><div class="vxav xl vxwait"><span>?</span></div><b style="color:#7d8fa6">WAITING…</b><i>${host ? (MP.pub ? 'LISTED IN PUBLIC ROOMS' : 'SEND THEM THE CODE') : 'LOOKING FOR THE HOST'}</i></div>`;
+    body = `<div class="vxcard vxroom"><div class="vxcode2"><i>ROOM</i><b>${esc(MP.room || '')}</b><span class="${MP.pub ? 'pub' : ''}">${MP.pub ? 'PUBLIC' : 'PRIVATE'}</span></div>
+      <div class="vxvs"><div class="vxpl me">${mpAvHTML(save.name, save.pic, 'vxav xl')}<b>${esc(save.name)}</b>${mpRecHTML(mpRecOut(), 1)}<i>${host ? 'HOST' : 'GUEST'}</i></div><div class="vxx">VS</div>${opp}</div>
+      <div class="vxst">${MP.status || ''}</div>
+      ${host ? `<div class="vxset"><div class="vxlab">COURSE</div><div class="vxopts">${visCourses().map(k => opt('course', k.id, k.short)).join('')}</div>
+        <div class="vxsplit"><div class="vxset"><div class="vxlab">HOLES</div><div class="vxopts">${opt('n', 9, '9')}${nHoles(courseById(c.course)) > 9 ? opt('n', 18, '18') : ''}</div></div><div class="vxset"><div class="vxlab">TEES</div><div class="vxopts">${opt('tee', 'forward', 'Forward')}${opt('tee', 'member', 'Member')}${opt('tee', 'champ', 'Champ')}</div></div></div></div>`
+      : hc ? `<div class="vxpick">THE HOST PICKED <b>${esc(hc.name)}</b> · ${+MP.hcfg.n === 18 ? 18 : 9} HOLES · ${esc(((TEES[MP.hcfg.tee] || {}).name || '').toUpperCase())} TEES</div>` : ''}
+      <div class="vxbtns">${host ? `<button class="btn y" data-a="mpStart" ${O && mpAlive() ? '' : 'disabled'}>${O ? 'START THE ROUND WITH ' + esc(O.name).toUpperCase() : 'START (WAITING FOR A PLAYER)'}</button>` : ''}<button class="btn g" data-a="mpLeave">LEAVE ROOM</button></div></div>`;
+  }
+  return `<div class="scr solid vx">${head}<div class="grow scroll"><div class="vxw">${body}</div></div></div>`;
+};
+Object.assign(ACT, {
+  mpPub: v => { G.mpPub = v === '1'; rerender(); },
+  mpBoard: () => { G.onTab = 'mp'; G.mpb = null; showScreen('online'); },
+  mpJoinRoom: v => { const room = lbRoomCode(v); if (room.length !== 4) return; MP.pub = false; mpConnect(room, 'guest'); rerender(); } });
+{ const _h = ACT.mpHost; ACT.mpHost = function () { const r = _h.apply(this, arguments); MP.pub = !!G.mpPub && G.scr === 'mp'; return r; }; }
+{ const _j = ACT.mpJoin; ACT.mpJoin = function () { MP.pub = false; return _j.apply(this, arguments); }; }
+{ const _l = ACT.mpLeave; ACT.mpLeave = function () { lbRoomGone(); const r = _l.apply(this, arguments); MP.pub = false; MP.hcfg = null; MP.everJoined = false; clearTimeout(MP.rcT); return r; }; }
+/* the room page redraws when its people change */
+setInterval(() => { if (G.scr !== 'mp' || !MP.room) return; const k = [MP.joined, MP.opp && MP.opp.id, MP.opp && MP.opp.gone, MP.opp && mpAlive(), MP.status].join('|'); if (k !== MP.rk) { MP.rk = k; const a = document.activeElement; if (!(a && a.tagName === 'INPUT')) rerender(); } }, 1000);
+
+/* ---- choose your picture: a full page ---- */
+SCR.mppic = () => { const D = G.picD = G.picD || Object.assign({ t: 'ini', c: invColHex(save.name) }, mpPicSafe(save.pic) || {}), col = D.c || '#2f7de1';
+  setTimeout(() => { const f = document.getElementById('vxFile'); if (f && !f._on) { f._on = 1; f.addEventListener('change', () => mpPicFile(f.files && f.files[0])); } }, 0);
+  return `<div class="scr solid vx">${VX_CSS}${hdr('YOUR 1V1 PICTURE', 'mp')}<div class="grow scroll"><div class="vxw"><div class="vxcard vxpic">
+    <div class="vxprev">${mpAvHTML(save.name, D, 'vxav')}<b>${esc(save.name)}</b><small>Other players see this next to your name in 1v1s, public rooms and the 1V1 leaderboard.</small></div>
+    <div class="col" style="gap:calc(var(--u)*5)">
+      <div class="vxsec"><h4>PHOTO</h4><div class="row" style="gap:calc(var(--u)*3);align-items:center"><label class="btn sm b vxfile">UPLOAD A PHOTO<input type="file" id="vxFile" accept="image/*"></label><small>Cropped to a small square. Everyone in 1v1 can see it, so keep it friendly.</small></div></div>
+      <div class="vxsec"><h4>ICON</h4><div class="vxicons">${Object.keys(MP_ICONS).map(k => `<button class="${D.t === 'ico' && D.k === k ? 'on' : ''}" style="background:${col}" data-a="picIco" data-v="${k}" aria-label="${k}"><svg viewBox="0 0 24 24">${MP_ICONS[k]}</svg></button>`).join('')}</div></div>
+      <div class="vxsec"><h4>COLOUR</h4><div class="vxcols">${MP_COLS.map(c => `<button class="${D.t !== 'img' && D.c === c ? 'on' : ''}" style="background:${c}" data-a="picCol" data-v="${c}" aria-label="colour"></button>`).join('')}</div></div>
+      <div class="vxsec"><h4>OR JUST YOUR INITIAL</h4><div class="vxicons"><button class="${D.t === 'ini' ? 'on' : ''}" style="background:${col};font:800 calc(var(--u)*6) 'Barlow Condensed',sans-serif;color:#fff" data-a="picIni">${esc(String(save.name || '?').trim().slice(0, 1).toUpperCase())}</button></div></div>
+      <div class="vxbtns"><button class="btn y" data-a="picSave">SAVE PICTURE</button><button class="btn g" data-a="picCancel">CANCEL</button></div></div></div></div></div></div>`; };
+function invColHex(n) { const h = (hashStr(String(n || '?')) >>> 0) % 360, s = .55, l = .42, k = x => (x + h / 30) % 12, a = s * Math.min(l, 1 - l), f = x => l - a * Math.max(-1, Math.min(k(x) - 3, 9 - k(x), 1)); return '#' + [f(0), f(8), f(4)].map(v => Math.round(v * 255).toString(16).padStart(2, '0')).join(''); }
+function mpPicFile(file) { if (!file || !/^image\//.test(file.type)) { toast('Pick an image file'); return; } if (file.size > 25e6) { toast('That file is too big'); return; }
+  const url = URL.createObjectURL(file), im = new Image(); im.onload = () => { const S = 72, cv = document.createElement('canvas'); cv.width = cv.height = S; const x = cv.getContext('2d'), m = Math.min(im.width, im.height);
+    x.imageSmoothingQuality = 'high'; x.drawImage(im, (im.width - m) / 2, (im.height - m) / 2, m, m, 0, 0, S, S); URL.revokeObjectURL(url); let q = .8, d = cv.toDataURL('image/jpeg', q); while (d.length > 12000 && q > .3) { q -= .1; d = cv.toDataURL('image/jpeg', q); }
+    if (d.length > 12000) { toast('Could not shrink that photo enough'); return; } G.picD = { t: 'img', d }; rerender(); };
+  im.onerror = () => { URL.revokeObjectURL(url); toast('Could not read that image'); }; im.src = url; }
+Object.assign(ACT, {
+  picIco: v => { if (!MP_ICONS[v]) return; const D = G.picD || {}; G.picD = { t: 'ico', k: v, c: D.t !== 'img' && D.c ? D.c : MP_COLS[0] }; rerender(); },
+  picCol: v => { const D = G.picD || {}; G.picD = D.t === 'ico' ? { t: 'ico', k: D.k, c: v } : { t: 'ini', c: v }; rerender(); },
+  picIni: () => { const D = G.picD || {}; G.picD = { t: 'ini', c: D.t !== 'img' && D.c ? D.c : invColHex(save.name) }; rerender(); },
+  picSave: () => { save.pic = mpPicSafe(G.picD); G.picD = null; persist(); SFX.play('ui'); toast('Picture saved'); if (MP.joined) mpBcast('hello', mpMe()); try { admBeat(true); } catch (e) {} showScreen('mp'); },
+  picCancel: () => { G.picD = null; showScreen('mp'); } });
+{ const _go = ACT.go; ACT.go = function (v) { if (v === 'mppic') G.picD = null; return _go.apply(this, arguments); }; }
+
+/* ---- the server copy of your record and picture, for the 1V1 leaderboard and the online list. Sent only when it changes ---- */
+let MPX_COL = true, MPX_SENT = '';
+{ const _b = admBeat; admBeat = async function (force) { const r = await _b.apply(this, arguments); if (onReady() && MPX_COL) { const T = mpTot(), P = mpPicSafe(save.pic), ps = P ? JSON.stringify(P) : null, k = [T.w, T.l, T.d, ps ? ps.length + ps.slice(-24) : '', save.name].join('|');
+  if (k !== MPX_SENT) { try { await onApi('players?on_conflict=id', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: [{ id: devId(), name: (save.name || 'Player').slice(0, 40), mp_w: T.w, mp_l: T.l, mp_d: T.d, pic: ps, updated_at: new Date().toISOString() }] }); MPX_SENT = k; } catch (e) { MPX_COL = false; } } } return r; }; }
+
+/* ---- the 1V1 leaderboard: best estimated win rate, 3 matches or more ---- */
+async function mpbLoad() { G.mpb = { rows: null }; try { const rows = await onApi('players?select=*&or=(mp_w.gt.0,mp_l.gt.0,mp_d.gt.0)&order=updated_at.desc&limit=1000'); G.mpb = { rows: rows || [] }; } catch (e) { G.mpb = { rows: [], err: /column|mp_w|schema/i.test(e.message || '') ? 'The 1V1 board needs the new columns. Run supabase/admin.sql in Supabase.' : 'Could not load the 1V1 board.' }; } if (G.scr === 'online' && G.onTab === 'mp') rerender(); }
+function mpbHTML() { const me = devId(), B = G.mpb; if (!B) setTimeout(mpbLoad, 0);
+  let L = admUniq((B && B.rows) || []).filter(r => !r.ghost && !r.hide_board && r.id !== me).map(r => { let pic = null; try { pic = r.pic ? JSON.parse(r.pic) : null; } catch (e) {} return { id: r.id, name: r.name, pic, R: mpRecSafe({ w: r.mp_w, l: r.mp_l, d: r.mp_d }) }; });
+  const T = mpTot(); if (T.w + T.l + T.d >= 3 && !save.ghost) L.push({ id: me, name: save.name, pic: save.pic, R: T });
+  L = L.filter(x => x.R && x.R.w + x.R.l + x.R.d >= 3).sort((a, b) => mpEst(b.R) - mpEst(a.R) || (b.R.w - a.R.w));
+  const pod = L.length ? `<div class="vxpod">${[1, 0, 2].map(i => { const x = L[i]; if (!x) return '<div style="visibility:hidden"></div>'; return `<div class="p${i + 1}"><div class="m">${i + 1}</div>${mpAvHTML(x.name, x.pic, 'vxav' + (i ? '' : ' xl'), i ? 'width:calc(var(--u)*20);height:calc(var(--u)*20);font-size:calc(var(--u)*10)' : '')}<b>${esc(x.name)}</b><em>${mpPct(x.R)}</em>${mpRecHTML(x.R, 0, true)}</div>`; }).join('')}</div>` : '';
+  const rows = L.map((x, i) => { const n = x.R.w + x.R.l + x.R.d, e = mpEst(x.R); return `<tr class="${x.id === me ? 'me' : ''}"><td>${i + 1}</td><td><div class="pn">${mpAvHTML(x.name, x.pic, 'vxav sm')}<b>${esc(x.name)}</b>${x.id === me ? ' <span class="dimtxt">(you)</span>' : ''}</div></td><td>${x.R.w}</td><td>${x.R.l}</td><td>${x.R.d}</td><td class="dimtxt">${n}</td><td><div class="vxbar"><b>${Math.round(e * 100)}%</b><i style="width:${(e * 60).toFixed(1)}%"></i></div></td></tr>`; }).join('');
+  const mine = T.w + T.l + T.d;
+  return `<div class="vxcard vxme">${mpAvHTML(save.name, save.pic, 'vxav xl')}<div class="vxmi"><span class="vxk">THE 1V1 BOARD</span><b>Best win rates</b><small>Estimated win rate: (wins + half your draws + 1) ÷ (matches + 2). It is fair to new players and to old hands. ${mine >= 3 ? 'You are on the board.' : `Play ${3 - mine} more 1v1${3 - mine === 1 ? '' : 's'} to get on it.`}</small></div><div class="vxma"><button class="btn sm y" data-a="openMP">PLAY A 1V1</button><button class="btn sm g" data-a="mpbRefresh">${B && B.rows ? 'REFRESH' : 'LOADING…'}</button></div></div>
+    ${B && B.err ? `<div class="u1 red">${esc(B.err)}</div>` : ''}${pod}
+    <div class="vxcard vxp"><table class="vxlb"><tr><th>#</th><th>PLAYER</th><th>W</th><th>L</th><th>D</th><th>PLAYED</th><th>EST. WIN RATE</th></tr>${rows || `<tr><td colspan="7" class="dimtxt">${B && B.rows ? 'Nobody has played 3 1v1s yet.' : 'Loading…'}</td></tr>`}</table></div>`; }
+ACT.mpbRefresh = () => { G.mpb = null; rerender(); };
+{ const _ot = ACT.onTab; ACT.onTab = function (v) { if (v === 'mp') { G.onTab = 'mp'; G.mpb = null; rerender(); return; } return _ot.apply(this, arguments); }; }
+{ const _so = SCR.online; SCR.online = function () { if (!onReady()) return _so.apply(this, arguments);
+  const tg = on => `<div class="seg onseg" style="align-self:flex-start"><button class="" data-a="onTab" data-v="rounds">ROUND SCORES</button><button class="" data-a="onTab" data-v="rich">FORTUNES</button><button class="${on ? 'on' : ''}" data-a="onTab" data-v="mp">1V1</button></div>`;
+  if (G.onTab !== 'mp') return _so.apply(this, arguments).replace(/(data-v="rich">FORTUNES<\/button>)/, '$1<button class="" data-a="onTab" data-v="mp">1V1</button>');
+  return `<div class="scr solid onscr vx">${ONLINE_CSS}${VX_CSS}${hdr('ONLINE LEADERBOARDS')}<div class="grow scroll"><div class="vxw">${tg(true)}${mpbHTML()}</div></div></div>`; }; }
+
+/* ---- your player card gets a 1V1 tab ---- */
+{ const _bd = SCR.board; SCR.board = function () { const mine = SEL.boardTab === 'mp'; if (mine) SEL.boardTab = 'career'; let h; try { h = _bd.apply(this, arguments); } finally { if (mine) SEL.boardTab = 'mp'; }
+  h = h.replace(/(data-v="look">APPEARANCE<\/button>)/, `$1<button class="btn ${mine ? 'y on' : 'g'}" data-a="btab" data-v="mp">1V1</button>`); if (!mine) return h;
+  h = h.replace('class="btn y on" data-a="btab" data-v="career"', 'class="btn g" data-a="btab" data-v="career"'); const k = '<div class="grow scroll">', i = h.indexOf(k); if (i < 0) return h;
+  const T = mpTot(), n = T.w + T.l + T.d, H = Object.entries(save.h2h || {}).map(([nm, R]) => ({ nm, w: +R.w || 0, l: +R.l || 0, d: +R.t || 0 })).sort((a, b) => (b.w + b.l + b.d) - (a.w + a.l + a.d));
+  const body = `${VX_CSS}<div class="vxw" style="width:100%"><div class="vxcard vxme">${mpAvHTML(save.name, save.pic, 'vxav xl')}<div class="vxmi"><span class="vxk">1V1 RECORD</span><b>${esc(save.name)}</b><small>${n ? `${n} live match${n === 1 ? '' : 'es'} against friends and strangers. The estimated win rate starts at 50% and settles on your real rate as you play.` : 'No 1v1s yet. Host or join one from 1v1 Live.'}</small></div><div class="vxma"><button class="btn sm y" data-a="openMP">PLAY A 1V1</button><button class="btn sm b" data-a="go" data-v="mppic">CHANGE PICTURE</button><button class="btn sm g" data-a="mpBoard">1V1 LEADERBOARD</button></div></div>
+    <div class="vxbig"><div class="w"><b>${T.w}</b><i>WINS</i></div><div class="l"><b>${T.l}</b><i>LOSSES</i></div><div><b>${T.d}</b><i>DRAWS</i></div><div class="r"><b>${mpPct(T)}</b><i>EST. WIN RATE</i></div></div>
+    ${H.length ? `<div class="vxcard vxp"><div class="vxph"><b>HEAD TO HEAD</b></div><table class="vxlb"><tr><th>OPPONENT</th><th>W</th><th>L</th><th>D</th><th>RECORD</th></tr>${H.map(x => `<tr><td><div class="pn">${mpAvHTML(x.nm, null, 'vxav sm')}<b>${esc(x.nm)}</b></div></td><td>${x.w}</td><td>${x.l}</td><td>${x.d}</td><td class="${x.w > x.l ? 'gold' : x.w < x.l ? 'red' : 'dimtxt'}">${x.w > x.l ? 'YOU LEAD' : x.w < x.l ? 'THEY LEAD' : 'LEVEL'}</td></tr>`).join('')}</table></div>` : ''}</div>`;
+  return h.slice(0, i + k.length) + body + '</div></div>'; }; }
+
+/* ---- settings: show or hide 1v1 records ---- */
+{ const _st = SCR.settings; SCR.settings = function () { if (save.settings.mpStats === undefined) save.settings.mpStats = true; const h = _st.apply(this, arguments), on = save.settings.mpStats, k = '<section class="sgrp"><h3>Save data</h3>';
+  if (h.indexOf(k) < 0) return h;
+  return h.replace(k, `<section class="sgrp"><h3>1v1</h3><div class="strow"><div class="slab"><b>Show 1v1 records</b><i>Wins, losses, draws and win rate next to names in 1v1s. Off also keeps yours private</i></div><button class="sw ${on ? 'on' : ''}" data-a="toggle" data-v="mpStats" aria-pressed="${!!on}"><span></span></button></div><div class="strow"><div class="slab"><b>1v1 picture</b><i>Shown to other players in 1v1s</i></div><div class="sctl">${mpAvHTML(save.name, save.pic, 'vxav sm', 'width:30px;height:30px;font-size:15px;border-width:2px')}<button class="sbtn acc" data-a="go" data-v="mppic">Change</button></div></div></section>` + k); }; }
+
+/* ---- unread chat on the home screen: a red badge with the count (private messages plus new group messages) ---- */
+function chGroupUnread() { const seen = chSeen().all; if (seen === undefined || !CH.all.length) return 0; const me = devId(); return CH.all.filter(m => +m.id > seen && m.from_id !== me && !m.deleted).length; }
+const chUnreadAll = () => { try { return chUnread() + chGroupUnread(); } catch (e) { return 0; } };
+function chBadge() { const n = chUnreadAll(); return `<span class="chbadge" id="chBadge"${n ? '' : ' style="display:none"'}>${n > 99 ? '99+' : n}</span>`; }
+const chTop = () => CH.all.reduce((a, m) => Math.max(a, +m.id || 0), 0);
+{ const _cp = chPoll; chPoll = async function () { const r = await _cp.apply(this, arguments); const S = chSeen(); if (S.all === undefined && CH.all.length) { S.all = chTop(); persist(); } if (G.scr === 'chat' && CH.open === 'all' && CH.all.length && chTop() > (S.all || 0)) { S.all = chTop(); persist(); } return r; }; }
+{ const _cr = chRefresh; chRefresh = function () { const r = _cr.apply(this, arguments); if (G.scr === 'chat' && CH.open === 'all' && CH.all.length) { const S = chSeen(), t = chTop(); if (t > (S.all || 0)) { S.all = t; persist(); } } return r; }; }
+setInterval(() => { if (G.scr !== 'title') return; if (onReady() && !document.hidden && Date.now() - CH.t > 12000) chPoll(true); const el = document.getElementById('chBadge'); if (!el) return; const n = chUnreadAll(), t = n > 99 ? '99+' : String(n); if (el.textContent !== t) el.textContent = t; el.style.display = n ? '' : 'none'; }, 1500);
 
 </script>
 </body>
